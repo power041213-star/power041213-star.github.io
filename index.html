@@ -90,6 +90,20 @@ li a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-under
 .tag.ok{background:#d9f0e3;color:#0b5a40}
 .tag.easy{background:#0f7f5f;color:#fff}
 .tag.need{background:#ffe0d2;color:#8f2a08}
+.tags .tag{cursor:pointer}
+.tags .tag:hover{box-shadow:0 0 0 2px currentColor}
+.find{max-width:1160px;margin:auto;padding-block:36px 4px}
+.fh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;min-height:44px}
+.fh h2{font-size:28px;line-height:1.2}
+.fh p{font-weight:500}
+#all{font-size:17px;min-height:44px;padding:8px 18px;background:var(--ink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;position:relative;padding-left:140px}
+.row b{position:absolute;left:0;top:8px;font-weight:500}
+.chip{font:500 15px/1.3 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;min-height:42px;padding:8px 14px;border-radius:10px;gap:7px}
+.chip small{font-size:13px}
+.chip:not(:disabled):hover{box-shadow:0 0 0 2px currentColor}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.chip:disabled{background:none;color:#77685f;box-shadow:inset 0 0 0 1px #d9ccb0;cursor:default}
 .wait body{visibility:hidden}
 .bar{max-width:1160px;margin:auto;position:relative;z-index:1}
 #lang{position:absolute;left:0;top:16px;font:17px Jua,"Noto Sans KR",sans-serif;color:var(--ink);background-color:var(--paper);border:0;border-radius:22px;min-height:44px;padding:8px 38px 8px 18px;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232a1518' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:12px;background-position:right 16px center}
@@ -99,6 +113,10 @@ footer p{max-width:1160px;margin:0 auto 6px}
  .in{grid-template-columns:minmax(0,1fr);gap:0}
  .say{padding-block:80px 8px}
  .well{height:420px;padding-inline:22px}
+ .row{padding-left:0}
+ .row b{position:static;flex-basis:100%;margin-bottom:-4px}
+ .fh h2{flex-basis:100%}
+ .fh p{line-height:44px}
  main>section{grid-template-columns:minmax(0,1fr);padding-block:40px}
 }
 @media(max-width:600px){ul{grid-template-columns:minmax(0,1fr)}}
@@ -127,6 +145,12 @@ footer p{max-width:1160px;margin:0 auto 6px}
 </div></div>
 <nav aria-label="Categories" data-t-label="kinds"><div><a href="#vs" data-t="vs.t">Character battles</a><a href="#ai" data-t="ai.t">You vs. AI</a><a href="#me" data-t="me.t">All about you</a><a href="#life" data-t="life.t">Somewhere else</a><a href="#with" data-t="with.t">With other people</a></div></nav>
 <main>
+  <div class="find" id="find">
+    <div class="fh"><h2 data-t="find">Browse by tag</h2><p id="count" role="status"></p><button id="all" type="button" data-t="all" hidden>Show all</button></div>
+    <div class="row" role="group" aria-label="Getting started" data-t-label="find.start" data-tags="nolang free guest demo look login mic photo"><b data-t="find.start">Getting started</b></div>
+    <div class="row" role="group" aria-label="Language" data-t-label="find.lang" data-tags="en ko ja zh more"><b data-t="find.lang">Language</b></div>
+    <div class="row" role="group" aria-label="Style" data-t-label="find.style" data-tags="draw word chat story watch rank daily friends strangers"><b data-t="find.style">Style</b></div>
+  </div>
   <section id="vs" style="--c:#e8392b">
     <header><h2 data-t="vs.t">Character battles</h2><p data-t="vs.s">Send your own creation into the ring.</p></header>
     <ul>
@@ -287,11 +311,48 @@ const pull=()=>{
 $('#pull').addEventListener('click',pull);
 $('#cover').addEventListener('click',()=>{pull();$('#pull').focus({preventScroll:true})});
 
+// 태그로 골라 보기: 고른 태그가 모두 붙은 사이트만 보여 줍니다. 새 태그는 위 .row의 data-tags에도 더해야 합니다.
+const items=[...document.querySelectorAll('main li')].map(li=>({li,tags:[...li.querySelectorAll('.tag')].map(t=>t.dataset.t.slice(4))}));
+const picked=new Set(), chips={};
+for(const row of document.querySelectorAll('.row')) for(const id of row.dataset.tags.split(' ')){
+  const src=document.querySelector(`li [data-t="tag.${id}"]`); if(!src) continue;
+  const b=chips[id]=document.createElement('button'), t=document.createElement('span');
+  b.type='button'; b.className=src.className+' chip'; t.dataset.t='tag.'+id; t.textContent=src.textContent;
+  b.append(t,document.createElement('small')); row.append(b);
+  b.addEventListener('click',()=>toggle(id));
+}
+let countText='';
+const filter=()=>{
+  const hit=items.filter(x=>[...picked].every(t=>x.tags.includes(t)));
+  for(const x of items) x.li.hidden=!hit.includes(x);
+  for(const sec of document.querySelectorAll('main>section')){
+    sec.hidden=!sec.querySelector('li:not([hidden])');
+    $(`nav a[href="#${sec.id}"]`).hidden=sec.hidden;
+  }
+  for(const id in chips){
+    const n=hit.filter(x=>x.tags.includes(id)).length, b=chips[id];
+    b.setAttribute('aria-pressed',picked.has(id)); b.disabled=!n; b.lastChild.textContent=n;
+  }
+  $('#count').textContent=countText.replace('{n}',hit.length);
+  $('#all').hidden=!picked.size;
+};
+const toggle=id=>{picked.has(id)?picked.delete(id):picked.add(id);filter()};
+$('#all').addEventListener('click',()=>{picked.clear();filter();Object.values(chips)[0].focus({preventScroll:true})});
+// 목록이나 꺼낸 카드에 붙은 태그를 눌러도 골라집니다.
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.tags .tag'); if(!t) return;
+  e.preventDefault();
+  const id=t.dataset.t.slice(4);
+  picked.clear(); picked.add(id); filter();
+  $('#find').scrollIntoView(); chips[id].focus({preventScroll:true});
+});
+
 const LANGS=[['en','English'],['ko','한국어']];
 const text=[...document.querySelectorAll('[data-t]')], label=[...document.querySelectorAll('[data-t-label]')];
 const en={};
 for(const e of text) en[e.dataset.t]=e.textContent;
 for(const e of label) en[e.dataset.tLabel]=e.getAttribute('aria-label');
+en.count='Sites: {n}';
 const sel=$('#lang');
 for(const [c,n] of LANGS) sel.add(new Option(n,c));
 let turn=0;
@@ -307,6 +368,7 @@ const setLang=async(code,save)=>{
   for(const e of label) e.setAttribute('aria-label',d[e.dataset.tLabel]??en[e.dataset.tLabel]);
   $('#desc').content=d.lead??en.lead;
   document.documentElement.lang=code; sel.value=code;
+  countText=d.count??en.count; filter();
   if(now) show();
   if(save){
     try{localStorage.setItem('lang',code)}catch{}

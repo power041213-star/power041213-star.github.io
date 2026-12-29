@@ -300,7 +300,7 @@ const setLang=async(code,save)=>{
   const me=++turn;
   let d=en;
   if(code!=='en') try{
-    const r=await fetch('lang/'+code+'.json'); if(!r.ok) throw 0; d=await r.json();
+    const r=await fetch('lang/'+code+'.json',{cache:'no-cache'}); if(!r.ok) throw 0; d=await r.json();
   }catch{code='en';d=en;save=false}
   if(me!==turn) return;
   for(const e of text) e.textContent=d[e.dataset.t]??en[e.dataset.t];

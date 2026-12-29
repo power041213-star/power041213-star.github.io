@@ -1,11 +1,275 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>준비 중</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>심심풀이 AI</title>
+<meta name="description" content="심심할 때 바로 즐기는 AI 사이트 25곳. 뭘 할지 모르겠으면 뽑기 손잡이를 돌려 보세요.">
+<meta property="og:title" content="심심풀이 AI">
+<meta property="og:description" content="심심할 때 바로 즐기는 AI 사이트 25곳을 모았어요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://power041213-star.github.io/">
+<link rel="canonical" href="https://power041213-star.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fff7e2'/%3E%3Cpath d='M1 16a15 15 0 0 1 30 0z' fill='%23e8392b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2a1518;--sun:#ffcf33;--red:#e8392b;--paper:#fffdf6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,button,.go,nav{font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400}
+h1,h2,h3,p,ul{margin:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid #1b6fd1;outline-offset:3px}
+.hero,nav,main,footer{padding-inline:max(5vw,16px)}
+.hero{background:var(--sun);overflow:hidden}
+.in{max-width:1160px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px 56px;align-items:end}
+.say{align-self:center;padding-block:40px}
+h1{font-size:clamp(44px,7vw,76px);line-height:1.05}
+.say>p{font-size:18px;margin-top:14px;max-width:24em}
+button,.go{font-size:20px;min-height:52px;padding:10px 26px;border:0;border-radius:26px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+[hidden]{display:none!important}
+#pull{background:var(--ink);color:#fff;margin-top:24px}
+#pull:hover{background:#4a2a2e}
+#out{margin-top:20px;background:var(--paper);border-radius:22px;padding:20px 22px;max-width:460px}
+#out h2{font-size:28px;line-height:1.2}
+#out p{margin-top:6px}
+#out .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.go{background:var(--red);color:#fff}
+#again{background:#f1e6c8;color:var(--ink)}
+.machine{overflow:visible;display:block;width:100%;height:auto;margin-bottom:-2px}
+.machine .hi{fill:none;stroke:#fff;stroke-opacity:.75;stroke-width:4;stroke-linecap:round}
+.machine .ln{stroke:#2a1518;stroke-opacity:.25;stroke-width:2}
+#knob{transform-box:fill-box;transform-origin:center;cursor:pointer}
+.spin #knob{animation:turn .7s ease-in-out}
+.spin #drop{animation:fall .75s ease-in}
+.spin #pile{animation:shake .5s linear}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes fall{from{transform:translateY(-70px)}70%{transform:translateY(4px)}85%{transform:translateY(-8px)}}
+@keyframes shake{25%{transform:translate(4px,-3px)}50%{transform:translate(-4px,1px)}75%{transform:translate(3px,-2px)}}
+nav{position:sticky;top:0;z-index:2;background:var(--ink);color:#fff}
+nav div{max-width:1160px;margin:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:14px 14px;text-decoration:none;font-size:18px;min-height:48px}
+nav a:first-child{padding-left:0}
+nav a:hover{color:var(--sun)}
+main>section{max-width:1160px;margin:auto;padding-block:56px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px 48px;border-bottom:2px solid #efe3c4}
+main>section:last-child{border:0}
+section h2{font-size:34px;line-height:1.15;color:var(--c)}
+section header>p{margin-top:8px}
+section .safe{margin-top:16px;background:#ffe9d6;border-radius:14px;padding:14px 16px;font-size:15px}
+ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+li a{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:14px;margin:0 -14px;border-radius:18px;text-decoration:none;height:100%;align-content:start}
+li a:hover{background:#fff1c4}
+li svg{width:56px;height:56px;border-radius:50%;background:var(--c);padding:10px}
+li path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+h3{font-size:22px;line-height:1.25}
+li a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.d{margin-top:4px}
+.warn{margin-top:6px;font-size:14px;font-weight:700;color:#a8320a}
+.tags{margin-top:8px;font-size:14px;color:#6b5550;display:flex;flex-wrap:wrap}
+.tags span+span::before{content:"·";margin-inline:7px}
+footer{background:var(--red);color:#fff;padding-block:36px;font-size:15px}
+footer p{max-width:1160px;margin:0 auto 6px}
+@media(max-width:860px){
+ .in{grid-template-columns:minmax(0,1fr);gap:0}
+ .say{padding-block:32px 8px}
+ .machine{max-width:340px;margin-inline:auto}
+ main>section{grid-template-columns:minmax(0,1fr);padding-block:40px}
+}
+@media(max-width:600px){ul{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin *{animation:none!important}}
+</style>
 </head>
 <body>
-  <p>사이트를 준비하고 있어요.</p>
+<div class="hero"><div class="in">
+  <div class="say">
+    <h1>심심풀이 AI</h1>
+    <p>심심할 때 바로 즐기는 AI 사이트 25곳을 모았어요. 뭘 할지 모르겠으면 손잡이를 돌려 보세요.</p>
+    <button id="pull" type="button">아무거나 뽑기</button>
+    <div id="out" aria-live="polite" hidden>
+      <h2></h2><p></p>
+      <div class="row"><a class="go" target="_blank" rel="noopener noreferrer">하러 가기</a><button id="again" type="button">다시 뽑기</button></div>
+    </div>
+  </div>
+  <svg class="machine" id="machine" viewBox="0 0 400 560" aria-hidden="true">
+    <defs>
+      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset="1" stop-color="#a9dcec"/></linearGradient>
+      <linearGradient id="rd" x1="0" x2="1"><stop offset="0" stop-color="#f4503f"/><stop offset="1" stop-color="#d92c20"/></linearGradient>
+      <clipPath id="cp"><rect x="50" y="60" width="300" height="270" rx="60"/></clipPath>
+    </defs>
+    <ellipse cx="216" cy="552" rx="190" ry="16" fill="#dba50f"/>
+    <path d="M120 40a80 34 0 0 1 160 0v14H120z" fill="#b51f16"/><rect x="80" y="44" width="240" height="24" rx="12" fill="url(#rd)"/>
+    <rect x="50" y="60" width="300" height="270" rx="60" fill="url(#gl)"/>
+    <g clip-path="url(#cp)"><g id="pile"><g transform="translate(92 300) rotate(19)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#e8392b"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(140 300) rotate(-28)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#b0368f"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(188 300) rotate(34)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#ff8a1f"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(236 300) rotate(-15)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#1b6fd1"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(284 300) rotate(41)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#0f7f6d"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(320 300) rotate(28)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#e8392b"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(78 262) rotate(60)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#b0368f"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(122 262) rotate(47)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#ff8a1f"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(168 262) rotate(34)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#1b6fd1"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(214 262) rotate(23)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#0f7f6d"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(260 262) rotate(58)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#e8392b"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(304 262) rotate(7)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#b0368f"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(98 226) rotate(-57)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#ff8a1f"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(146 226) rotate(47)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#1b6fd1"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(192 226) rotate(-1)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#0f7f6d"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(238 226) rotate(39)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#e8392b"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(286 226) rotate(60)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#b0368f"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(122 192) rotate(-29)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#ff8a1f"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(170 192) rotate(23)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#1b6fd1"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(216 192) rotate(-54)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#0f7f6d"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g><g transform="translate(262 192) rotate(55)"><circle r="23" fill="#fff7e2"/><path d="M-23 0a23 23 0 0 1 46 0z" fill="#e8392b"/><path d="M-15-9a17 17 0 0 1 9-8" class="hi"/><path d="M-23 0h46" class="ln"/></g></g></g>
+    <path d="M78 190v-40a62 62 0 0 1 40-58" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".8"/>
+    <rect x="34" y="318" width="332" height="30" rx="15" fill="#b51f16"/>
+    <path d="M48 340h304l14 200a12 12 0 0 1-12 12H46a12 12 0 0 1-12-12z" fill="url(#rd)"/>
+    <path d="M318 340h34l14 200a12 12 0 0 1-12 12h-24z" fill="#a91a12" opacity=".55"/>
+    <rect x="76" y="366" width="118" height="118" rx="20" fill="#fff7e2"/>
+    <g id="knob"><circle cx="135" cy="425" r="44" fill="#d7dde2"/><circle cx="135" cy="425" r="36" fill="#f4f7f9"/><rect x="95" y="414" width="80" height="22" rx="11" fill="#8b98a3"/><rect x="95" y="414" width="80" height="10" rx="5" fill="#b9c4cc"/></g>
+    <path d="M222 400a38 38 0 0 1 76 0v92h-76z" fill="#5d0d08"/>
+    <g id="drop"><circle cx="260" cy="468" r="27" fill="#fff7e2"/><path id="dc" d="M233 468a27 27 0 0 1 54 0z" fill="#1b6fd1"/><path d="M243 457a19 19 0 0 1 10-9" class="hi"/></g>
+    <path d="M212 490h96v14a10 10 0 0 1-10 10h-76a10 10 0 0 1-10-10z" fill="#ffcf33"/>
+  </svg>
+</div></div>
+<nav aria-label="종류"><div><a href="#vs" style="--c:#e8392b">캐릭터 대결</a><a href="#ai" style="--c:#1b6fd1">AI와 한판</a><a href="#me" style="--c:#b0368f">나를 알아보기</a><a href="#life" style="--c:#0f7f6d">다른 세상 구경</a><a href="#with" style="--c:#a34a00">사람들과 함께</a></div></nav>
+<main>
+  <section id="vs" style="--c:#e8392b">
+    <header><h2>캐릭터 대결</h2><p>내가 만든 캐릭터를 내보내 보세요.</p></header>
+    <ul>
+      <li><a href="https://text-battle-remake.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25 21 11M18 8l6 6M9 20l5 5M25 25 11 11M14 8l-6 6M23 20l-5 5"/></svg>
+        <div><h3>텍스트 배틀</h3><p class="d">캐릭터 설정을 글로 쓰면 다른 사람의 캐릭터와 싸우고 순위가 매겨져요. 그럴듯하게 쓰는 게 실력이에요.</p><p class="tags"><span>한국어</span><span>익명으로 시작</span></p></div>
+      </a></li>
+      <li><a href="https://plan9.kr/card/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 9h10v15H8zM14 6l10 3-4 14"/></svg>
+        <div><h3>카드 배틀</h3><p class="d">문장으로 카드를 만들고 세 장을 골라 겨뤄요. 어떤 카드가 이길지는 AI가 판정해요.</p><p class="tags"><span>한국어</span></p></div>
+      </a></li>
+      <li><a href="https://doodle-fighter.com/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25l3-8L21 6l5 5-11 11zM18 9l5 5"/></svg>
+        <div><h3>Doodle Fighter</h3><p class="d">대충 그린 낙서가 능력치와 필살기를 가진 전사로 변해요. 그림을 못 그려도 이길 수 있어요.</p><p class="tags"><span>일본어·영어</span><span>가입 없이</span></p></div>
+      </a></li>
+      <li><a href="https://battle.logbrix.ai" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5l9 4v7c0 6-4 9-9 11-5-2-9-5-9-11V9z"/></svg>
+        <div><h3>텍스트배틀 카드 RPG</h3><p class="d">글 한 줄이 그림 카드가 되고, AI가 전투를 짧은 이야기로 써 줘요. 던전과 대회도 있어요.</p><p class="tags"><span>한국어</span><span>로그인 필요</span></p></div>
+      </a></li>
+      <li><a href="https://www.webattle.ai/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 13h14v11H9zM16 13V7M13 18h.1M19 18h.1M6 17v4M26 17v4"/></svg>
+        <div><h3>Webattle</h3><p class="d">떠오르는 단어를 넣으면 AI 버디가 태어나요. 장비를 끼우고 키워서 다른 버디와 싸워요.</p><p class="tags"><span>한국어</span><span>로그인 필요</span></p></div>
+      </a></li>
+      <li><a href="https://whowinsai.com/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 9l4 14 6-10 6 10 4-14"/></svg>
+        <div><h3>WhoWinsAI</h3><p class="d">손오공과 슈퍼맨이 싸우면 누가 이길까요? 유명 캐릭터 둘을 골라 결과를 봐요.</p><p class="tags"><span>영어</span></p></div>
+      </a></li>
+    </ul>
+  </section>
+  <section id="ai" style="--c:#1b6fd1">
+    <header><h2>AI와 한판</h2><p>혼자서 바로 시작할 수 있어요.</p></header>
+    <ul>
+      <li><a href="https://neal.fun/infinite-craft/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 6h8M14 6v7L7 25h18l-7-12V6M10 20h12"/></svg>
+        <div><h3>Infinite Craft</h3><p class="d">물, 불, 바람, 흙 네 가지로 시작해 섞고 또 섞어요. 공룡도 나오고 만화 주인공도 나와요.</p><p class="tags"><span>영어</span><span>가입 없이</span></p></div>
+      </a></li>
+      <li><a href="https://quickdraw.withgoogle.com/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22c4-14 7 6 11-4s4-8 9-6M6 26h20"/></svg>
+        <div><h3>Quick, Draw!</h3><p class="d">20초 안에 그린 낙서를 구글 AI가 맞혀요. 옆에서 중얼거리며 추측하는 게 재미있어요.</p><p class="tags"><span>한국어</span><span>가입 없이</span></p></div>
+      </a></li>
+      <li><a href="https://semantle-ko.newsjel.ly/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 6a8 8 0 1 0 .1 0M20 20l6 6M11 14h6"/></svg>
+        <div><h3>꼬맨틀</h3><p class="d">오늘의 단어를 뜻이 얼마나 가까운지만 보고 찾아요. 쉬워 보이지만 백 번 넘게 틀리기도 해요.</p><p class="tags"><span>한국어</span><span>매일 새 문제</span></p></div>
+      </a></li>
+      <li><a href="https://www.whatbeatsrock.com/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 21l3-9 7-4 7 5 2 8-5 4H11z"/></svg>
+        <div><h3>What Beats Rock</h3><p class="d">바위를 이기는 건 보. 그럼 보를 이기는 건? 뭐든 써 보세요. AI가 말이 되는지 판정해요.</p><p class="tags"><span>영어</span></p></div>
+      </a></li>
+      <li><a href="https://www.jiraksil.com/service/rent_nego" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 15l10-8 10 8M9 14v11h14V14M14 25v-6h4v6"/></svg>
+        <div><h3>AI 월세 협상</h3><p class="d">월세를 올리겠다는 AI 집주인을 열두 마디 안에 설득해야 해요. 집주인마다 성격이 달라요.</p><p class="tags"><span>한국어</span></p></div>
+      </a></li>
+      <li><a href="https://ziczzic.com/tools/word-chain" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 19l6-6M12 13l-4 4a4 4 0 0 0 6 6l3-3M20 19l4-4a4 4 0 0 0-6-6l-3 3"/></svg>
+        <div><h3>끝말잇기 대결</h3><p class="d">10초 안에 단어를 이어야 해요. 컴퓨터 상대가 말문이 막히면 이겨요.</p><p class="tags"><span>한국어</span><span>가입 없이</span></p></div>
+      </a></li>
+      <li><a href="https://ziczzic.com/tools/choseong-quiz" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9h8v9M18 9h7M18 9v9h7M8 25h16"/></svg>
+        <div><h3>초성퀴즈 대결</h3><p class="d">초성 두 개에 맞는 단어를 번갈아 대요. 아는 단어도 막상 급하면 안 떠올라요.</p><p class="tags"><span>한국어</span><span>가입 없이</span></p></div>
+      </a></li>
+    </ul>
+  </section>
+  <section id="me" style="--c:#b0368f">
+    <header><h2>나를 알아보기</h2><p>결과는 재미로만 봐 주세요.</p></header>
+    <ul>
+      <li><a href="https://tarotto.vuedot.co.kr/dream/interpret/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 6a10 10 0 1 0 6 14A9 9 0 0 1 20 6z"/></svg>
+        <div><h3>AI 꿈해몽</h3><p class="d">어젯밤 꿈을 적으면 AI가 풀이해 주고, 재미로 보는 행운 번호도 줘요. 하루 다섯 번까지 무료예요.</p><p class="tags"><span>한국어</span><span>가입 없이</span></p></div>
+      </a></li>
+      <li><a href="https://www.jiraksil.com/service/voiceage" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 7h6v11h-6zM9 15c0 10 14 10 14 0M16 23v4"/></svg>
+        <div><h3>목소리 나이 판독기</h3><p class="d">10초만 말하면 목소리가 몇 살처럼 들리는지 알려 줘요.</p><p class="warn">녹음한 목소리가 저장될 수 있어요.</p><p class="tags"><span>한국어</span><span>마이크 필요</span></p></div>
+      </a></li>
+      <li><a href="https://test-dori.netlify.app/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16c6-9 16-9 22 0-6 9-16 9-22 0zM16 13a3 3 0 1 0 .1 0"/></svg>
+        <div><h3>도리 AI 테스트</h3><p class="d">눈 관상, 첫인상, 전생까지 사진 한 장으로 봐 주는 테스트를 모아 뒀어요.</p><p class="warn">얼굴 사진을 쓰는 곳이라, 다른 사람 사진은 올리지 마세요.</p><p class="tags"><span>한국어</span><span>사진 필요</span></p></div>
+      </a></li>
+    </ul>
+  </section>
+  <section id="life" style="--c:#0f7f6d">
+    <header><h2>다른 세상 구경</h2><p>잠깐 딴 데 다녀오는 기분이에요.</p></header>
+    <ul>
+      <li><a href="https://1in8b.life" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6a10 10 0 1 0 .1 0M6 16h20M16 6c-6 6-6 14 0 20M16 6c6 6 6 14 0 20"/></svg>
+        <div><h3>80억분의 1</h3><p class="d">지구 어딘가에서 무작위로 태어나 한평생을 살아 봐요. 실제 통계로 만든 삶이라 묘하게 진지해져요.</p><p class="tags"><span>한국어</span><span>가입 없이</span></p></div>
+      </a></li>
+      <li><a href="https://sansatemple.com" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c6 0 9-3 12-7 3 4 6 7 12 7M8 13v12M24 13v12M13 25v-7h6v7"/></svg>
+        <div><h3>산사</h3><p class="d">3D로 만든 온라인 절이에요. 절하고, 목탁을 치고, 말없이 쉬다 나오면 돼요.</p><p class="tags"><span>한국어</span><span>채팅 없음</span></p></div>
+      </a></li>
+      <li><a href="https://kickru.com" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6a10 10 0 1 0 .1 0M16 12l4 3-2 5h-4l-2-5z"/></svg>
+        <div><h3>벤치에서 발롱까지</h3><p class="d">고등학교 후보 선수에서 시작해 발롱도르까지. 선택 하나에 선수 인생이 바뀌어요.</p><p class="tags"><span>한국어</span></p></div>
+      </a></li>
+      <li><a href="https://hexagen.world/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5l9 5v11l-9 5-9-5V10z"/></svg>
+        <div><h3>Hexagen World</h3><p class="d">글로 설명한 풍경이 육각형 땅이 돼요. 전 세계 사람들이 이어 붙인 지도를 구경해 보세요.</p><p class="tags"><span>영어</span></p></div>
+      </a></li>
+    </ul>
+  </section>
+  <section id="with" style="--c:#a34a00">
+    <header><h2>사람들과 함께</h2><p>친구를 부르거나, 모르는 사람을 만나요.</p><p class="safe">모르는 사람과 대화할 때는 이름, 연락처, 사진, 다니는 학교를 알려 주지 마세요. 만나자고 하거나 불편한 부탁을 하면 바로 나오세요.</p></header>
+    <ul>
+      <li data-skip><a href="https://deathbyai.gg" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 20c-6-16 20-16 14 0v5H9zM13 16h.1M19 16h.1M14 25v-3M18 25v-3"/></svg>
+        <div><h3>Death by AI</h3><p class="d">위험한 상황에서 어떻게 살아남을지 쓰면 AI가 생사를 판정해요. 엉뚱한 답일수록 웃겨요.</p><p class="tags"><span>2~10명</span><span>친구와</span></p></div>
+      </a></li>
+      <li data-skip><a href="https://guezzer.com/games/outwit-the-ai.html" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 26v-4c-9-7-3-16 4-16s13 9 4 16v4zM13 14l3 3 3-3"/></svg>
+        <div><h3>Outwit the AI</h3><p class="d">친구는 알아듣고 AI는 못 알아들을 힌트를 써요. 둘만 아는 농담이 무기예요.</p><p class="tags"><span>영어 소개</span><span>2~10명</span><span>가입 없이</span></p></div>
+      </a></li>
+      <li data-skip><a href="https://humanornot.so" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h20v13H15l-5 5v-5H6zM13 13c0-3 6-3 6 0 0 2-3 1-3 4M16 18.5v.1"/></svg>
+        <div><h3>Human or Not</h3><p class="d">2분 동안 대화하고 상대가 사람인지 AI인지 맞혀요.</p><p class="warn">모르는 사람과 연결될 수 있어요.</p><p class="tags"><span>영어</span><span>가입 없이</span></p></div>
+      </a></li>
+      <li data-skip><a href="https://gajjaai.com/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 10h16v13H8zM12 15h.1M20 15h.1M12 19h8M5 27L27 6"/></svg>
+        <div><h3>가짜 AI</h3><p class="d">AI 채팅처럼 생겼지만 진짜 사람이 답해요. 반대로 내가 AI인 척 답할 수도 있어요.</p><p class="warn">모르는 사람과 연결돼요. 어린이에게는 권하지 않아요.</p><p class="tags"><span>한국어</span><span>가입 없이</span></p></div>
+      </a></li>
+      <li data-skip><a href="https://ainisemono.com/ko" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9c6 3 12 3 18 0 0 9-3 16-9 17-6-1-9-8-9-17zM12 15h2M18 15h2M13 20h6"/></svg>
+        <div><h3>니세모노 AI</h3><p class="d">가짜 AI와 비슷한 놀이예요. 익명 질문에 사람이 AI 말투로 답해요.</p><p class="warn">모르는 사람과 연결돼요. 어린이에게는 권하지 않아요.</p><p class="tags"><span>한국어</span><span>만 13세 이상</span></p></div>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>소개한 사이트는 각각 다른 곳에서 운영해요. 가격이나 이용 방법은 그 사이트에서 바뀔 수 있어요.</p>
+  <p>2026년 12월 30일에 모두 열리는 것을 확인했어요.</p>
+</footer>
+<script>
+{
+const $=s=>document.querySelector(s), m=$('#machine'), out=$('#out');
+const picks=[...document.querySelectorAll('li:not([data-skip]) a')];
+let last=-1, busy=false;
+const pull=()=>{
+  if(busy)return; busy=true;
+  let i; do{i=Math.floor(Math.random()*picks.length)}while(i===last); last=i;
+  const a=picks[i];
+  $('#dc').setAttribute('fill',getComputedStyle(a.closest('section')).getPropertyValue('--c'));
+  m.classList.remove('spin'); m.getBoundingClientRect(); m.classList.add('spin');
+  const wait=matchMedia('(prefers-reduced-motion:reduce)').matches?0:750;
+  setTimeout(()=>{
+    out.querySelector('h2').textContent=a.querySelector('h3').textContent;
+    const warn=a.querySelector('.warn');
+    out.querySelector('p').textContent=a.querySelector('.d').textContent+(warn?' '+warn.textContent:'');
+    out.querySelector('.go').href=a.href;
+    out.hidden=false; if(!$("#pull").hidden){$("#pull").hidden=true;$("#again").focus({preventScroll:true})} busy=false;
+  },wait);
+};
+$('#pull').addEventListener('click',()=>{pull();});
+$('#again').addEventListener('click',pull);
+$('#knob').addEventListener('click',pull);
+}
+</script>
 </body>
 </html>

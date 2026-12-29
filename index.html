@@ -60,11 +60,21 @@ button,.go{font-size:20px;min-height:52px;padding:10px 26px;border:0;border-radi
 .cover b{font-weight:400;font-size:150px;line-height:1}
 .go{background:var(--red);color:#fff}
 .go:hover{background:#c62a1d}
-.box{position:relative;background:var(--red);border-radius:10px 10px 22px 22px;height:148px;display:grid;place-items:center;border-top:14px solid #b51f16;margin-bottom:28px}
+.box{position:relative;background:var(--red);border-radius:10px 10px 22px 22px;height:224px;padding:18px 0 60px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border-top:14px solid #b51f16;margin-bottom:28px}
 .box::after{content:"";position:absolute;z-index:-1;left:4%;right:-3%;bottom:-12px;height:28px;border-radius:50%;background:#dba50f}
 .stage{position:relative;z-index:0}
 #pull{background:var(--paper);color:var(--ink);font-size:23px;min-height:60px;padding:12px 34px;border-radius:14px}
 #pull:hover{background:#ffe9a6}
+#pull:disabled{background:#f0b5a8;color:#5d2a22;cursor:default}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 8px;border-radius:12px;color:#fff;font:19px/1.2 Jua,"Noto Sans KR",sans-serif;cursor:pointer}
+.sw:hover{background:#c62a1d}
+.sw input{appearance:none;flex:none;width:50px;height:28px;margin:0;border-radius:14px;background:#7d140d;position:relative;cursor:pointer}
+.sw input::after{content:"";position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked{background:var(--ink);box-shadow:0 0 0 2px var(--sun)}
+.sw input:checked::after{transform:translateX(22px);background:var(--sun)}
+.sw input:focus-visible{outline-color:#fff}
+.hint{position:absolute;inset:auto 0 0;min-height:52px;padding:6px 14px;border-radius:0 0 22px 22px;background:#a91a12;color:#fff;font-size:15px;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px;text-align:center}
+.hint a{font-weight:700}
 nav{position:sticky;top:0;z-index:2;background:var(--ink);color:#fff}
 nav div{max-width:1160px;margin:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;padding:14px 14px;text-decoration:none;font-size:18px;min-height:48px}
@@ -120,8 +130,9 @@ footer p{max-width:1160px;margin:0 auto 6px}
  main>section{grid-template-columns:minmax(0,1fr);padding-block:40px}
 }
 @media(max-width:600px){ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.box{height:246px;padding-bottom:82px}.hint{min-height:74px}}
 @media(max-width:374px){.well{height:480px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.card.down{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.card.down,.sw input::after{transition:none}}
 </style>
 </head>
 <body>
@@ -140,7 +151,11 @@ footer p{max-width:1160px;margin:0 auto 6px}
         <button class="cover" id="cover" type="button"><b aria-hidden="true">?</b><span data-t="cover">What's in the box?</span></button>
       </div>
     </div>
-    <div class="box"><button id="pull" type="button" data-t="pull">Pull a card</button></div>
+    <div class="box">
+      <button id="pull" type="button" data-t="pull">Pull a card</button>
+      <label class="sw"><input id="only" type="checkbox" role="switch"><span data-t="only">Only my tags</span></label>
+      <p class="hint"><span id="hint" role="status"></span> <a href="#find" id="choose" data-t="choose" hidden>Choose tags</a></p>
+    </div>
   </div>
 </div></div>
 <nav aria-label="Categories" data-t-label="kinds"><div><a href="#vs" data-t="vs.t">Character battles</a><a href="#ai" data-t="ai.t">You vs. AI</a><a href="#me" data-t="me.t">All about you</a><a href="#life" data-t="life.t">Somewhere else</a><a href="#with" data-t="with.t">With other people</a></div></nav>
@@ -281,7 +296,7 @@ footer p{max-width:1160px;margin:0 auto 6px}
 {
 const $=s=>document.querySelector(s), card=$('#card');
 const picks=[...document.querySelectorAll('li:not([data-skip]) a')];
-let deck=[], now=null, busy=false;
+let deck=[], now=null, busy=false, pool=()=>[...picks];
 const show=()=>{
   const sec=now.closest('section'), q=s=>card.querySelector(s), warn=now.querySelector('.warn');
   card.style.setProperty('--c',getComputedStyle(sec).getPropertyValue('--c'));
@@ -297,7 +312,8 @@ const show=()=>{
 const pull=()=>{
   if(busy)return; busy=true;
   if(!deck.length){
-    deck=[...picks];
+    deck=pool();
+    if(!deck.length){busy=false;return}
     for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
     if(deck.at(-1)===now) deck.unshift(deck.pop());
   }
@@ -321,7 +337,16 @@ for(const row of document.querySelectorAll('.row')) for(const id of row.dataset.
   b.append(t,document.createElement('small')); b.lastChild.textContent=items.filter(x=>x.tags.includes(id)).length; row.append(b);
   b.addEventListener('click',()=>toggle(id));
 }
-let countText='';
+// 상자의 '고른 태그만'이 켜져 있으면 고른 태그에 맞는 카드만 꺼냅니다.
+let countText='', say={};
+pool=()=>$('#only').checked?picks.filter(a=>!a.closest('li').hidden):[...picks];
+const box=()=>{
+  const on=$('#only').checked, n=pool().length;
+  deck=[]; $('#pull').disabled=$('#cover').disabled=!n;
+  $('#hint').textContent=(say[!on?'any':!picked.size?'none':n?'match':'empty']||'').replace('{n}',n);
+  $('#choose').hidden=!on;
+};
+$('#only').addEventListener('change',box);
 const filter=()=>{
   const hit=items.filter(x=>[...picked].every(t=>x.tags.includes(t)));
   for(const x of items) x.li.hidden=!hit.includes(x);
@@ -335,6 +360,7 @@ const filter=()=>{
   }
   $('#count').textContent=countText.replace('{n}',hit.length);
   $('#all').hidden=!picked.size;
+  box();
 };
 const toggle=id=>{picked.has(id)?picked.delete(id):picked.add(id);filter()};
 $('#all').addEventListener('click',()=>{picked.clear();filter();Object.values(chips)[0].focus({preventScroll:true})});
@@ -353,6 +379,10 @@ const en={};
 for(const e of text) en[e.dataset.t]=e.textContent;
 for(const e of label) en[e.dataset.tLabel]=e.getAttribute('aria-label');
 en.count='Sites: {n}';
+en['box.any']='Any card can come out.';
+en['box.none']='No tags picked yet, so any card can come out.';
+en['box.match']='Cards that match your tags: {n}';
+en['box.empty']='No card in the box matches. See the list below.';
 const sel=$('#lang');
 for(const [c,n] of LANGS) sel.add(new Option(n,c));
 let turn=0;
@@ -368,7 +398,9 @@ const setLang=async(code,save)=>{
   for(const e of label) e.setAttribute('aria-label',d[e.dataset.tLabel]??en[e.dataset.tLabel]);
   $('#desc').content=d.lead??en.lead;
   document.documentElement.lang=code; sel.value=code;
-  countText=d.count??en.count; filter();
+  countText=d.count??en.count;
+  for(const k of ['any','none','match','empty']) say[k]=d['box.'+k]??en['box.'+k];
+  filter();
   if(now) show();
   if(save){
     try{localStorage.setItem('lang',code)}catch{}

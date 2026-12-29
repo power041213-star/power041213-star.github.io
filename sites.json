@@ -1,0 +1,34 @@
+{
+"categories": [{"id": "vs", "color": "#e8392b"}, {"id": "ai", "color": "#1b6fd1"}, {"id": "me", "color": "#b0368f"}, {"id": "life", "color": "#0f7f6d"}, {"id": "with", "color": "#a34a00"}],
+"tagGroups": [
+{"id": "find.start", "tags": [{"id": "nolang", "kind": "easy"}, {"id": "free", "kind": "ok"}, {"id": "guest", "kind": "ok"}, {"id": "demo", "kind": "ok"}, {"id": "look", "kind": "ok"}, {"id": "login", "kind": "need"}, {"id": "mic", "kind": "need"}, {"id": "photo", "kind": "need"}]},
+{"id": "find.lang", "tags": [{"id": "en", "kind": "lang"}, {"id": "ko", "kind": "lang"}, {"id": "ja", "kind": "lang"}, {"id": "zh", "kind": "lang"}, {"id": "more", "kind": "lang"}]},
+{"id": "find.style", "tags": [{"id": "draw", "kind": "etc"}, {"id": "word", "kind": "etc"}, {"id": "chat", "kind": "etc"}, {"id": "story", "kind": "etc"}, {"id": "watch", "kind": "etc"}, {"id": "rank", "kind": "etc"}, {"id": "daily", "kind": "etc"}, {"id": "friends", "kind": "etc"}, {"id": "strangers", "kind": "etc"}]}
+],
+"sites": [
+{"id": "text-battle", "cat": "vs", "url": "https://text-battle-remake.vercel.app/", "tags": ["guest", "ko", "rank"], "icon": "M7 25 21 11M18 8l6 6M9 20l5 5M25 25 11 11M14 8l-6 6M23 20l-5 5"},
+{"id": "card-battle", "cat": "vs", "url": "https://plan9.kr/card/", "tags": ["demo", "en", "ko", "ja"], "icon": "M8 9h10v15H8zM14 6l10 3-4 14"},
+{"id": "doodle-fighter", "cat": "vs", "url": "https://doodle-fighter.com/", "tags": ["free", "en", "ja", "draw"], "icon": "M7 25l3-8L21 6l5 5-11 11zM18 9l5 5"},
+{"id": "text-battle-rpg", "cat": "vs", "url": "https://battle.logbrix.ai", "tags": ["login", "ko", "story"], "icon": "M16 5l9 4v7c0 6-4 9-9 11-5-2-9-5-9-11V9z"},
+{"id": "webattle", "cat": "vs", "url": "https://www.webattle.ai/", "tags": ["login", "en", "ko", "ja", "zh", "more"], "icon": "M9 13h14v11H9zM16 13V7M13 18h.1M19 18h.1M6 17v4M26 17v4"},
+{"id": "whowins", "cat": "vs", "url": "https://whowinsai.com/", "tags": ["free", "en"], "icon": "M6 9l4 14 6-10 6 10 4-14"},
+{"id": "infinite-craft", "cat": "ai", "url": "https://neal.fun/infinite-craft/", "tags": ["free", "en"], "icon": "M12 6h8M14 6v7L7 25h18l-7-12V6M10 20h12"},
+{"id": "quick-draw", "cat": "ai", "url": "https://quickdraw.withgoogle.com/", "tags": ["free", "en", "ko", "ja", "zh", "more", "draw"], "icon": "M6 22c4-14 7 6 11-4s4-8 9-6M6 26h20"},
+{"id": "kkomantle", "cat": "ai", "url": "https://semantle-ko.newsjel.ly/", "tags": ["free", "ko", "word", "daily"], "icon": "M14 6a8 8 0 1 0 .1 0M20 20l6 6M11 14h6"},
+{"id": "what-beats-rock", "cat": "ai", "url": "https://www.whatbeatsrock.com/", "tags": ["free", "en", "word"], "icon": "M7 21l3-9 7-4 7 5 2 8-5 4H11z"},
+{"id": "rent", "cat": "ai", "url": "https://www.jiraksil.com/service/rent_nego", "tags": ["free", "ko", "chat"], "icon": "M6 15l10-8 10 8M9 14v11h14V14M14 25v-6h4v6"},
+{"id": "word-chain", "cat": "ai", "url": "https://ziczzic.com/tools/word-chain", "tags": ["free", "ko", "word"], "icon": "M13 19l6-6M12 13l-4 4a4 4 0 0 0 6 6l3-3M20 19l4-4a4 4 0 0 0-6-6l-3 3"},
+{"id": "choseong", "cat": "ai", "url": "https://ziczzic.com/tools/choseong-quiz", "tags": ["free", "ko", "word"], "icon": "M7 9h8v9M18 9h7M18 9v9h7M8 25h16"},
+{"id": "dream", "cat": "me", "url": "https://tarotto.vuedot.co.kr/dream/interpret/", "tags": ["free", "ko"], "icon": "M20 6a10 10 0 1 0 6 14A9 9 0 0 1 20 6z"},
+{"id": "voice-age", "cat": "me", "url": "https://www.jiraksil.com/service/voiceage", "tags": ["free", "ko", "mic"], "icon": "M13 7h6v11h-6zM9 15c0 10 14 10 14 0M16 23v4"},
+{"id": "dori", "cat": "me", "url": "https://test-dori.netlify.app/", "tags": ["free", "ko", "photo"], "icon": "M5 16c6-9 16-9 22 0-6 9-16 9-22 0zM16 13a3 3 0 1 0 .1 0"},
+{"id": "one-in-8b", "cat": "life", "url": "https://1in8b.life", "tags": ["free", "en", "ko", "ja", "zh", "more", "story"], "icon": "M16 6a10 10 0 1 0 .1 0M6 16h20M16 6c-6 6-6 14 0 20M16 6c6 6 6 14 0 20"},
+{"id": "sansa", "cat": "life", "url": "https://sansatemple.com", "tags": ["nolang", "free", "ko", "watch"], "icon": "M4 13c6 0 9-3 12-7 3 4 6 7 12 7M8 13v12M24 13v12M13 25v-7h6v7"},
+{"id": "ballon", "cat": "life", "url": "https://kickru.com", "tags": ["free", "ko", "ja", "story"], "icon": "M16 6a10 10 0 1 0 .1 0M16 12l4 3-2 5h-4l-2-5z"},
+{"id": "hexagen", "cat": "life", "url": "https://hexagen.world/", "tags": ["nolang", "look", "en", "watch"], "icon": "M16 5l9 5v11l-9 5-9-5V10z"},
+{"id": "death-by-ai", "cat": "with", "url": "https://deathbyai.gg", "tags": ["free", "en", "friends", "story"], "icon": "M9 20c-6-16 20-16 14 0v5H9zM13 16h.1M19 16h.1M14 25v-3M18 25v-3"},
+{"id": "outwit", "cat": "with", "url": "https://guezzer.com/games/outwit-the-ai.html", "tags": ["free", "en", "ko", "ja", "more", "friends", "word"], "icon": "M12 26v-4c-9-7-3-16 4-16s13 9 4 16v4zM13 14l3 3 3-3"},
+{"id": "human-or-not", "cat": "with", "url": "https://humanornot.so", "tags": ["free", "en", "chat", "strangers"], "icon": "M6 8h20v13H15l-5 5v-5H6zM13 13c0-3 6-3 6 0 0 2-3 1-3 4M16 18.5v.1", "strangers": true},
+{"id": "fake-ai", "cat": "with", "url": "https://gajjaai.com/", "tags": ["free", "ko", "chat", "strangers"], "icon": "M8 10h16v13H8zM12 15h.1M20 15h.1M12 19h8M5 27L27 6", "strangers": true}
+]
+}

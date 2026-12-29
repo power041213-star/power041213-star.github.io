@@ -1,0 +1,52 @@
+/* 세 디자인이 함께 쓰는 뼈대입니다. 색, 글꼴, 모양은 toys.css, arcade.css, cabinet.css에 있습니다. */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;color-scheme:light}
+h1,h2,p,ul{margin:0;padding:0}
+h1,h2{font-weight:400}
+ul{list-style:none}
+[hidden]{display:none!important}
+button{cursor:pointer;font:inherit;color:inherit}
+button:disabled{cursor:default}
+svg{display:block;width:100%;height:auto}
+.hero,main,footer,nav{padding-inline:max(4vw,18px)}
+.bar,.grid,.find,main>section,footer p,nav div{max-width:1200px;margin-inline:auto}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:16px}
+.pick{display:flex;align-items:center;gap:8px}
+.pick select{font:inherit;color:inherit;min-height:44px;max-width:210px;padding:6px 34px 6px 12px;cursor:pointer;appearance:none;background-repeat:no-repeat;background-size:12px;background-position:right 12px center;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23222' stroke-width='2'/%3E%3C/svg%3E")}
+.grid{display:grid}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags .tag{cursor:pointer}
+.warn{display:block;font-weight:700}
+.go{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;min-height:48px}
+.sw{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.sw input{appearance:none;flex:none;margin:0;cursor:pointer;position:relative;width:52px;height:28px}
+.sw input::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;transition:transform .15s}
+.sw input:checked::after{transform:translateX(24px)}
+.hint{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 10px;text-align:center;min-height:44px;line-height:1.35}
+.hint a{color:inherit;font-weight:700}
+nav{position:sticky;top:0;z-index:5}
+nav div{display:flex;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;min-height:52px;display:flex;align-items:center;margin-right:28px}
+.find{padding-block:44px 8px}
+.fh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;min-height:48px}
+#all{min-height:44px;padding:6px 16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;position:relative;padding-left:140px}
+.row>b{position:absolute;left:0;top:10px;font-weight:700}
+.chip{min-height:44px;padding:6px 13px}
+.chip small{font-size:.86em}
+main{padding-bottom:64px}
+main>section{padding-top:44px}
+main header{margin-bottom:18px}
+main header p{margin-top:4px;max-width:44em}
+main header .safe{margin-top:14px;padding:12px 16px}
+li a{text-decoration:none;color:inherit;display:block;height:100%}
+.txt strong,.txt .d{display:block}
+footer{padding-block:28px}
+@media(max-width:860px){
+ .row{padding-left:0}.row>b{position:static;flex-basis:100%;margin-bottom:-4px}
+ .fh h2{flex-basis:100%}.fh p{line-height:44px}
+ .pick span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .bar{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

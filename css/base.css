@@ -31,7 +31,7 @@ nav a{flex:none;text-decoration:none;min-height:52px;display:flex;align-items:ce
 .find{padding-block:44px 8px}
 .fh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;min-height:48px}
 #all{min-height:44px;padding:6px 16px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;position:relative;padding-left:140px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;position:relative;padding-left:172px}
 .row>b{position:absolute;left:0;top:10px;font-weight:700}
 .chip{min-height:44px;padding:6px 13px}
 .chip small{font-size:.86em}

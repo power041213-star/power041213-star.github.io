@@ -36,7 +36,7 @@ toys:{art:toy,
   hero:()=>`${bar()}<div class="grid"><div class="say">${logo(true)}${lead()}</div>
 <div class="disc"><div id="big" class="anim"></div>
 <div class="carton"><svg class="flaps" viewBox="0 0 560 100" aria-hidden="true"><g stroke="#1c2a8c" stroke-width="6" stroke-linejoin="round"><path d="M66 46 4 6l28 86 44 6zM494 46l62-40-28 86-44 6z" fill="#c98b4a"/><g stroke-width="5"><circle cx="112" cy="62" r="42" fill="#ffdd1f"/><circle cx="452" cy="60" r="42" fill="#41c7e8"/><circle cx="194" cy="72" r="42" fill="#fffef8"/><circle cx="370" cy="70" r="42" fill="#ff8b2b"/><circle cx="282" cy="78" r="44" fill="#ff8db9"/></g></g></svg>
-<div class="box"><b>${T('toys.box')}</b>${pullBtn()}${sw()}${hint()}</div></div></div>
+<div class="box"><b><span class="label">${T('toys.box')}</span><span class="now" aria-hidden="true"></span></b>${pullBtn()}${sw()}${hint()}</div></div></div>
 <div id="card" class="slip" aria-live="polite"></div></div>`,
   card:x=>`<b class="cat">${T(x.cat+'.t')}</b><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}</p>${warn(x)}${tags(x)}${go(x)}`,
   big:toy},
@@ -70,6 +70,7 @@ const show=animate=>{
   const D=DESIGNS[design];
   $('#card').innerHTML=D.card(now);
   if(D.big) $('#big').innerHTML=D.big(now);
+  const n=$('.now'); if(n) n.textContent=t(now.id+'.n');
   const g=$('#goto'); if(g) g.href=now.url;
   for(const p of $$('.pack')){
     const on=p.dataset.pack===now.id; p.setAttribute('aria-pressed',on);
@@ -110,7 +111,7 @@ const toggle=id=>{picked.has(id)?picked.delete(id):picked.add(id);update()};
 let turn=0;
 const css=d=>new Promise(done=>{
   const old=$('#skin'); if(old.dataset.of===d) return done(()=>{});
-  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=1`; l.media='not all'; l.dataset.of=d;
+  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=2`; l.media='not all'; l.dataset.of=d;
   const ok=()=>done(use=>{if(use){l.media='all';l.id='skin';old.remove()}else l.remove()});
   l.onload=ok; l.onerror=ok; old.after(l);
 });
@@ -137,7 +138,11 @@ app.addEventListener('click',e=>{
   else if(chip) toggle(chip.dataset.chip);
   else if(pack){now=data.sites.find(x=>x.id===pack.dataset.pack);show(true)}
   else if(q('#all')){picked.clear();update();$('[data-chip]').focus({preventScroll:true})}
-  else if(q('#pull')){const x=draw();if(x){now=x;show(true)}}
+  else if(q('#pull')){
+    // 카드 길이가 달라져도 버튼이 손가락 밑에 그대로 있게 합니다.
+    const b=q('#pull'), top=b.getBoundingClientRect().top, x=draw();
+    if(x){now=x;show(true);scrollBy({top:b.getBoundingClientRect().top-top,behavior:'instant'})}
+  }
 });
 
 try{

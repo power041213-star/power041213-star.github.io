@@ -88,7 +88,7 @@ li a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-under
 .tag{font-size:13px;line-height:1.3;font-weight:500;padding:4px 9px;border-radius:7px;background:#f3ead2;color:#4d3a35}
 .tag.lang{background:#dfeafa;color:#154a8c}
 .tag.ok{background:#d9f0e3;color:#0b5a40}
-.tag.easy{background:#0f7f5f;color:#fff}
+.tag.easy{background:#e9e0fa;color:#4f2f8f}
 .tag.need{background:#ffe0d2;color:#8f2a08}
 .tags .tag{cursor:pointer}
 .tags .tag:hover{box-shadow:0 0 0 2px currentColor}
@@ -318,7 +318,7 @@ for(const row of document.querySelectorAll('.row')) for(const id of row.dataset.
   const src=document.querySelector(`li [data-t="tag.${id}"]`); if(!src) continue;
   const b=chips[id]=document.createElement('button'), t=document.createElement('span');
   b.type='button'; b.className=src.className+' chip'; t.dataset.t='tag.'+id; t.textContent=src.textContent;
-  b.append(t,document.createElement('small')); row.append(b);
+  b.append(t,document.createElement('small')); b.lastChild.textContent=items.filter(x=>x.tags.includes(id)).length; row.append(b);
   b.addEventListener('click',()=>toggle(id));
 }
 let countText='';
@@ -330,8 +330,8 @@ const filter=()=>{
     $(`nav a[href="#${sec.id}"]`).hidden=sec.hidden;
   }
   for(const id in chips){
-    const n=hit.filter(x=>x.tags.includes(id)).length, b=chips[id];
-    b.setAttribute('aria-pressed',picked.has(id)); b.disabled=!n; b.lastChild.textContent=n;
+    const b=chips[id];
+    b.setAttribute('aria-pressed',picked.has(id)); b.disabled=!hit.some(x=>x.tags.includes(id));
   }
   $('#count').textContent=countText.replace('{n}',hit.length);
   $('#all').hidden=!picked.size;

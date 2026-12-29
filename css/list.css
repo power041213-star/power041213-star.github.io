@@ -1,0 +1,71 @@
+/* 아래쪽 목록의 배치입니다. 묶음마다 모양이 다르고, 세 디자인이 함께 씁니다.
+   태그로 고르는 동안(.filtered)에는 모두 똑같은 칸으로 보여 줍니다. */
+main ul{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+main li{position:relative}
+.in{display:flex;flex-direction:column;gap:14px;height:100%}
+.shot{display:block;position:relative;flex:none}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.shot .pic{display:block;position:absolute;right:-14px;bottom:-18px;width:92px;transition:transform .2s}
+.shot.none .pic{position:static;width:min(100%,170px);margin:auto}
+.note{display:block;margin-top:10px;line-height:1.5}
+.note b{display:inline-block;margin-right:4px}
+.txt .tags{margin-top:12px}
+@media(min-width:861px){
+/* 캐릭터 대결: 둘씩 마주 봅니다 */
+main:not(.filtered) #vs ul{grid-template-columns:1fr 1fr;gap:34px 92px}
+main:not(.filtered) #vs .in{flex-direction:row;gap:26px}
+main:not(.filtered) #vs .shot{width:46%}
+main:not(.filtered) #vs li:nth-child(odd) .in{flex-direction:row-reverse}
+main:not(.filtered) #vs li:nth-child(odd):not(:last-child)::after{content:"VS";position:absolute;left:100%;top:50%;width:92px;transform:translateY(-50%) rotate(-8deg);text-align:center;pointer-events:none}
+main:not(.filtered) #vs li:nth-child(even) .pic{right:auto;left:-14px}
+/* AI와 한판: 하나는 크게, 나머지는 줄지어 */
+main:not(.filtered) #ai ul{grid-template-columns:5fr 7fr;gap:16px 34px;align-items:start}
+main:not(.filtered) #ai li:first-child{grid-row:1/span 9;position:sticky;top:76px}
+main:not(.filtered) #ai li:first-child .pic{width:170px}
+main:not(.filtered) #ai li:not(:first-child) .in{flex-direction:row;gap:24px;align-items:center}
+main:not(.filtered) #ai li:not(:first-child) .shot{width:204px}
+main:not(.filtered) #ai li:not(:first-child) .pic{width:68px}
+/* 나를 알아보기: 가운데 정렬한 결과지 */
+main:not(.filtered) #me ul{grid-template-columns:repeat(3,1fr);gap:30px}
+main:not(.filtered) #me .in{flex-direction:column;text-align:center}
+main:not(.filtered) #me .shot{order:2;margin-top:auto}
+main:not(.filtered) #me .shot .pic{right:calc(50% - 54px);bottom:auto;top:-40px;width:108px}
+main:not(.filtered) #me .txt{padding-bottom:44px}
+main:not(.filtered) #me .tags{justify-content:center}
+main:not(.filtered) #me li:nth-child(1){transform:rotate(-1.4deg)}
+main:not(.filtered) #me li:nth-child(2){transform:translateY(16px) rotate(.8deg)}
+main:not(.filtered) #me li:nth-child(3){transform:rotate(1.7deg)}
+/* 다른 세상 구경: 큰 창문 두 줄 */
+main:not(.filtered) #life ul{grid-template-columns:1fr 1fr;gap:34px 40px;padding-bottom:44px}
+main:not(.filtered) #life li:nth-child(even){transform:translateY(44px)}
+main:not(.filtered) #life li:nth-child(3):last-child{grid-column:1/-1;transform:none;margin-top:30px}
+main:not(.filtered) #life li:nth-child(3):last-child .in{flex-direction:row;gap:30px}
+main:not(.filtered) #life li:nth-child(3):last-child .shot{width:50%}
+main:not(.filtered) #life .shot .pic{width:120px}
+main:not(.filtered) #life li:nth-child(3):last-child .txt{padding-top:20px}
+/* 사람들과 함께: 번갈아 말하는 말풍선 */
+main:not(.filtered) #with ul{display:flex;flex-direction:column;gap:22px}
+main:not(.filtered) #with li{width:min(100%,830px);padding-left:130px}
+main:not(.filtered) #with li:nth-child(even){align-self:flex-end;padding:0 130px 0 0}
+main:not(.filtered) #with .in{flex-direction:row-reverse;gap:26px;align-items:center}
+main:not(.filtered) #with .shot{position:static;width:230px}
+main:not(.filtered) #with .txt{flex:1}
+main:not(.filtered) #with .pic{width:104px;left:0;right:auto;top:12px;bottom:auto}
+main:not(.filtered) #with li:nth-child(even) .pic{left:auto;right:0}
+main:not(.filtered) #with li::before{content:"";position:absolute;left:108px;top:48px;border:12px solid transparent;border-right-color:var(--edge);border-left-width:0;border-right-width:22px}
+main:not(.filtered) #with li:nth-child(even)::before{left:auto;right:108px;border:12px solid transparent;border-left-color:var(--edge);border-right-width:0;border-left-width:22px}
+}
+@media(max-width:860px){
+main ul{gap:24px}
+main:not(.filtered) #vs li:nth-child(odd):not(:last-child)::after{content:"VS";display:block;text-align:center;margin:18px 0 -6px}
+main:not(.filtered) #vs li:nth-child(odd) a{height:auto}
+/* 휴대폰에서는 목록이 너무 길지 않게 작은 화면을 옆에 둡니다 */
+main:not(.filtered) :is(#ai li:not(:first-child),#with li,#other li) .in{display:block}
+main:not(.filtered) :is(#ai li:not(:first-child),#with li,#other li) .shot{float:right;width:40%;margin:0 0 14px 14px}
+main:not(.filtered) :is(#ai li:not(:first-child),#with li,#other li) .pic{width:52px;right:-8px;bottom:-12px}
+main:not(.filtered) :is(#ai,#with,#other) .in::after{content:"";display:block;clear:both}
+main:not(.filtered) :is(#ai li:not(:first-child),#with li,#other li) .tags{clear:both}
+main:not(.filtered) #with li:nth-child(odd){margin-right:22px}
+main:not(.filtered) #with li:nth-child(even){margin-left:22px}
+.shot .pic{right:-8px}
+}

@@ -21,6 +21,12 @@ const color=x=>data.categories.find(c=>c.id===x.cat).color;
 // ---- 모든 디자인이 함께 쓰는 조각
 const tags=x=>`<span class="tags">${x.tags.map(id=>`<span class="tag ${kind[id]}" data-tag="${id}">${T('tag.'+id)}</span>`).join('')}</span>`;
 const warn=x=>dict[x.id+'.w']||en[x.id+'.w']?`<span class="warn">${T(x.id+'.w')}</span>`:'';
+const note=x=>`<span class="note"><b>${T(x.tried?'note.tried':'note.look')}</b> ${T(x.id+'.v')}</span>`;
+const shot=x=>x.shot?`<img src="shots/${x.id}.webp" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
+// 지금 고른 언어로도 영어로도 못 쓰는 곳은 목록 맨 아래로 모으고 상자에서도 뺍니다.
+const usable=x=>[lang,'en','nolang'].some(l=>x.tags.includes(l));
+const sections=()=>[...data.categories.map(c=>({...c,sites:data.sites.filter(x=>x.cat===c.id&&usable(x))})),
+  {id:'other',color:'#6b6478',sites:data.sites.filter(x=>!usable(x))}].filter(c=>c.sites.length);
 const go=x=>`<a class="go" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${T('go')}</a>`;
 const select=(id,label,opts,val)=>`<label class="pick"><span>${T(label)}</span><select id="${id}">${opts.map(([v,n])=>`<option value="${v}"${v===val?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
 const bar=()=>`<div class="bar">${select('design','design',Object.keys(DESIGNS).map(d=>[d,t('design.'+d)]),design)}${select('lang','language',LANGS,lang)}</div>`;
@@ -38,7 +44,7 @@ toys:{art:toy,
 <div class="carton"><svg class="flaps" viewBox="0 0 560 100" aria-hidden="true"><g stroke="#1c2a8c" stroke-width="6" stroke-linejoin="round"><path d="M66 46 4 6l28 86 44 6zM494 46l62-40-28 86-44 6z" fill="#c98b4a"/><g stroke-width="5"><circle cx="112" cy="62" r="42" fill="#ffdd1f"/><circle cx="452" cy="60" r="42" fill="#41c7e8"/><circle cx="194" cy="72" r="42" fill="#fffef8"/><circle cx="370" cy="70" r="42" fill="#ff8b2b"/><circle cx="282" cy="78" r="44" fill="#ff8db9"/></g></g></svg>
 <div class="box"><b><span class="label">${T('toys.box')}</span><span class="now" aria-hidden="true"></span></b>${pullBtn()}${sw()}${hint()}</div></div></div>
 <div id="card" class="slip" aria-live="polite"></div></div>`,
-  card:x=>`<b class="cat">${T(x.cat+'.t')}</b><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}</p>${warn(x)}${tags(x)}${go(x)}`,
+  card:x=>`${x.shot?`<span class="peek">${shot(x)}</span>`:''}<b class="cat">${T(x.cat+'.t')}</b><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}</p>${note(x)}${warn(x)}${tags(x)}${go(x)}`,
   big:toy},
 arcade:{art:pixel,
   hero:()=>`${bar()}<div class="grid"><div class="say">${logo(true)}${lead()}
@@ -46,25 +52,25 @@ arcade:{art:pixel,
 <div class="body"><div class="bezel"><p class="power"><i></i>${T('arcade.power')}</p><div class="lcd"><div id="card" class="anim" aria-live="polite"></div></div></div>
 <div class="opts">${sw()}${hint()}</div>
 <div class="keys"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42 6h36v36h36v36H78v36H42V78H6V42h36z" fill="#1a1530"/><path d="M42 6h36v36h36v30H78v36H42V72H6V42h36z" fill="#3b3555"/><circle cx="60" cy="57" r="13" fill="#2c2743"/></svg><div class="ab"><a id="goto" class="go" target="_blank" rel="noopener noreferrer">${T('go')}</a>${pullBtn()}</div></div></div></div>`,
-  card:x=>`<div class="shot">${pixel(x)}<b>${T(x.cat+'.t')}</b></div><div><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}<i class="cur"></i></p>${warn(x)}${tags(x)}</div>`},
+  card:x=>`<div class="screen">${pixel(x)}<b>${T(x.cat+'.t')}</b></div><div><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}<i class="cur"></i></p>${note(x)}${warn(x)}${tags(x)}</div>`},
 cabinet:{art:sketch,
   hero:()=>`${bar()}<div class="grid"><div class="say"><div class="plate"><i></i><i></i><i></i><i></i>${logo()}<p>${T('cabinet.sub')}</p></div>${lead()}
-<div class="drawers">${data.categories.slice(0,4).map(c=>`<a href="#${c.id}" data-sec="${c.id}"><span>${T(c.id+'.t')}</span><i></i></a>`).join('')}</div></div>
+<div class="drawers">${sections().slice(0,4).map(c=>`<a href="#${c.id}" data-sec="${c.id}"><span>${T(c.id+'.t')}</span><i></i></a>`).join('')}</div></div>
 <div class="desk"><div class="lift"><div class="anim" id="paper"><svg class="clip" viewBox="0 0 40 110" aria-hidden="true"><path d="M10 34v48a11 11 0 0 0 22 0V22a9 9 0 0 0-18 0v54a4 4 0 0 0 9 0V34" fill="none" stroke="#8d979f" stroke-width="4" stroke-linecap="round"/></svg><div id="card" aria-live="polite"></div></div></div>
 <div class="rackpaper" aria-hidden="true"></div><div class="drawer"><b>${T('cabinet.drawer')}</b>${pullBtn()}${sw()}${hint()}</div></div></div>`,
-  card:x=>`<p class="head"><b>${T('cabinet.no',{n:num(x)})}</b><b>${T(x.cat+'.t')}</b></p><div class="polaroid">${sketch(x)}</div><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}</p>${warn(x)}${tags(x)}${go(x)}`}
+  card:x=>`<p class="head"><b>${T('cabinet.no',{n:num(x)})}</b><b>${T(x.cat+'.t')}</b></p><div class="polaroid">${shot(x)||sketch(x)}</div><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}</p>${note(x)}${warn(x)}${tags(x)}${go(x)}`}
 };
 
 // ---- 태그 고르기와 전체 목록 (세 디자인이 같은 내용을 씁니다)
-const list=()=>`<nav aria-label="${T('kinds')}"><div>${data.categories.map(c=>`<a href="#${c.id}" data-sec="${c.id}">${T(c.id+'.t')}</a>`).join('')}</div></nav>
+const list=()=>`<nav aria-label="${T('kinds')}"><div>${sections().map(c=>`<a href="#${c.id}" data-sec="${c.id}">${T(c.id+'.t')}</a>`).join('')}</div></nav>
 <main><div class="find" id="find"><div class="fh"><h2>${T('find')}</h2><p id="count" role="status"></p><button id="all" type="button" hidden>${T('all')}</button></div>
 ${data.tagGroups.map(g=>`<div class="row" role="group" aria-label="${T(g.id)}"><b>${T(g.id)}</b>${g.tags.map(({id,kind})=>`<button type="button" class="chip tag ${kind}" data-chip="${id}"><span>${T('tag.'+id)}</span> <small>${data.sites.filter(x=>x.tags.includes(id)).length}</small></button>`).join('')}</div>`).join('')}</div>
-${data.categories.map(c=>`<section id="${c.id}" style="--c:${c.color}"><header><h2>${T(c.id+'.t')}</h2><p>${T(c.id+'.s')}</p>${c.id==='with'?`<p class="safe">${T('safe')}</p>`:''}</header>
-<ul>${data.sites.filter(x=>x.cat===c.id).map(x=>`<li data-id="${x.id}"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="in" data-no="${num(x)}"><span class="pic">${DESIGNS[design].art(x)}</span><span class="txt"><strong>${T(x.id+'.n')}</strong><span class="d">${T(x.id+'.d')}</span>${warn(x)}</span>${tags(x)}</span></a></li>`).join('')}</ul></section>`).join('')}
-</main><footer><p>${T('foot1')}</p><p>${T('foot2')}</p></footer>`;
+${sections().map(c=>`<section id="${c.id}" style="--c:${c.color}"><header><h2>${T(c.id+'.t')}</h2><p>${T(c.id+'.s')}</p>${c.sites.some(x=>x.strangers)?`<p class="safe">${T('safe')}</p>`:''}</header>
+<ul>${c.sites.map(x=>`<li data-id="${x.id}"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="in" data-no="${num(x)}"><span class="shot${x.shot?'':' none'}">${shot(x)}<span class="pic">${DESIGNS[design].art(x)}</span></span><span class="txt"><strong>${T(x.id+'.n')}</strong><span class="d">${T(x.id+'.d')}</span>${note(x)}${warn(x)}${tags(x)}</span></span></a></li>`).join('')}</ul></section>`).join('')}
+</main><footer><p>${T('foot1')}</p><p>${T('foot2')}</p><p>${T('foot3')}</p></footer>`;
 
 const hits=()=>data.sites.filter(x=>[...picked].every(id=>x.tags.includes(id)));
-const pool=()=>(only?hits():data.sites).filter(x=>!x.strangers);
+const pool=()=>(only&&picked.size?hits():data.sites.filter(usable)).filter(x=>!x.strangers);
 
 const show=animate=>{
   const D=DESIGNS[design];
@@ -88,17 +94,18 @@ const draw=()=>{
   return deck.pop();
 };
 const update=()=>{
-  const hit=hits(), n=pool().length; deck=[];
+  const hit=hits(), inBox=pool(), n=inBox.length; deck=[];
   for(const li of $$('main li')) li.hidden=!hit.some(x=>x.id===li.dataset.id);
-  for(const c of data.categories){
-    const off=!hit.some(x=>x.cat===c.id); $('#'+c.id).hidden=off;
+  $('main').classList.toggle('filtered',picked.size>0);
+  for(const c of sections()){
+    const off=!c.sites.some(x=>hit.includes(x)); $('#'+c.id).hidden=off;
     for(const a of $$(`nav [data-sec="${c.id}"]`)) a.hidden=off;
   }
   for(const b of $$('[data-chip]')){const id=b.dataset.chip;b.setAttribute('aria-pressed',picked.has(id));b.disabled=!hit.some(x=>x.tags.includes(id))}
   $('#count').textContent=t('count',{n:hit.length}); $('#all').hidden=!picked.size;
   $('#pull').disabled=!n;
   $('#hint').textContent=t('box.'+(!only?'any':!picked.size?'none':n?'match':'empty'),{n}); $('#choose').hidden=!only;
-  for(const p of $$('.pack')) p.hidden=only&&!hit.some(x=>x.id===p.dataset.pack);
+  for(const p of $$('.pack')) p.hidden=!inBox.some(x=>x.id===p.dataset.pack);
 };
 const render=()=>{
   root.lang=lang; root.dataset.design=design; document.title=t('title');
@@ -111,14 +118,14 @@ const toggle=id=>{picked.has(id)?picked.delete(id):picked.add(id);update()};
 let turn=0;
 const css=d=>new Promise(done=>{
   const old=$('#skin'); if(old.dataset.of===d) return done(()=>{});
-  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=2`; l.media='not all'; l.dataset.of=d;
+  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=3`; l.media='not all'; l.dataset.of=d;
   const ok=()=>done(use=>{if(use){l.media='all';l.id='skin';old.remove()}else l.remove()});
   l.onload=ok; l.onerror=ok; old.after(l);
 });
 const change=async(kindOf,v)=>{
   const me=++turn, y=scrollY;
   if(kindOf==='design'){const apply=await css(v); if(me!==turn) return apply(false); apply(true); design=v}
-  else{let d; try{d=v==='en'?en:await getJSON(`lang/${v}.json`)}catch{$('#lang').value=lang;return} if(me!==turn) return; dict=d; lang=v}
+  else{let d; try{d=v==='en'?en:await getJSON(`lang/${v}.json`)}catch{$('#lang').value=lang;return} if(me!==turn) return; dict=d; lang=v; if(!usable(now)){deck=[];now=draw()||now}}
   save(kindOf,v);
   const u=new URL(location); if(u.searchParams.has(kindOf)){u.searchParams.delete(kindOf);history.replaceState(null,'',u)}
   render(); scrollTo({top:y,behavior:'instant'}); $('#'+kindOf).focus({preventScroll:true});

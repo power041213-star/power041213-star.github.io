@@ -1,4 +1,4 @@
-import {toy,pixel,sketch} from './art.js?v=17';
+import {toy,pixel,sketch} from './art.js?v=18';
 
 // 첫 화면(index.html)과 사이트 목록(list.html)이 이 파일을 함께 씁니다. html의 data-page가 list면 목록을 그립니다.
 // 언어 더하기: lang/ko.json을 복사해 번역하고(예: lang/ja.json) 아래 LANGS에 한 줄을 더합니다.
@@ -37,7 +37,7 @@ const color=x=>data.categories.find(c=>c.id===x.cat).color;
 const tags=x=>`<span class="tags">${x.tags.map(id=>`<span class="tag ${kind[id]}" data-tag="${id}">${T('tag.'+id)}</span>`).join('')}</span>`;
 const warn=x=>dict[x.id+'.w']||en[x.id+'.w']?`<span class="warn">${T(x.id+'.w')}</span>`:'';
 const note=x=>`<span class="note"><b>${T(x.tried?'note.tried':'note.look')}</b> ${T(x.id+'.v')}</span>`;
-const shot=x=>x.shot?`<img src="shots/${x.id}.webp?v=17" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
+const shot=x=>x.shot?`<img src="shots/${x.id}.webp?v=18" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
 // 지금 고른 언어로도 영어로도 못 쓰는 곳은 목록 맨 아래로 모으고 상자에서도 뺍니다.
 const usable=x=>[lang,'en','nolang'].some(l=>x.tags.includes(l));
 const sections=()=>[...data.categories.map(c=>({...c,sites:data.sites.filter(x=>x.cat===c.id&&usable(x))})),
@@ -55,10 +55,15 @@ const sw=()=>`<label class="sw"><input id="only" type="checkbox" role="switch"${
 const hint=()=>`<p class="hint"><span id="hint" role="status"></span> <a href="#find" id="choose" hidden>${T('choose')}</a></p>`;
 const logo=(two)=>`<h1>${two?'Bored<br>Pop':'BoredPop'} <small>AI</small></h1>`;
 
+// 사이트가 늘어선 진열대: 하나를 누르면 그 카드가 나옵니다. 모양은 디자인마다 다릅니다. (딱지 진열판, 팩 상자, 서류철 꽂이)
+const shelf=()=>`<div class="packs"><div class="ph"><b>${T('shelf.'+design)}</b><button type="button" data-roll="-1" aria-label="${T('shelf.prev')}">◀</button><button type="button" data-roll="1" aria-label="${T('shelf.next')}">▶</button></div>
+<div class="rack">${data.sites.filter(x=>!x.strangers).map(x=>`<button type="button" class="pack" data-pack="${x.id}" style="--c:${color(x)}" title="${T(x.id+'.n')}" aria-label="${T('shelf.pick',{name:t(x.id+'.n')})}"><span>${DESIGNS[design].art(x)}</span><b>${T(x.id+'.n')}</b></button>`).join('')}</div></div>`;
+
 // ---- 디자인마다 다른 첫 화면. card는 꺼낸 카드의 글, big은 큰 그림입니다.
 const DESIGNS={
 toys:{art:toy,
-  hero:()=>`${bar()}<div class="grid"><div class="say">${logo(true)}${lead()}</div>
+  hero:()=>`${bar()}<div class="grid"><div class="say">${logo()}${lead()}
+${shelf()}</div>
 <div class="disc"><div id="big" class="anim"></div>
 <div class="carton"><svg class="flaps" viewBox="0 0 560 100" aria-hidden="true"><g stroke="#1c2a8c" stroke-width="6" stroke-linejoin="round"><path d="M66 46 4 6l28 86 44 6zM494 46l62-40-28 86-44 6z" fill="#c98b4a"/><g stroke-width="5"><circle cx="112" cy="62" r="42" fill="#ffdd1f"/><circle cx="452" cy="60" r="42" fill="#41c7e8"/><circle cx="194" cy="72" r="42" fill="#fffef8"/><circle cx="370" cy="70" r="42" fill="#ff8b2b"/><circle cx="282" cy="78" r="44" fill="#ff8db9"/></g></g></svg>
 <div class="box"><b><span class="label">${T('toys.box')}</span><span class="now" aria-hidden="true"></span></b>${pullBtn()}${sw()}${hint()}</div></div></div>
@@ -67,14 +72,14 @@ toys:{art:toy,
   big:toy},
 arcade:{art:pixel,
   hero:()=>`${bar()}<div class="grid"><div class="say">${logo(true)}${lead()}
-<div class="packs"><b>${T('arcade.packs')}</b><div class="rack">${data.sites.filter(x=>!x.strangers).map(x=>`<button type="button" class="pack" data-pack="${x.id}" style="--c:${color(x)}" aria-label="${T('arcade.insert',{name:t(x.id+'.n')})}"><span>${pixel(x)}</span><i></i></button>`).join('')}</div></div></div>
+${shelf()}</div>
 <div class="body"><div class="bezel"><p class="power"><i></i>${T('arcade.power')}</p><div class="lcd"><div id="card" class="anim" aria-live="polite"></div></div></div>
 <div class="opts">${sw()}${hint()}</div>
 <div class="keys"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42 6h36v36h36v36H78v36H42V78H6V42h36z" fill="#1a1530"/><path d="M42 6h36v36h36v30H78v36H42V72H6V42h36z" fill="#3b3555"/><circle cx="60" cy="57" r="13" fill="#2c2743"/></svg><div class="ab"><a id="goto" class="go" target="_blank" rel="noopener noreferrer">${T('go')}</a>${pullBtn()}</div></div></div></div>`,
   card:x=>`<div class="screen">${pixel(x)}<b>${T(x.cat+'.t')}</b></div><div>${from(x)}<h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}<i class="cur"></i></p>${note(x)}${warn(x)}${tags(x)}${acts(x)}</div>`},
 cabinet:{art:sketch,
   hero:()=>`${bar()}<div class="grid"><div class="say"><div class="plate"><i></i><i></i><i></i><i></i>${logo()}<p>${T('cabinet.sub')}</p></div>${lead()}
-<div class="drawers">${sections().slice(0,4).map(c=>`<a href="list.html#${c.id}"><span>${T(c.id+'.t')}</span><i></i></a>`).join('')}</div></div>
+${shelf()}</div>
 <div class="desk"><div class="lift"><div class="anim" id="paper"><svg class="clip" viewBox="0 0 40 110" aria-hidden="true"><path d="M10 34v48a11 11 0 0 0 22 0V22a9 9 0 0 0-18 0v54a4 4 0 0 0 9 0V34" fill="none" stroke="#8d979f" stroke-width="4" stroke-linecap="round"/></svg><div id="card" aria-live="polite"></div></div></div>
 <div class="rackpaper" aria-hidden="true"></div><div class="drawer"><b>${T('cabinet.drawer')}</b>${pullBtn()}${sw()}${hint()}</div></div></div>`,
   card:x=>`<p class="head"><b>${T('cabinet.no',{n:num(x)})}</b><b>${T(x.cat+'.t')}</b></p>${from(x)}<div class="polaroid">${shot(x)||sketch(x)}</div><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}</p>${note(x)}${warn(x)}${tags(x)}${go(x)}${acts(x)}`}
@@ -114,9 +119,16 @@ const show=animate=>{
   const g=$('#goto'); if(g) g.href=now.url;
   for(const p of $$('.pack')){
     const on=p.dataset.pack===now.id; p.setAttribute('aria-pressed',on);
-    if(on){const r=p.parentNode;r.scrollLeft=p.offsetLeft-r.offsetLeft-(r.clientWidth-p.offsetWidth)/2}
+    if(on){const r=p.parentNode,a=p.getBoundingClientRect(),b=r.getBoundingClientRect(); if(a.left<b.left||a.right>b.right) r.scrollLeft=p.offsetLeft-r.offsetLeft-(r.clientWidth-p.offsetWidth)/2}
   }
   if(animate) for(const a of $$('.anim')){a.classList.remove('play');a.getBoundingClientRect();a.classList.add('play')}
+};
+// 진열대에서 골랐는데 카드 이름이 화면 밖에 있으면(휴대폰) 보이는 곳까지 옮깁니다.
+const reveal=()=>{
+  // 카드가 움직이는 중이라, 움직임을 뺀 제자리(offsetTop)로 잽니다.
+  const n=$('.now'), e=n?.offsetParent?n:$('#card h2'); let y=-scrollY;
+  for(let o=e;o;o=o.offsetParent) y+=o.offsetTop;
+  if(y<0||y+e.offsetHeight>innerHeight-60) scrollBy({top:y-innerHeight*.55});
 };
 // 카드를 섞어 두고 한 장씩 꺼냅니다. 다 꺼내면 다시 섞습니다.
 const draw=()=>{
@@ -200,7 +212,7 @@ book.addEventListener('click',e=>{
 let turn=0;
 const css=d=>new Promise(done=>{
   const old=$('#skin'); if(old.dataset.of===d) return done(()=>{});
-  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=17`; l.media='not all'; l.dataset.of=d;
+  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=18`; l.media='not all'; l.dataset.of=d;
   const ok=()=>done(use=>{if(use){l.media='all';l.id='skin';old.remove()}else l.remove()});
   l.onload=ok; l.onerror=ok; old.after(l);
 });
@@ -230,7 +242,8 @@ app.addEventListener('click',e=>{
   else if(q('[data-did]')) mark(q('[data-did]').dataset.did);
   else if(q('#share')) share(now);
   else if(chip) toggle(chip.dataset.chip);
-  else if(pack){unwrap();now=data.sites.find(x=>x.id===pack.dataset.pack);show(true)}
+  else if(pack){unwrap();now=data.sites.find(x=>x.id===pack.dataset.pack);show(true);reveal()}
+  else if(q('[data-roll]')){const r=$('.rack');r.scrollBy({left:q('[data-roll]').dataset.roll*r.clientWidth*.85})}
   else if(q('#all')){picked.clear();update();$('[data-chip]').focus({preventScroll:true})}
   else if(q('#pull')){
     // 카드 길이가 달라져도 버튼이 손가락 밑에 그대로 있게 합니다.

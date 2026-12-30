@@ -51,3 +51,12 @@ footer{padding-block:28px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 #card:has(.peek,.polaroid) h2{display:flow-root;min-width:min-content;overflow-wrap:normal;word-break:keep-all}
+
+/* 첫 화면의 진열대 */
+.packs{margin-top:18px}
+.ph{display:flex;align-items:center;gap:8px}
+.ph b{margin-right:auto}
+.ph button{width:44px;height:44px;padding:0;border:0;background:none;font-size:16px;line-height:1}
+.rack{display:flex;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;overscroll-behavior-x:contain}
+.pack{flex:none}
+@media(prefers-reduced-motion:reduce){.rack{scroll-behavior:auto}}

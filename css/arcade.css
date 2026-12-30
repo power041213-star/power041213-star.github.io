@@ -6,19 +6,20 @@ body{background:var(--k);color:#fff;font:400 18px/1.65 Galmuri11,"Malgun Gothic"
 .hero{padding-bottom:52px;background:conic-gradient(#137a7d 25%,transparent 0 50%,#137a7d 0 75%,transparent 0) 0 0/64px 64px var(--t);overflow:hidden}
 .pick select{background-color:#e9e4f2;color:var(--k);border:0;border-radius:0;box-shadow:0 5px 0 var(--k)}
 .pick span{background:var(--k);padding:2px 8px}
-.grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 48px;align-items:center;margin-top:26px}
+.grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 48px;align-items:start;margin-top:26px}
 h1{font-weight:700;font-size:clamp(56px,7vw,84px);line-height:1;letter-spacing:-2px;color:var(--y);text-shadow:0 6px 0 var(--k),6px 0 0 var(--k),6px 6px 0 var(--k),-3px 0 0 var(--k),0 -3px 0 var(--k)}
 h1 small{font-size:.5em;color:#fff}
 .lead{margin:22px 0 26px;font-size:19px;max-width:24em;background:#0d5f62;padding:8px 14px}
 .packs{background:var(--k);padding:16px 14px 0;clip-path:var(--px)}
-.packs>b{color:var(--y)}
-.rack{display:flex;align-items:flex-end;gap:6px;height:178px;overflow-x:auto;overflow-y:hidden;margin-top:8px;scrollbar-color:#8f7fd0 #3a2d68;scroll-behavior:smooth}
+.ph{color:var(--y)}
+.rack{display:flex;align-items:flex-end;gap:6px;height:178px;overflow-x:auto;overflow-y:hidden;margin-top:0;scrollbar-color:#8f7fd0 #3a2d68;scroll-behavior:smooth}
 .pack{flex:1 0 46px;max-width:74px;height:140px;padding:12px 4px 0;border:0;background:var(--c);box-shadow:inset -5px 0 0 #0003,inset 5px 0 0 #fff3;display:flex;flex-direction:column;align-items:center;gap:9px;transition:transform .18s steps(3);transform:translateY(8px)}
 .pack:hover{transform:none}
 .pack:focus-visible{outline-offset:-4px}
 .pack[aria-pressed=true]{transform:translateY(56px)}
 .pack span{display:block;width:88%;background:#e9f0c0;padding:4px}
-.pack i{width:60%;height:4px;background:#0004;box-shadow:0 9px 0 #0004,0 18px 0 #0004}
+.pack b{display:none}
+.pack::after{content:"";width:60%;height:4px;background:#0004;box-shadow:0 9px 0 #0004,0 18px 0 #0004}
 .body{background:#e9e4f2;color:var(--k);border-radius:34px 34px 110px 34px;padding:28px clamp(14px,3.2vw,38px) 34px;box-shadow:inset -12px -14px 0 #c2b8d8,inset 8px 8px 0 #fff,0 18px 0 var(--k)}
 .bezel{background:#4a4462;border-radius:16px 16px 56px 16px;padding:12px clamp(10px,2.4vw,30px) 28px;box-shadow:inset 0 6px 0 #332e48}
 .power{color:#ddd6ee;font-size:15px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
@@ -86,5 +87,5 @@ footer{background:#17102f}
 @keyframes scan{0%{clip-path:inset(0 0 100% 0)}20%{clip-path:inset(0 0 75% 0)}40%{clip-path:inset(0 0 50% 0)}60%{clip-path:inset(0 0 30% 0)}80%{clip-path:inset(0 0 12% 0)}100%{clip-path:inset(0)}}
 @keyframes blink{50%{opacity:0}}
 .play{animation:scan .55s steps(1)}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:22px}.say{display:contents}.lead{margin:0;max-width:none}.packs{order:1;margin-top:14px}h1 br{display:none}h1{font-size:clamp(46px,12vw,72px)}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:22px}.say{display:contents}.lead{margin:0;max-width:none}.packs{margin-top:0}h1 br{display:none}h1{font-size:clamp(46px,12vw,72px)}}
 @media(max-width:560px){#card{grid-template-columns:minmax(0,1fr);gap:12px}.screen{display:flex;align-items:center;gap:14px}.screen svg{width:92px}.screen b{margin:0}.keys svg{width:84px}.keys .go{width:84px;height:84px;font-size:16px}#pull{width:104px;height:104px;font-size:18px}.ab{gap:10px}.body{border-radius:28px 28px 84px 28px}.rack{height:168px}}

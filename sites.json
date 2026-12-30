@@ -66,6 +66,7 @@
 {"id": "doomscroll", "cat": "made", "url": "https://gisnep.com/doomscroll/", "tags": ["free", "en", "rank"], "icon": "M10 4h12v24H10zM16 9v12M12 17l4 4 4-4", "tried": true, "shot": true},
 {"id": "ferro", "cat": "made", "url": "https://shabsand.github.io/ferro/play/", "tags": ["free", "en", "daily"], "icon": "M7 5v11a9 9 0 0 0 18 0V5h-6v11a3 3 0 0 1-6 0V5zM7 10h6M19 10h6", "shot": true},
 {"id": "ochibo2", "cat": "made", "url": "https://game.nishiibe.com/ochibo2/", "tags": ["free", "en", "ko", "ja"], "icon": "M16 28V9M16 14c-6 0-7-4-7-8 5 0 7 4 7 8zM16 14c6 0 7-4 7-8-5 0-7 4-7 8zM16 22c-6 0-7-4-7-8M16 22c6 0 7-4 7-8", "tried": true, "shot": true},
+{"id": "biri", "cat": "made", "url": "https://biri.hitorikoubou.com/", "tags": ["free", "en", "ko", "ja", "zh"], "icon": "M18 4 8 18h7l-2 10 11-15h-7z", "tried": true},
 {"id": "judge", "cat": "fun", "url": "https://keigamesstudio.com/baka/saibankan/", "tags": ["free", "en", "ko", "ja", "zh", "more"], "icon": "M7 9l8-5 6 9-8 5zM16 14l11 8M5 27h14", "tried": true, "shot": true},
 {"id": "cymbal", "cat": "fun", "url": "https://kimyou-museum.com/cymbal/", "tags": ["free", "en", "ko", "ja", "zh"], "icon": "M12 5c-9 3-9 19 0 22zM20 5c9 3 9 19 0 22zM16 8v3M16 21v3", "tried": true, "shot": true},
 {"id": "milkmaid", "cat": "fun", "url": "https://keigamesstudio.com/baka/milkmaid/", "tags": ["free", "en", "ko", "ja", "zh", "more"], "icon": "M6 16h20c0 8-4 11-10 11S6 24 6 16zM12 4v8M20 4l-4 8", "tried": true, "shot": true},

@@ -1,12 +1,13 @@
-import {toy,pixel,sketch} from './art.js?v=15';
+import {toy,pixel,sketch} from './art.js?v=16';
 
+// 첫 화면(index.html)과 사이트 목록(list.html)이 이 파일을 함께 씁니다. html의 data-page가 list면 목록을 그립니다.
 // 언어 더하기: lang/ko.json을 복사해 번역하고(예: lang/ja.json) 아래 LANGS에 한 줄을 더합니다.
 // 사이트 더하기: sites.json에 한 줄을 더하고, lang 폴더의 모든 파일에 이름(.n)과 설명(.d)을 더합니다.
 const LANGS=[['en','English'],['ko','한국어']];
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-const app=$('#app'), root=document.documentElement;
+const app=$('#app'), root=document.documentElement, onList=root.dataset.page==='list';
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const getJSON=async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error(p+' '+r.status);return r.json()};
 
@@ -17,6 +18,15 @@ const keep=()=>{save('album',JSON.stringify([...got]));save('did',JSON.stringify
 
 let data, en, dict, lang, design, now, gift, deck=[], only=false;
 const picked=new Set();
+// 고른 태그: 첫 화면은 이 탭에만 기억하고, 목록은 주소(?tag=)에 남깁니다.
+const remember=()=>{
+  if(onList){const u=new URL(location);picked.size?u.searchParams.set('tag',[...picked].join()):u.searchParams.delete('tag');history.replaceState(null,'',u.href.replace(/%2C/g,','))}
+  else try{sessionStorage.setItem('box',JSON.stringify({only,picked:[...picked]}))}catch{}
+};
+const recall=()=>{
+  let s={}; try{s=onList?{picked:(new URLSearchParams(location.search).get('tag')||'').split(',')}:JSON.parse(sessionStorage.getItem('box'))||{}}catch{}
+  only=!onList&&!!s.only; for(const id of s.picked||[]) if(kind[id]) picked.add(id);
+};
 const t=(k,v={})=>String(dict[k]??en[k]??k).replace(/\{(\w+)\}/g,(m,n)=>v[n]??m);
 const T=(k,v)=>esc(t(k,v));
 const kind={};
@@ -27,7 +37,7 @@ const color=x=>data.categories.find(c=>c.id===x.cat).color;
 const tags=x=>`<span class="tags">${x.tags.map(id=>`<span class="tag ${kind[id]}" data-tag="${id}">${T('tag.'+id)}</span>`).join('')}</span>`;
 const warn=x=>dict[x.id+'.w']||en[x.id+'.w']?`<span class="warn">${T(x.id+'.w')}</span>`:'';
 const note=x=>`<span class="note"><b>${T(x.tried?'note.tried':'note.look')}</b> ${T(x.id+'.v')}</span>`;
-const shot=x=>x.shot?`<img src="shots/${x.id}.webp?v=15" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
+const shot=x=>x.shot?`<img src="shots/${x.id}.webp?v=16" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
 // 지금 고른 언어로도 영어로도 못 쓰는 곳은 목록 맨 아래로 모으고 상자에서도 뺍니다.
 const usable=x=>[lang,'en','nolang'].some(l=>x.tags.includes(l));
 const sections=()=>[...data.categories.map(c=>({...c,sites:data.sites.filter(x=>x.cat===c.id&&usable(x))})),
@@ -38,7 +48,7 @@ const didBtn=(x,key='did')=>`<button type="button" class="did" data-did="${x.id}
 const acts=x=>`<span class="acts">${didBtn(x)}<button type="button" id="share">${T('share')}</button></span>`;
 const from=x=>gift===x.id?`<p class="gift">${T('gift')}</p>`:'';
 const select=(id,label,opts,val)=>`<label class="pick"><span>${T(label)}</span><select id="${id}">${opts.map(([v,n])=>`<option value="${v}"${v===val?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
-const bar=()=>`<div class="bar">${select('design','design',Object.keys(DESIGNS).map(d=>[d,t('design.'+d)]),design)}${select('lang','language',LANGS,lang)}<a class="jump" href="tools.html">${T('tools')}</a><button id="album" type="button" aria-haspopup="dialog">${T('album')} <b></b></button></div>`;
+const bar=()=>`<div class="bar">${select('design','design',Object.keys(DESIGNS).map(d=>[d,t('design.'+d)]),design)}${select('lang','language',LANGS,lang)}${onList?`<a class="jump" href="./">${T('to.home')}</a>`:`<a class="jump" href="list.html">${T('to.list')}</a>`}<a class="jump" href="tools.html">${T('tools')}</a><button id="album" type="button" aria-haspopup="dialog">${T('album')} <b></b></button></div>`;
 const lead=()=>`<p class="lead">${T('lead',{n:data.sites.length})} ${T('how.'+design)}</p>`;
 const pullBtn=()=>`<button id="pull" type="button">${T('pull.'+design)}</button>`;
 const sw=()=>`<label class="sw"><input id="only" type="checkbox" role="switch"${only?' checked':''}><span>${T('only')}</span></label>`;
@@ -64,27 +74,40 @@ arcade:{art:pixel,
   card:x=>`<div class="screen">${pixel(x)}<b>${T(x.cat+'.t')}</b></div><div>${from(x)}<h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}<i class="cur"></i></p>${note(x)}${warn(x)}${tags(x)}${acts(x)}</div>`},
 cabinet:{art:sketch,
   hero:()=>`${bar()}<div class="grid"><div class="say"><div class="plate"><i></i><i></i><i></i><i></i>${logo()}<p>${T('cabinet.sub')}</p></div>${lead()}
-<div class="drawers">${sections().slice(0,4).map(c=>`<a href="#${c.id}" data-sec="${c.id}"><span>${T(c.id+'.t')}</span><i></i></a>`).join('')}</div></div>
+<div class="drawers">${sections().slice(0,4).map(c=>`<a href="list.html#${c.id}"><span>${T(c.id+'.t')}</span><i></i></a>`).join('')}</div></div>
 <div class="desk"><div class="lift"><div class="anim" id="paper"><svg class="clip" viewBox="0 0 40 110" aria-hidden="true"><path d="M10 34v48a11 11 0 0 0 22 0V22a9 9 0 0 0-18 0v54a4 4 0 0 0 9 0V34" fill="none" stroke="#8d979f" stroke-width="4" stroke-linecap="round"/></svg><div id="card" aria-live="polite"></div></div></div>
 <div class="rackpaper" aria-hidden="true"></div><div class="drawer"><b>${T('cabinet.drawer')}</b>${pullBtn()}${sw()}${hint()}</div></div></div>`,
   card:x=>`<p class="head"><b>${T('cabinet.no',{n:num(x)})}</b><b>${T(x.cat+'.t')}</b></p>${from(x)}<div class="polaroid">${shot(x)||sketch(x)}</div><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}</p>${note(x)}${warn(x)}${tags(x)}${go(x)}${acts(x)}`}
 };
 
-// ---- 태그 고르기와 전체 목록 (세 디자인이 같은 내용을 씁니다)
-const list=()=>`<nav aria-label="${T('kinds')}"><div>${sections().map(c=>`<a href="#${c.id}" data-sec="${c.id}">${T(c.id+'.t')}</a>`).join('')}</div></nav>
-<main><div class="find" id="find"><div class="fh"><h2>${T('find')}</h2><p id="count" role="status"></p><button id="all" type="button" hidden>${T('all')}</button></div>
-${data.tagGroups.map(g=>`<div class="row" role="group" aria-label="${T(g.id)}"><b>${T(g.id)}</b>${g.tags.map(({id,kind})=>`<button type="button" class="chip tag ${kind}" data-chip="${id}"><span>${T('tag.'+id)}</span> <small>${data.sites.filter(x=>x.tags.includes(id)).length}</small></button>`).join('')}</div>`).join('')}</div>
+// ---- 태그 고르기 (첫 화면에서는 '고른 태그만'을 켰을 때만 보입니다)
+const find=()=>`<div class="find" id="find"><div class="fh"><h2>${T('find')}</h2><p id="count" role="status"></p><button id="all" type="button" hidden>${T(onList?'all':'clear')}</button>${onList?'':`<a class="jump" id="see">${T('see')}</a>`}</div>
+${data.tagGroups.map(g=>`<div class="row" role="group" aria-label="${T(g.id)}"><b>${T(g.id)}</b>${g.tags.map(({id,kind})=>`<button type="button" class="chip tag ${kind}" data-chip="${id}"><span>${T('tag.'+id)}</span> <small>${data.sites.filter(x=>x.tags.includes(id)).length}</small></button>`).join('')}</div>`).join('')}</div>`;
+
+const foot=()=>`<footer><p>${T('foot1')}</p><p>${T('foot2')}</p><p>${T('foot3')}</p></footer>`;
+
+// ---- 첫 화면: 카드 상자와 다른 페이지로 가는 문
+const home=()=>`<div class="hero">${DESIGNS[design].hero()}</div>
+<main>${find()}<div class="doors"><div class="door"><h2>${T('to.list')}</h2><p>${T('door.list',{n:data.sites.length})}</p><p class="kinds">${sections().map(c=>`<a href="list.html#${c.id}" style="--c:${c.color}">${T(c.id+'.t')}</a>`).join('')}</p><a class="open" href="list.html">${T('door.all')}</a></div>
+<div class="door"><h2>${T('tools')}</h2><p>${T('door.tools')}</p><a class="open" href="tools.html">${T('door.see')}</a></div></div></main>${foot()}`;
+
+// ---- 사이트 목록 페이지 (세 디자인이 같은 내용을 씁니다)
+const list=()=>`<div class="hero top">${bar()}<div class="head"><h1>${T('to.list')}</h1><p class="lead">${T('lead',{n:data.sites.length})}</p></div></div>
+<nav aria-label="${T('kinds')}"><div>${sections().map(c=>`<a href="#${c.id}" data-sec="${c.id}">${T(c.id+'.t')}</a>`).join('')}</div></nav>
+<main>${find()}
 ${sections().map(c=>`<section id="${c.id}" style="--c:${c.color}"><header><h2>${T(c.id+'.t')}</h2><p>${T(c.id+'.s')}</p>${c.sites.some(x=>x.strangers)?`<p class="safe">${T('safe')}</p>`:''}</header>
 <ul>${c.sites.map(x=>`<li data-id="${x.id}"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="in" data-no="${num(x)}"><span class="shot${x.shot?'':' none'}">${shot(x)}<span class="pic">${DESIGNS[design].art(x)}</span></span><span class="txt"><strong>${T(x.id+'.n')}</strong><span class="stamp"${did.has(x.id)?'':' hidden'}>${T('did.on')}</span><span class="d">${T(x.id+'.d')}</span>${note(x)}${warn(x)}${tags(x)}</span></span></a></li>`).join('')}</ul></section>`).join('')}
-</main><footer><p>${T('foot1')}</p><p>${T('foot2')}</p><p>${T('foot3')}</p></footer>`;
+</main>${foot()}`;
 
 const hits=()=>data.sites.filter(x=>[...picked].every(id=>x.tags.includes(id)));
 const pool=()=>(only&&picked.size?hits():data.sites.filter(usable)).filter(x=>!x.strangers);
 
+const badge=()=>{const all=slots(); $('#album b').textContent=`${all.filter(x=>got.has(x.id)).length}/${all.length}`};
 const show=animate=>{
+  if(onList) return badge();
   const D=DESIGNS[design];
   if(!got.has(now.id)&&!now.strangers){got.add(now.id);keep()}
-  const all=slots(); $('#album b').textContent=`${all.filter(x=>got.has(x.id)).length}/${all.length}`;
+  badge();
   $('#card').innerHTML=D.card(now);
   if(D.big) $('#big').innerHTML=D.big(now);
   const n=$('.now'); if(n) n.textContent=t(now.id+'.n');
@@ -105,23 +128,29 @@ const draw=()=>{
   return deck.pop();
 };
 const update=()=>{
-  const hit=hits(), inBox=pool(), n=inBox.length; deck=[];
-  for(const li of $$('main li')) li.hidden=!hit.some(x=>x.id===li.dataset.id);
-  $('main').classList.toggle('filtered',picked.size>0);
-  for(const c of sections()){
-    const off=!c.sites.some(x=>hit.includes(x)); $('#'+c.id).hidden=off;
-    for(const a of $$(`nav [data-sec="${c.id}"]`)) a.hidden=off;
-  }
+  const hit=hits();
   for(const b of $$('[data-chip]')){const id=b.dataset.chip;b.setAttribute('aria-pressed',picked.has(id));b.disabled=!hit.some(x=>x.tags.includes(id))}
   $('#count').textContent=t('count',{n:hit.length}); $('#all').hidden=!picked.size;
-  $('#pull').disabled=!n;
-  $('#hint').textContent=t('box.'+(!only?'any':!picked.size?'none':n?'match':'empty'),{n}); $('#choose').hidden=!only;
-  for(const p of $$('.pack')) p.hidden=!inBox.some(x=>x.id===p.dataset.pack);
+  if(onList){
+    for(const li of $$('main li')) li.hidden=!hit.some(x=>x.id===li.dataset.id);
+    $('main').classList.toggle('filtered',picked.size>0);
+    for(const c of sections()){
+      const off=!c.sites.some(x=>hit.includes(x)); $('#'+c.id).hidden=off;
+      for(const a of $$(`nav [data-sec="${c.id}"]`)) a.hidden=off;
+    }
+  }else{
+    const inBox=pool(), n=inBox.length; deck=[];
+    $('#find').hidden=!only; $('#see').href='list.html'+(picked.size?'?tag='+[...picked].join():'');
+    $('#pull').disabled=!n;
+    $('#hint').textContent=t('box.'+(!only?'any':!picked.size?'none':n?'match':'empty'),{n}); $('#choose').hidden=!only;
+    for(const p of $$('.pack')) p.hidden=!inBox.some(x=>x.id===p.dataset.pack);
+  }
+  remember();
 };
 const render=()=>{
-  root.lang=lang; root.dataset.design=design; document.title=t('title');
+  root.lang=lang; root.dataset.design=design; document.title=onList?`${t('to.list')} - BoredPop AI`:t('title');
   $('meta[name=description]').content=t('lead',{n:data.sites.length});
-  app.innerHTML=`<div class="hero">${DESIGNS[design].hero()}</div>${list()}`;
+  app.innerHTML=onList?list():home();
   update(); show(false);
 };
 const toggle=id=>{picked.has(id)?picked.delete(id):picked.add(id);update()};
@@ -138,7 +167,7 @@ const drawBook=()=>{
 const mark=(id,b)=>{
   did.has(id)?did.delete(id):did.add(id); keep();
   for(const e of $$(`[data-did="${id}"]`)) e.setAttribute('aria-pressed',did.has(id));
-  $(`main li[data-id="${id}"] .stamp`).hidden=!did.has(id);
+  for(const s of $$(`main li[data-id="${id}"] .stamp`)) s.hidden=!did.has(id);
   if(book.open){const y=book.scrollTop; drawBook(); book.scrollTop=y; $(`[data-did="${id}"]`,book).focus({preventScroll:true})}
 };
 let hide;
@@ -171,14 +200,14 @@ book.addEventListener('click',e=>{
 let turn=0;
 const css=d=>new Promise(done=>{
   const old=$('#skin'); if(old.dataset.of===d) return done(()=>{});
-  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=15`; l.media='not all'; l.dataset.of=d;
+  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=16`; l.media='not all'; l.dataset.of=d;
   const ok=()=>done(use=>{if(use){l.media='all';l.id='skin';old.remove()}else l.remove()});
   l.onload=ok; l.onerror=ok; old.after(l);
 });
 const change=async(kindOf,v)=>{
   const me=++turn, y=scrollY;
   if(kindOf==='design'){const apply=await css(v); if(me!==turn) return apply(false); apply(true); design=v}
-  else{let d; try{d=v==='en'?en:await getJSON(`lang/${v}.json`)}catch{$('#lang').value=lang;return} if(me!==turn) return; dict=d; lang=v; if(!usable(now)){deck=[];now=draw()||now}}
+  else{let d; try{d=v==='en'?en:await getJSON(`lang/${v}.json`)}catch{$('#lang').value=lang;return} if(me!==turn) return; dict=d; lang=v; if(now&&!usable(now)){deck=[];now=draw()||now}}
   save(kindOf,v);
   const u=new URL(location); if(u.searchParams.has(kindOf)){u.searchParams.delete(kindOf);history.replaceState(null,'',u)}
   render(); scrollTo({top:y,behavior:'instant'}); $('#'+kindOf).focus({preventScroll:true});
@@ -192,7 +221,9 @@ app.addEventListener('click',e=>{
   const q=s=>e.target.closest(s);
   const tag=q('.tags .tag'), chip=q('[data-chip]'), pack=q('[data-pack]');
   if(tag){
-    e.preventDefault(); picked.clear(); picked.add(tag.dataset.tag); update();
+    e.preventDefault();
+    if(!onList) return location.href='list.html?tag='+tag.dataset.tag;
+    picked.clear(); picked.add(tag.dataset.tag); update();
     $('#find').scrollIntoView(); $(`[data-chip="${tag.dataset.tag}"]`).focus({preventScroll:true});
   }
   else if(q('#album')){drawBook();book.showModal();book.scrollTop=0}
@@ -213,12 +244,18 @@ try{
   design=root.dataset.design; lang=LANGS.some(l=>l[0]===want('lang'))?want('lang'):'en';
   let extra; [data,en,extra]=await Promise.all([getJSON('sites.json'),getJSON('lang/en.json'),lang==='en'?null:getJSON(`lang/${lang}.json`).catch(()=>null)]);
   dict=extra||en; if(!extra) lang='en';
+  // 주소로 받은 언어와 디자인은 다음 페이지에서도 이어지게 합니다. 방문자가 전에 고른 것이 있으면 그대로 둡니다.
+  for(const [k,v] of [['lang',lang],['design',design]]) try{if(!localStorage.getItem(k)&&new URLSearchParams(location.search).get(k)===v) save(k,v)}catch{}
   for(const g of data.tagGroups) for(const x of g.tags) kind[x.id]=x.kind;
   // 친구가 보낸 주소(?card=아이디)로 열면 그 카드를 먼저 보여 줍니다.
   const sent=data.sites.find(x=>x.id===new URLSearchParams(location.search).get('card')&&!x.strangers);
   if(sent) gift=sent.id;
-  now=sent||draw(); render();
-  if(location.hash.length>1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  const at=location.hash.slice(1);
+  // 예전 주소(첫 화면/#묶음)로 들어오면 목록 페이지로 보냅니다.
+  if(!onList&&(at==='other'||data.categories.some(c=>c.id===at))) location.replace('list.html#'+at);
+  recall(); if(!onList) now=sent||draw()||data.sites.find(usable);
+  render();
+  if(at) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }catch(e){
   console.error(e);
   app.innerHTML='<p style="padding:24px">The page could not load. Please refresh.<br>화면을 불러오지 못했어요. 새로고침해 주세요.</p>';

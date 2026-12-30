@@ -1,6 +1,6 @@
 /* 분야별 AI 도구 페이지의 배치입니다. 색과 글꼴은 세 디자인 파일과 album.css의 변수를 씁니다. */
 .top .head{max-width:1200px;margin-inline:auto;padding:34px 0 40px;display:block;height:auto;white-space:normal}
-.top h1{font-size:clamp(40px,6.4vw,76px);line-height:1.1;margin:0 0 24px}
+.top h1{width:fit-content;max-width:100%;font-size:clamp(40px,6.4vw,76px);line-height:1.1;margin:0 0 24px}
 .top .lead{margin:0;max-width:46em}
 .how{margin-top:4px}
 .cards{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
@@ -18,3 +18,12 @@ article .tag{min-height:32px}
 .src{color:inherit;display:inline-flex;align-items:center;min-height:44px;font-size:16px}
 [data-design=arcade] article{--as:#f1f5d6;--card:#0f380f}
 [data-design=cabinet] .top h1{color:#fff;text-shadow:none}
+/* 첫 화면 아래에서 다른 페이지로 가는 문입니다. */
+.doors{max-width:1200px;margin-inline:auto;padding-top:44px;display:grid;gap:26px;grid-template-columns:3fr 2fr}
+.door{display:flex;flex-direction:column;align-items:flex-start;gap:14px;background:var(--as);color:var(--af);border:var(--al);border-radius:var(--ar);padding:24px 26px 26px}
+.door h2{font:var(--ah)}
+.door .open{margin-top:auto}
+.kinds{display:flex;flex-wrap:wrap;gap:8px 10px}
+.kinds a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;background:var(--c);color:#fff;font-weight:700;text-decoration:none}
+.kinds a:hover{text-decoration:underline}
+@media(max-width:860px){.doors{grid-template-columns:minmax(0,1fr)}}

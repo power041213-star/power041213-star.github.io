@@ -1,6 +1,6 @@
 // 분야별 AI 도구 페이지입니다. 도구는 tools.json, 글은 lang/tools.en.json과 lang/tools.ko.json에 있습니다.
 // 디자인과 언어 이름은 첫 화면과 같은 lang/en.json, lang/ko.json을 함께 씁니다.
-const LANGS=[['en','English'],['ko','한국어']], SKINS=['toys','arcade','cabinet'], V='?v=15';
+const LANGS=[['en','English'],['ko','한국어']], SKINS=['toys','arcade','cabinet'], V='?v=16';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const root=document.documentElement, app=$('#app');
@@ -34,7 +34,7 @@ const update=()=>{
 };
 const render=()=>{
   root.lang=lang; document.title=t('title'); $('meta[name=description]').content=t('lead',{n:data.tools.length});
-  app.innerHTML=`<div class="hero top"><div class="bar"><a class="jump" href="./">${T('back')}</a>${select('design','design',SKINS.map(d=>[d,t('design.'+d)]),root.dataset.design)}${select('lang','language',LANGS,lang)}</div>
+  app.innerHTML=`<div class="hero top"><div class="bar"><a class="jump" href="./">${T('to.home')}</a><a class="jump" href="list.html">${T('to.list')}</a>${select('design','design',SKINS.map(d=>[d,t('design.'+d)]),root.dataset.design)}${select('lang','language',LANGS,lang)}</div>
 <div class="head"><h1>${T('h')}</h1><p class="lead">${T('lead',{n:data.tools.length})}</p></div></div>
 <nav aria-label="${T('cats')}"><div>${data.categories.map(c=>`<a href="#${c.id}">${T(c.id+'.t')}</a>`).join('')}</div></nav>
 <main><div class="find" id="find"><div class="fh"><h2>${T('find')}</h2><p id="count" role="status"></p><button id="all" type="button" hidden>${T('all')}</button></div><p class="how">${T('how')}</p>

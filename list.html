@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-design="toys" data-page="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All sites - BoredPop AI</title>
+<meta name="description" content="AI and just-for-fun sites, sorted by kind and easy to filter by tag.">
+<meta property="og:title" content="All sites - BoredPop AI">
+<meta property="og:description" content="AI and just-for-fun sites, sorted by kind and easy to filter by tag.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://power041213-star.github.io/list.html">
+<meta property="og:image" content="https://power041213-star.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://power041213-star.github.io/list.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 14 5 3l9 5M23 14l4-11-9 5' fill='%23ff5a3d' stroke='%231c2a8c' stroke-width='2'/%3E%3Cpath d='M4 29C2 16 7 7 16 7s14 9 12 22z' fill='%23ff5a3d' stroke='%231c2a8c' stroke-width='2'/%3E%3Ccircle cx='11' cy='17' r='3' fill='%23fff'/%3E%3Ccircle cx='21' cy='17' r='3' fill='%23fff'/%3E%3Cpath d='M9 23h14l-3 4h-8z' fill='%23fff'/%3E%3C/svg%3E">
+<style>html[data-design=toys]{background:#ff86b3}html[data-design=arcade]{background:#17898c}html[data-design=cabinet]{background:#2e5a4e}body{margin:0}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/base.css?v=16">
+<link rel="stylesheet" href="css/list.css?v=16">
+<link rel="stylesheet" href="css/album.css?v=16">
+<link rel="stylesheet" href="css/tools.css?v=16">
+<script>
+// 처음 열 때 보이는 디자인은 맨 위 html의 data-design 값입니다. (toys, arcade, cabinet)
+{
+let d=new URLSearchParams(location.search).get('design');
+try{d=d||localStorage.getItem('design')}catch{}
+if(['toys','arcade','cabinet'].includes(d)) document.documentElement.dataset.design=d;
+d=document.documentElement.dataset.design;
+document.write('<link rel="stylesheet" id="skin" data-of="'+d+'" href="css/'+d+'.css?v=16">');
+}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="7" cy="7" r="3.2" fill="#ff5f9b" fill-opacity=".5"/></pattern></svg>
+<div id="app"></div>
+<dialog id="book" aria-labelledby="bookt"></dialog>
+<p id="toast" role="status" hidden></p>
+<noscript><p style="padding:24px">Please turn on JavaScript to see the list. 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+<script type="module" src="js/app.js?v=16"></script>
+</body>
+</html>

@@ -59,7 +59,7 @@ const TOY={
 const N=24,ring=(()=>{let d='';for(let k=0;k<N;k++){const p=(a,r)=>[200+r*Math.cos(a),200+r*Math.sin(a)].map(v=>v.toFixed(0)).join(' '),t=2*Math.PI/N;d+=(k?'':'M'+p(0,178))+'Q'+p((k+.5)*t,212)+' '+p((k+1)*t,178)}return d+'Z'})();
 export const toy=x=>{
   const h=seed(x.id),tops=Object.keys(TOP);
-  const [b,e,m,t,a,bg,fg,tc]=TOY[x.id]||[h%6,(h>>3)%6,(h>>6)%7,tops[(h>>9)%tops.length],(h>>13)%3,[Y,C,P,O,G,V][(h>>15)%6],W,R];
+  const [b,e,m,t,a,bg,fg,tc]=TOY[x.id]||[h%6,(h>>>3)%6,(h>>>6)%7,tops[(h>>>9)%tops.length],(h>>>13)%3,[Y,C,P,O,G,V][(h>>>15)%6],W,R];
   const E=EYE[e],M=MOUTH[m],T=TOP[t]||{},ink='#1c2a8c',ln=d=>d?`<path d="${d}" fill="none"/>`:'',fl=(d,c)=>d?`<path d="${d}" fill="${c}"/>`:'';
   return `<svg viewBox="0 0 400 400" aria-hidden="true" class="toy"><path d="${ring}" fill="${ink}" transform="translate(9 10)"/><path d="${ring}" fill="${bg}" stroke="${ink}" stroke-width="4"/><circle cx="200" cy="200" r="158" fill="url(#dots)" stroke="${ink}" stroke-width="6"/>
 <g transform="translate(6 5)">${fl(T.f,tc)}${fl(BODY[b],fg)}</g><g stroke="${ink}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">${fl(T.f,'none')}${ln(T.l)}${ln(ARM[a])}${ln(BODY[b])}${ln(E.l)}${ln(M.l&&!M.w?M.l:'')}
@@ -94,7 +94,7 @@ const PIX={
 'fake-ai':'...... .11111 122222 121112 121312 122222 .12222 .12121 .12222 ..1222 ...111 ......'};
 export const pixel=x=>{
   let rows=PIX[x.id]?.split(' ');
-  if(!rows){let h=seed(x.id);rows=Array.from({length:12},(_,y)=>Array.from({length:6},(_,c)=>{h=(h*1103515245+12345)>>>0;return c+y%11<2||(h>>16)%7<2?'.':(h>>20)%3?'2':'1'}).join(''))}
+  if(!rows){let h=seed(x.id);rows=Array.from({length:12},(_,y)=>Array.from({length:6},(_,c)=>{h=(h*1103515245+12345)>>>0;return c+y%11<2||(h>>>16)%7<2?'.':(h>>>20)%3?'2':'1'}).join(''))}
   const d={1:'',2:'',3:''};
   rows.forEach((r,y)=>[...r,...[...r].reverse()].forEach((c,i)=>{if(d[c]!==undefined)d[c]+=`M${i} ${y}h1.03v1.03h-1.03z`}));
   return `<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" class="pixel"><path d="${d[1]}" fill="#0f380f"/><path d="${d[2]}" fill="#5b8a16"/><path d="${d[3]}" fill="#eaf5b8"/></svg>`;

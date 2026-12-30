@@ -19,7 +19,7 @@
 {"id": "doodle-fighter", "cat": "vs", "url": "https://doodle-fighter.com/", "tags": ["free", "en", "ja", "draw"], "icon": "M7 25l3-8L21 6l5 5-11 11zM18 9l5 5", "shot": true},
 {"id": "text-battle-rpg", "cat": "vs", "url": "https://battle.logbrix.ai", "tags": ["login", "ko", "story"], "icon": "M16 5l9 4v7c0 6-4 9-9 11-5-2-9-5-9-11V9z", "shot": true},
 {"id": "webattle", "cat": "vs", "url": "https://www.webattle.ai/", "tags": ["login", "en", "ko", "ja", "zh", "more"], "icon": "M9 13h14v11H9zM16 13V7M13 18h.1M19 18h.1M6 17v4M26 17v4", "shot": true},
-{"id": "whowins", "cat": "vs", "url": "https://whowinsai.com/", "tags": ["free", "en"], "icon": "M6 9l4 14 6-10 6 10 4-14", "tried": true},
+{"id": "whowins", "cat": "vs", "url": "https://whowinsai.com/", "tags": ["free", "en"], "icon": "M6 9l4 14 6-10 6 10 4-14", "tried": true, "shot": true},
 {"id": "infinite-craft", "cat": "ai", "url": "https://neal.fun/infinite-craft/", "tags": ["free", "en"], "icon": "M12 6h8M14 6v7L7 25h18l-7-12V6M10 20h12", "tried": true, "shot": true},
 {"id": "quick-draw", "cat": "ai", "url": "https://quickdraw.withgoogle.com/", "tags": ["free", "en", "ko", "ja", "zh", "more", "draw"], "icon": "M6 22c4-14 7 6 11-4s4-8 9-6M6 26h20", "shot": true},
 {"id": "kkomantle", "cat": "ai", "url": "https://semantle-ko.newsjel.ly/", "tags": ["free", "ko", "word", "daily"], "icon": "M14 6a8 8 0 1 0 .1 0M20 20l6 6M11 14h6", "tried": true, "shot": true},

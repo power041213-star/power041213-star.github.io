@@ -50,3 +50,4 @@ footer{padding-block:28px}
  .bar{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+#card:has(.peek,.polaroid) h2{display:flow-root;min-width:min-content;overflow-wrap:normal;word-break:keep-all}

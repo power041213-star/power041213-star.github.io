@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BoredPop AI</title>
-<meta name="description" content="AI sites to play with when you're bored.">
+<meta name="description" content="AI and just-for-fun sites to play with when you're bored.">
 <meta property="og:title" content="BoredPop AI">
-<meta property="og:description" content="AI sites to play with when you're bored.">
+<meta property="og:description" content="AI and just-for-fun sites to play with when you're bored.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://power041213-star.github.io/">
 <meta property="og:image" content="https://power041213-star.github.io/og.png">
@@ -18,9 +18,9 @@
 <style>html[data-design=toys]{background:#ff86b3}html[data-design=arcade]{background:#17898c}html[data-design=cabinet]{background:#2e5a4e}body{margin:0}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="css/base.css?v=8">
-<link rel="stylesheet" href="css/list.css?v=8">
-<link rel="stylesheet" href="css/album.css?v=8">
+<link rel="stylesheet" href="css/base.css?v=9">
+<link rel="stylesheet" href="css/list.css?v=9">
+<link rel="stylesheet" href="css/album.css?v=9">
 <script>
 // 처음 열 때 보이는 디자인은 맨 위 html의 data-design 값입니다. (toys, arcade, cabinet)
 {
@@ -28,7 +28,7 @@ let d=new URLSearchParams(location.search).get('design');
 try{d=d||localStorage.getItem('design')}catch{}
 if(['toys','arcade','cabinet'].includes(d)) document.documentElement.dataset.design=d;
 d=document.documentElement.dataset.design;
-document.write('<link rel="stylesheet" id="skin" data-of="'+d+'" href="css/'+d+'.css?v=8">');
+document.write('<link rel="stylesheet" id="skin" data-of="'+d+'" href="css/'+d+'.css?v=9">');
 }
 </script>
 </head>
@@ -38,6 +38,6 @@ document.write('<link rel="stylesheet" id="skin" data-of="'+d+'" href="css/'+d+'
 <dialog id="book" aria-labelledby="bookt"></dialog>
 <p id="toast" role="status" hidden></p>
 <noscript><p style="padding:24px">Please turn on JavaScript to see the list. 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
-<script type="module" src="js/app.js?v=8"></script>
+<script type="module" src="js/app.js?v=9"></script>
 </body>
 </html>

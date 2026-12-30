@@ -6,7 +6,7 @@
 {"id": "me", "color": "#b0368f"},
 {"id": "life", "color": "#0f7f6d"},
 {"id": "made", "color": "#4b3fb5"},
-{"id": "with", "color": "#a34a00"}
+{"id": "fun", "color": "#3d6b1f"}, {"id": "with", "color": "#a34a00"}
 ],
 "tagGroups":[
 {"id": "find.start", "tags": [{"id": "nolang", "kind": "easy"}, {"id": "free", "kind": "ok"}, {"id": "guest", "kind": "ok"}, {"id": "demo", "kind": "ok"}, {"id": "look", "kind": "ok"}, {"id": "login", "kind": "need"}, {"id": "mic", "kind": "need"}, {"id": "photo", "kind": "need"}]},
@@ -65,6 +65,8 @@
 {"id": "gravity", "cat": "made", "url": "https://gravity.hertzmc.com/", "tags": ["free", "en", "daily"], "icon": "M16 9a7 7 0 1 0 .1 0M6 21c-6 6 4 4 12-2s13-13 8-13", "tried": true, "shot": true},
 {"id": "doomscroll", "cat": "made", "url": "https://gisnep.com/doomscroll/", "tags": ["free", "en", "rank"], "icon": "M10 4h12v24H10zM16 9v12M12 17l4 4 4-4", "tried": true, "shot": true},
 {"id": "ferro", "cat": "made", "url": "https://shabsand.github.io/ferro/play/", "tags": ["free", "en", "daily"], "icon": "M7 5v11a9 9 0 0 0 18 0V5h-6v11a3 3 0 0 1-6 0V5zM7 10h6M19 10h6", "shot": true},
+{"id": "judge", "cat": "fun", "url": "https://keigamesstudio.com/baka/saibankan/", "tags": ["free", "en", "ko", "ja", "zh", "more"], "icon": "M7 9l8-5 6 9-8 5zM16 14l11 8M5 27h14", "tried": true, "shot": true},
+{"id": "cymbal", "cat": "fun", "url": "https://kimyou-museum.com/cymbal/", "tags": ["free", "en", "ko", "ja", "zh"], "icon": "M12 5c-9 3-9 19 0 22zM20 5c9 3 9 19 0 22zM16 8v3M16 21v3", "tried": true, "shot": true},
 {"id": "doodle-duel", "cat": "with", "url": "https://doodleduel.ai/", "tags": ["free", "en", "draw", "friends"], "icon": "M5 26l2-6L18 9l4 4-11 11zM24 5v4M22 7h4M26 14v3", "tried": true, "shot": true},
 {"id": "death-by-ai", "cat": "with", "url": "https://deathbyai.gg", "tags": ["free", "en", "friends", "story"], "icon": "M9 20c-6-16 20-16 14 0v5H9zM13 16h.1M19 16h.1M14 25v-3M18 25v-3", "shot": true},
 {"id": "outwit", "cat": "with", "url": "https://guezzer.com/games/outwit-the-ai.html", "tags": ["free", "en", "ko", "ja", "more", "friends", "word"], "icon": "M12 26v-4c-9-7-3-16 4-16s13 9 4 16v4zM13 14l3 3 3-3", "shot": true},

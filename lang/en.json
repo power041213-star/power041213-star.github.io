@@ -1,6 +1,6 @@
 {
  "title": "BoredPop AI",
- "lead": "{n} AI sites to play with when you're bored.",
+ "lead": "{n} AI and just-for-fun sites to play with when you're bored.",
  "go": "Let's go",
  "only": "Only my tags",
  "choose": "Choose tags",
@@ -288,5 +288,15 @@
  "doomscroll.w": "Has skulls and monsters.",
  "ferro.n": "Ferro",
  "ferro.d": "Drag iron filings with a magnet and fill the mould without leaving a trail.",
- "ferro.v": "The filings really glitter. When I dragged them, they did not move at all."
+ "ferro.v": "The filings really glitter. When I dragged them, they did not move at all.",
+ "fun.t": "Fun, AI or not",
+ "fun.s": "Picked just because they're fun. We couldn't tell whether AI was used.",
+ "judge.n": "Judge As You Please",
+ "judge.d": "You are the judge. Hand out any sentence you like for silly little crimes, or pick up the gavel and wreck the courtroom.",
+ "judge.v": "I gave someone two years over tissues they didn't tidy up. 'Too harsh!' said the court. Then a brawl broke out.",
+ "judge.w": "Cartoon fighting and a death sentence button. A full-screen ad may appear.",
+ "cymbal.n": "Crash the Cymbals at Will",
+ "cymbal.d": "Ruin a quiet concert by crashing your cymbals whenever you want, then face the furious conductor.",
+ "cymbal.v": "I crashed away until the conductor was right in my face. I caught the baton twice and didn't see what comes next.",
+ "cymbal.w": "It is loud. Cartoon hitting, and the extra stage costs money."
 }

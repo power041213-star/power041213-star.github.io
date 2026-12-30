@@ -1,4 +1,4 @@
-import {toy,pixel,sketch} from './art.js?v=17';
+import {toy,pixel,sketch} from './art.js?v=18';
 
 // 첫 화면(index.html)과 사이트 목록(list.html)이 이 파일을 함께 씁니다. html의 data-page가 list면 목록을 그립니다.
 // 언어 더하기: lang/ko.json을 복사해 번역하고(예: lang/ja.json) 아래 LANGS에 한 줄을 더합니다.
@@ -37,12 +37,14 @@ const color=x=>data.categories.find(c=>c.id===x.cat).color;
 const tags=x=>`<span class="tags">${x.tags.map(id=>`<span class="tag ${kind[id]}" data-tag="${id}">${T('tag.'+id)}</span>`).join('')}</span>`;
 const warn=x=>dict[x.id+'.w']||en[x.id+'.w']?`<span class="warn">${T(x.id+'.w')}</span>`:'';
 const note=x=>`<span class="note"><b>${T(x.tried?'note.tried':'note.look')}</b> ${T(x.id+'.v')}</span>`;
-const shot=x=>x.shot?`<img src="shots/${x.id}.webp?v=17" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
+const shot=x=>x.shot?`<img src="shots/${x.id}.webp?v=18" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
 // 지금 고른 언어로도 영어로도 못 쓰는 곳은 목록 맨 아래로 모으고 상자에서도 뺍니다.
 const usable=x=>[lang,'en','nolang'].some(l=>x.tags.includes(l));
 const sections=()=>[...data.categories.map(c=>({...c,sites:data.sites.filter(x=>x.cat===c.id&&usable(x))})),
   {id:'other',color:'#6b6478',sites:data.sites.filter(x=>!usable(x))}].filter(c=>c.sites.length);
-const go=x=>`<a class="go" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${T('go')}</a>`;
+// 언어마다 주소가 다른 곳은 sites.json의 urls에 적습니다. 예: "urls": {"ko": "https://..."}
+const link=x=>x.urls?.[lang]||x.url;
+const go=x=>`<a class="go" href="${esc(link(x))}" target="_blank" rel="noopener noreferrer">${T('go')}</a>`;
 const slots=()=>data.sites.filter(x=>!x.strangers&&(usable(x)||got.has(x.id)));
 const didBtn=(x,key='did')=>`<button type="button" class="did" data-did="${x.id}" aria-pressed="${did.has(x.id)}">${T(key)}</button>`;
 const acts=x=>`<span class="acts">${didBtn(x)}<button type="button" id="share">${T('share')}</button></span>`;
@@ -96,7 +98,7 @@ const list=()=>`<div class="hero top">${bar()}<div class="head"><h1>${T('to.list
 <nav aria-label="${T('kinds')}"><div>${sections().map(c=>`<a href="#${c.id}" data-sec="${c.id}">${T(c.id+'.t')}</a>`).join('')}</div></nav>
 <main>${find()}
 ${sections().map(c=>`<section id="${c.id}" style="--c:${c.color}"><header><h2>${T(c.id+'.t')}</h2><p>${T(c.id+'.s')}</p>${c.sites.some(x=>x.strangers)?`<p class="safe">${T('safe')}</p>`:''}</header>
-<ul>${c.sites.map(x=>`<li data-id="${x.id}"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="in" data-no="${num(x)}"><span class="shot${x.shot?'':' none'}">${shot(x)}<span class="pic">${DESIGNS[design].art(x)}</span></span><span class="txt"><strong>${T(x.id+'.n')}</strong><span class="stamp"${did.has(x.id)?'':' hidden'}>${T('did.on')}</span><span class="d">${T(x.id+'.d')}</span>${note(x)}${warn(x)}${tags(x)}</span></span></a></li>`).join('')}</ul></section>`).join('')}
+<ul>${c.sites.map(x=>`<li data-id="${x.id}"><a href="${esc(link(x))}" target="_blank" rel="noopener noreferrer"><span class="in" data-no="${num(x)}"><span class="shot${x.shot?'':' none'}">${shot(x)}<span class="pic">${DESIGNS[design].art(x)}</span></span><span class="txt"><strong>${T(x.id+'.n')}</strong><span class="stamp"${did.has(x.id)?'':' hidden'}>${T('did.on')}</span><span class="d">${T(x.id+'.d')}</span>${note(x)}${warn(x)}${tags(x)}</span></span></a></li>`).join('')}</ul></section>`).join('')}
 </main>${foot()}`;
 
 const hits=()=>data.sites.filter(x=>[...picked].every(id=>x.tags.includes(id)));
@@ -111,7 +113,7 @@ const show=animate=>{
   $('#card').innerHTML=D.card(now);
   if(D.big) $('#big').innerHTML=D.big(now);
   const n=$('.now'); if(n) n.textContent=t(now.id+'.n');
-  const g=$('#goto'); if(g) g.href=now.url;
+  const g=$('#goto'); if(g) g.href=link(now);
   for(const p of $$('.pack')){
     const on=p.dataset.pack===now.id; p.setAttribute('aria-pressed',on);
     if(on){const r=p.parentNode;r.scrollLeft=p.offsetLeft-r.offsetLeft-(r.clientWidth-p.offsetWidth)/2}
@@ -161,7 +163,7 @@ const drawBook=()=>{
   const all=slots(), n=all.filter(x=>got.has(x.id)).length, m=all.filter(x=>did.has(x.id)).length;
   book.innerHTML=`<div class="bh"><h2 id="bookt">${T('album.t')}</h2><button type="button" data-do="close">${T('album.close')}</button></div>
 <p class="bn">${n===all.length?T('album.full',{all:n}):T('album.n',{n,all:all.length})} ${m?T('album.did',{n:m}):''}</p><progress max="${all.length}" value="${n}" aria-hidden="true"></progress>
-<ul>${all.map(x=>got.has(x.id)?`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="art">${DESIGNS[design].art(x)}</span><b>${T(x.id+'.n')}</b></a>${didBtn(x,'did.short')}</li>`:`<li class="no"><span class="art" aria-hidden="true">?</span><b>${T('album.empty')}</b></li>`).join('')}</ul>
+<ul>${all.map(x=>got.has(x.id)?`<li><a href="${esc(link(x))}" target="_blank" rel="noopener noreferrer"><span class="art">${DESIGNS[design].art(x)}</span><b>${T(x.id+'.n')}</b></a>${didBtn(x,'did.short')}</li>`:`<li class="no"><span class="art" aria-hidden="true">?</span><b>${T('album.empty')}</b></li>`).join('')}</ul>
 <p class="bk">${T('album.keep')}</p><div class="br"><button type="button" data-do="reset">${T('album.reset')}</button></div>`;
 };
 const mark=(id,b)=>{
@@ -200,7 +202,7 @@ book.addEventListener('click',e=>{
 let turn=0;
 const css=d=>new Promise(done=>{
   const old=$('#skin'); if(old.dataset.of===d) return done(()=>{});
-  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=17`; l.media='not all'; l.dataset.of=d;
+  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=18`; l.media='not all'; l.dataset.of=d;
   const ok=()=>done(use=>{if(use){l.media='all';l.id='skin';old.remove()}else l.remove()});
   l.onload=ok; l.onerror=ok; old.after(l);
 });

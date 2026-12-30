@@ -61,11 +61,11 @@ main ul{gap:24px}
 main:not(.filtered) #vs li:nth-child(odd):not(:last-child)::after{content:"VS";display:block;text-align:center;margin:18px 0 -6px}
 main:not(.filtered) #vs li:nth-child(odd) a{height:auto}
 /* 휴대폰에서는 목록이 너무 길지 않게 작은 화면을 옆에 둡니다 */
-main:not(.filtered) :is(#ai li:not(:first-child),#with li,#other li) .in{display:block}
-main:not(.filtered) :is(#ai li:not(:first-child),#with li,#other li) .shot{float:right;width:40%;margin:0 0 14px 14px}
-main:not(.filtered) :is(#ai li:not(:first-child),#with li,#other li) .pic{width:52px;right:-8px;bottom:-12px}
-main:not(.filtered) :is(#ai,#with,#other) .in::after{content:"";display:block;clear:both}
-main:not(.filtered) :is(#ai li:not(:first-child),#with li,#other li) .tags{clear:both}
+main:not(.filtered) :is(#ai li:not(:first-child),#with li,#case li,#other li) .in{display:block}
+main:not(.filtered) :is(#ai li:not(:first-child),#with li,#case li,#other li) .shot{float:right;width:40%;margin:0 0 14px 14px}
+main:not(.filtered) :is(#ai li:not(:first-child),#with li,#case li,#other li) .pic{width:52px;right:-8px;bottom:-12px}
+main:not(.filtered) :is(#ai,#with,#case,#other) .in::after{content:"";display:block;clear:both}
+main:not(.filtered) :is(#ai li:not(:first-child),#with li,#case li,#other li) .tags{clear:both}
 main:not(.filtered) #with li:nth-child(odd){margin-right:22px}
 main:not(.filtered) #with li:nth-child(even){margin-left:22px}
 .shot .pic{right:-8px}

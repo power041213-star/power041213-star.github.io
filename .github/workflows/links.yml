@@ -1,0 +1,32 @@
+name: Check links
+on:
+  schedule:
+    - cron: '17 0 * * 1' # 매주 월요일 오전 9시 17분 (한국 시간)
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: links
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: 열리지 않는 사이트가 있어요
+    steps:
+      - uses: actions/checkout@v4
+      - id: links
+        run: node tools/check-links.mjs
+      - name: Report
+        env:
+          BAD: ${{ steps.links.outputs.bad }}
+        run: |
+          open=$(gh issue list --state open --author app/github-actions --json number,title --jq "map(select(.title == env.TITLE))[0].number // empty")
+          if [ "$BAD" = true ]; then
+            if [ -n "$open" ]; then gh issue comment "$open" --body-file report.md
+            else gh issue create --title "$TITLE" --body-file report.md; fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "다시 검사해 보니 이제 모두 괜찮아요."
+          fi

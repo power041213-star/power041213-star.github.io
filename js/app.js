@@ -171,7 +171,7 @@ book.addEventListener('click',e=>{
 let turn=0;
 const css=d=>new Promise(done=>{
   const old=$('#skin'); if(old.dataset.of===d) return done(()=>{});
-  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=6`; l.media='not all'; l.dataset.of=d;
+  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=7`; l.media='not all'; l.dataset.of=d;
   const ok=()=>done(use=>{if(use){l.media='all';l.id='skin';old.remove()}else l.remove()});
   l.onload=ok; l.onerror=ok; old.after(l);
 });

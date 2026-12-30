@@ -43,3 +43,6 @@ html:has(#book[open]){overflow:hidden}
 .lcd .acts button{background:none;color:#0f380f;border:3px solid #0f380f}
 .lcd .gift{background:#0f380f;color:#dff08f}
 @media(max-width:560px){#album{margin-left:0}#book ul{grid-template-columns:1fr 1fr;gap:10px}.pick select{max-width:44vw}}
+/* 두 페이지를 오가는 버튼입니다. */
+.jump{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:var(--al);border-radius:var(--ar);background:var(--as);color:var(--af);font-weight:700;font-size:17px;line-height:1.3;text-decoration:none}
+.jump:hover{text-decoration:underline}

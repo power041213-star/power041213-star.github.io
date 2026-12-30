@@ -1,0 +1,42 @@
+{
+ "categories": [{"id": "music", "color": "#e8392b"}, {"id": "voice", "color": "#b0368f"}, {"id": "three", "color": "#0f7f6d"}, {"id": "image", "color": "#a34a00"}, {"id": "video", "color": "#1b6fd1"}, {"id": "slides", "color": "#4b3fb5"}, {"id": "study", "color": "#7a4a12"}, {"id": "build", "color": "#3d6b1f"}],
+ "tagGroups": [
+  {"id": "g.free", "tags": [{"id": "daily", "kind": "ok"}, {"id": "monthly", "kind": "ok"}, {"id": "once", "kind": "need"}, {"id": "vague", "kind": "etc"}]},
+  {"id": "g.paid", "tags": [{"id": "p0", "kind": "easy"}, {"id": "p10", "kind": "lang"}, {"id": "p20", "kind": "lang"}, {"id": "p21", "kind": "lang"}]},
+  {"id": "g.use", "tags": [{"id": "sell", "kind": "ok"}, {"id": "credit", "kind": "ok"}, {"id": "nosell", "kind": "need"}, {"id": "asksell", "kind": "etc"}]},
+  {"id": "g.limit", "tags": [{"id": "mark", "kind": "need"}, {"id": "public", "kind": "need"}, {"id": "nodown", "kind": "need"}]}
+ ],
+ "tools": [
+  {"id": "suno", "cat": "music", "url": "https://suno.com/", "tags": ["daily", "p10", "nosell", "nodown"], "source": "https://suno.com/pricing"},
+  {"id": "flowmusic", "cat": "music", "url": "https://www.flowmusic.app/", "tags": ["daily", "p10", "asksell"], "source": "https://www.flowmusic.app/pricing"},
+  {"id": "stableaudio", "cat": "music", "url": "https://stableaudio.com/", "tags": ["monthly", "p20", "sell"], "source": "https://stableaudio.com/pricing"},
+  {"id": "elevenlabs", "cat": "voice", "url": "https://elevenlabs.io/", "tags": ["monthly", "p10", "nosell"], "source": "https://elevenlabs.io/pricing"},
+  {"id": "adobepodcast", "cat": "voice", "url": "https://podcast.adobe.com/", "tags": ["daily", "p20", "asksell"], "source": "https://diffio.ai/adobe-podcast-enhance-speech/", "guide": true},
+  {"id": "meshy", "cat": "three", "url": "https://www.meshy.ai/", "tags": ["monthly", "p20", "credit"], "source": "https://www.meshy.ai/pricing"},
+  {"id": "tripo", "cat": "three", "url": "https://www.tripo3d.ai/", "tags": ["monthly", "p20", "asksell", "public"], "source": "https://www.tripo3d.ai/pricing"},
+  {"id": "hi3d", "cat": "three", "url": "https://www.hi3d.ai/", "tags": ["once", "p20", "asksell"], "source": "https://www.hi3d.ai/pricing"},
+  {"id": "gemini", "cat": "image", "url": "https://gemini.google.com/", "tags": ["vague", "p10", "asksell"], "source": "https://gemini.google/us/subscriptions/?hl=en"},
+  {"id": "leonardo", "cat": "image", "url": "https://leonardo.ai/", "tags": ["daily", "p20", "sell", "public"], "source": "https://leonardo.ai/pricing"},
+  {"id": "firefly", "cat": "image", "url": "https://firefly.adobe.com/", "tags": ["daily", "p10", "sell"], "source": "https://www.adobe.com/products/firefly/plans.html"},
+  {"id": "krea", "cat": "image", "url": "https://www.krea.ai/", "tags": ["daily", "p10", "nosell"], "source": "https://www.krea.ai/pricing"},
+  {"id": "recraft", "cat": "image", "url": "https://www.recraft.ai/", "tags": ["daily", "p20", "nosell", "public"], "source": "https://hokai.io/guides/best-free-ai-image-generators-2026", "guide": true},
+  {"id": "clipdrop", "cat": "image", "url": "https://clipdrop.co/", "tags": ["daily", "p20", "asksell"], "source": "https://clipdrop.co/pricing"},
+  {"id": "flow", "cat": "video", "url": "https://flow.google.com/", "tags": ["daily", "p10", "asksell", "mark"], "source": "https://support.google.com/flow/answer/16526234"},
+  {"id": "vrew", "cat": "video", "url": "https://vrew.ai/ko/", "tags": ["monthly", "p20", "asksell", "mark"], "source": "https://vrew.ai/ko/pricing"},
+  {"id": "kling", "cat": "video", "url": "https://kling.ai/", "tags": ["once", "p10", "nosell", "mark"], "source": "https://felloai.com/best-free-ai-video-generators/", "guide": true},
+  {"id": "runway", "cat": "video", "url": "https://runway.com/", "tags": ["once", "p20", "asksell", "mark"], "source": "https://runway.com/pricing"},
+  {"id": "heygen", "cat": "video", "url": "https://www.heygen.com/", "tags": ["monthly", "p21", "nosell", "mark"], "source": "https://www.heygen.com/pricing"},
+  {"id": "descript", "cat": "video", "url": "https://www.descript.com/", "tags": ["monthly", "p21", "asksell", "mark"], "source": "https://www.descript.com/pricing"},
+  {"id": "gamma", "cat": "slides", "url": "https://gamma.app/", "tags": ["once", "p10", "asksell", "mark"], "source": "https://help.gamma.app/en/articles/7834324-how-much-does-gamma-cost"},
+  {"id": "canva", "cat": "slides", "url": "https://www.canva.com/", "tags": ["vague", "p10", "sell"], "source": "https://www.canva.com/pricing/"},
+  {"id": "chatgpt", "cat": "study", "url": "https://chatgpt.com/", "tags": ["vague", "p10"], "source": "https://chatgpt.com/pricing"},
+  {"id": "claude", "cat": "study", "url": "https://claude.ai/", "tags": ["vague", "p20"], "source": "https://claude.com/pricing"},
+  {"id": "perplexity", "cat": "study", "url": "https://www.perplexity.ai/", "tags": ["daily", "p20"], "source": "https://felloai.com/is-perplexity-ai-free/", "guide": true},
+  {"id": "notebook", "cat": "study", "url": "https://notebook.google/", "tags": ["vague", "p10"], "source": "https://notebook.google/plans"},
+  {"id": "deepl", "cat": "study", "url": "https://www.deepl.com/", "tags": ["monthly", "p10"], "source": "https://www.deepl.com/en/pro"},
+  {"id": "clovanote", "cat": "study", "url": "https://clovanote.naver.com/", "tags": ["monthly", "p0"], "source": "https://klang.ai/ko/clova-note-alternative/", "guide": true},
+  {"id": "v0", "cat": "build", "url": "https://v0.app/", "tags": ["daily", "p21"], "source": "https://v0.app/pricing"},
+  {"id": "bolt", "cat": "build", "url": "https://bolt.new/", "tags": ["daily", "p21"], "source": "https://bolt.new/pricing"},
+  {"id": "lovable", "cat": "build", "url": "https://lovable.dev/", "tags": ["daily", "p21"], "source": "https://lovable.dev/pricing"}
+ ]
+}

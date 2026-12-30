@@ -1,0 +1,20 @@
+/* 분야별 AI 도구 페이지의 배치입니다. 색과 글꼴은 세 디자인 파일과 album.css의 변수를 씁니다. */
+.top .head{max-width:1200px;margin-inline:auto;padding:34px 0 40px;display:block;height:auto;white-space:normal}
+.top h1{font-size:clamp(40px,6.4vw,76px);line-height:1.1;margin:0 0 24px}
+.top .lead{margin:0;max-width:46em}
+.how{margin-top:4px}
+.cards{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+article{display:flex;flex-direction:column;gap:12px;background:var(--as);color:var(--card,var(--af));border:var(--al);border-top:8px solid var(--c);border-radius:var(--ar);padding:18px 20px 20px}
+article h3{margin:0;font:var(--ah);font-size:27px}
+article p,article dl,article dd{margin:0}
+dl{display:grid;gap:8px;padding:12px 0;border-block:2px solid}
+dl div{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:10px}
+:lang(en) dl div{grid-template-columns:6.4em minmax(0,1fr)}
+dt{font-weight:700}
+article .tag{min-height:32px}
+.end{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:auto!important;padding-top:6px}
+.open{display:inline-flex;align-items:center;min-height:44px;padding:6px 26px;background:var(--ac);color:var(--at);border:var(--al);border-radius:var(--ar);font-weight:700;text-decoration:none}
+.open:hover{text-decoration:underline}
+.src{color:inherit;display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+[data-design=arcade] article{--as:#f1f5d6;--card:#0f380f}
+[data-design=cabinet] .top h1{color:#fff;text-shadow:none}

@@ -166,6 +166,7 @@
  "doodle-duel.n": "Doodle Duel",
  "doodle-duel.d": "Draw the prompt in 40 seconds and the AI scores it. Play solo, or with up to three people for free.",
  "doodle-duel.v": "I played solo and drew a very angular apple. It got 7 points. Level 1 takes 50 points over ten drawings.",
+ "tools": "AI tools by field",
  "album": "Album",
  "album.t": "My album",
  "album.n": "{n} of {all} collected.",

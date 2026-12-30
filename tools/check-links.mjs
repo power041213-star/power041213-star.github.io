@@ -1,8 +1,9 @@
-// sites.json의 주소를 하나씩 열어 보고 결과를 report.md에 적습니다. 문제가 있으면 bad=true를 알려 줍니다.
+// sites.json과 tools.json의 주소를 하나씩 열어 보고 결과를 report.md에 적습니다. 문제가 있으면 bad=true를 알려 줍니다.
 import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
 
-const {sites}=JSON.parse(readFileSync('sites.json','utf8'));
-const names=JSON.parse(readFileSync('lang/ko.json','utf8'));
+const read=p=>JSON.parse(readFileSync(p,'utf8'));
+const sites=[...read('sites.json').sites,...read('tools.json').tools];
+const names={...read('lang/ko.json'),...read('lang/tools.ko.json')};
 const base=h=>h.replace(/^www\./,'').split('.').slice(-2).join('.');
 // 문은 열리지만 안에 이런 글이 있으면 닫았거나 주인이 바뀐 곳일 수 있습니다.
 const CLOSED=/DEPLOYMENT_(PAUSED|NOT_FOUND|DISABLED)|domain (is|may be) for sale|buy this domain|this domain is parked|service has (ended|been discontinued)|서비스(가|를)? ?종료(되었|했|합)|サービスを終了しました/i;

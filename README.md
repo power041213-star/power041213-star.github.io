@@ -8,5 +8,8 @@ https://power041213-star.github.io/
 - **언어 더하기**: `lang/ko.json`을 복사해 번역하고 `js/app.js` 위쪽의 `LANGS`에 한 줄을 더합니다.
 - **처음 보이는 디자인 바꾸기**: `index.html` 둘째 줄의 `data-design`을 `toys`, `arcade`, `cabinet` 중 하나로 바꿉니다.
 - **디자인 고치기**: 색과 글꼴은 `css` 폴더의 같은 이름 파일, 아래쪽 목록의 배치는 `css/list.css`를 고칩니다. 고친 뒤에는 주소 끝의 `?v=` 숫자를 올립니다.
+- **앨범과 해 봤어요 표시**: 방문자의 브라우저에만 저장됩니다. 화면은 `css/album.css`에서 고칩니다.
+- **공유 주소**: 주소 뒤에 `?card=아이디&lang=ko`를 붙이면 그 카드가 먼저 나옵니다.
+- **매주 링크 검사**: `.github/workflows/links.yml`이 매주 월요일 아침(한국 시간)에 `sites.json`의 주소를 열어 봅니다. 이상한 곳이 있으면 이 저장소의 Issues에 글이 올라오고, 모두 괜찮아지면 스스로 닫힙니다. 바로 해 보려면 Actions 탭에서 "Check links"의 Run workflow를 누릅니다.
 
 글꼴 Galmuri11은 SIL Open Font License를 따릅니다 (`fonts/Galmuri-LICENSE.txt`).

@@ -19,8 +19,9 @@ main:not(.filtered) #vs li:nth-child(odd) .in{flex-direction:row-reverse}
 main:not(.filtered) #vs li:nth-child(odd):not(:last-child)::after{content:"VS";position:absolute;left:100%;top:50%;width:92px;transform:translateY(-50%) rotate(-8deg);text-align:center;pointer-events:none}
 main:not(.filtered) #vs li:nth-child(even) .pic{right:auto;left:-14px}
 /* AI와 한판: 하나는 크게, 나머지는 줄지어 */
-main:not(.filtered) #ai ul{grid-template-columns:5fr 7fr;gap:16px 34px;align-items:start}
-main:not(.filtered) #ai li:first-child{grid-row:1/span 9;position:sticky;top:76px}
+main:not(.filtered) #ai ul{grid-template-columns:5fr 7fr;gap:0 34px;align-items:start}
+main:not(.filtered) #ai li:not(:first-child){margin-bottom:16px}
+main:not(.filtered) #ai li:first-child{grid-row:1/span 30;position:sticky;top:76px}
 main:not(.filtered) #ai li:first-child .pic{width:170px}
 main:not(.filtered) #ai li:not(:first-child) .in{flex-direction:row;gap:24px;align-items:center}
 main:not(.filtered) #ai li:not(:first-child) .shot{width:204px}

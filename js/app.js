@@ -10,7 +10,12 @@ const app=$('#app'), root=document.documentElement;
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const getJSON=async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error(p+' '+r.status);return r.json()};
 
-let data, en, dict, lang, design, now, deck=[], only=false;
+// 앨범(꺼낸 카드)과 '나도 해 봤어요' 표시는 방문자의 브라우저에만 저장합니다.
+const load=k=>{try{const v=JSON.parse(localStorage.getItem(k));return new Set(Array.isArray(v)?v:[])}catch{return new Set()}};
+const got=load('album'), did=load('did');
+const keep=()=>{save('album',JSON.stringify([...got]));save('did',JSON.stringify([...did]))};
+
+let data, en, dict, lang, design, now, gift, deck=[], only=false;
 const picked=new Set();
 const t=(k,v={})=>String(dict[k]??en[k]??k).replace(/\{(\w+)\}/g,(m,n)=>v[n]??m);
 const T=(k,v)=>esc(t(k,v));
@@ -28,8 +33,12 @@ const usable=x=>[lang,'en','nolang'].some(l=>x.tags.includes(l));
 const sections=()=>[...data.categories.map(c=>({...c,sites:data.sites.filter(x=>x.cat===c.id&&usable(x))})),
   {id:'other',color:'#6b6478',sites:data.sites.filter(x=>!usable(x))}].filter(c=>c.sites.length);
 const go=x=>`<a class="go" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${T('go')}</a>`;
+const slots=()=>data.sites.filter(x=>!x.strangers&&(usable(x)||got.has(x.id)));
+const didBtn=(x,key='did')=>`<button type="button" class="did" data-did="${x.id}" aria-pressed="${did.has(x.id)}">${T(key)}</button>`;
+const acts=x=>`<span class="acts">${didBtn(x)}<button type="button" id="share">${T('share')}</button></span>`;
+const from=x=>gift===x.id?`<p class="gift">${T('gift')}</p>`:'';
 const select=(id,label,opts,val)=>`<label class="pick"><span>${T(label)}</span><select id="${id}">${opts.map(([v,n])=>`<option value="${v}"${v===val?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
-const bar=()=>`<div class="bar">${select('design','design',Object.keys(DESIGNS).map(d=>[d,t('design.'+d)]),design)}${select('lang','language',LANGS,lang)}</div>`;
+const bar=()=>`<div class="bar">${select('design','design',Object.keys(DESIGNS).map(d=>[d,t('design.'+d)]),design)}${select('lang','language',LANGS,lang)}<button id="album" type="button" aria-haspopup="dialog">${T('album')} <b></b></button></div>`;
 const lead=()=>`<p class="lead">${T('lead',{n:data.sites.length})} ${T('how.'+design)}</p>`;
 const pullBtn=()=>`<button id="pull" type="button">${T('pull.'+design)}</button>`;
 const sw=()=>`<label class="sw"><input id="only" type="checkbox" role="switch"${only?' checked':''}><span>${T('only')}</span></label>`;
@@ -44,7 +53,7 @@ toys:{art:toy,
 <div class="carton"><svg class="flaps" viewBox="0 0 560 100" aria-hidden="true"><g stroke="#1c2a8c" stroke-width="6" stroke-linejoin="round"><path d="M66 46 4 6l28 86 44 6zM494 46l62-40-28 86-44 6z" fill="#c98b4a"/><g stroke-width="5"><circle cx="112" cy="62" r="42" fill="#ffdd1f"/><circle cx="452" cy="60" r="42" fill="#41c7e8"/><circle cx="194" cy="72" r="42" fill="#fffef8"/><circle cx="370" cy="70" r="42" fill="#ff8b2b"/><circle cx="282" cy="78" r="44" fill="#ff8db9"/></g></g></svg>
 <div class="box"><b><span class="label">${T('toys.box')}</span><span class="now" aria-hidden="true"></span></b>${pullBtn()}${sw()}${hint()}</div></div></div>
 <div id="card" class="slip" aria-live="polite"></div></div>`,
-  card:x=>`${x.shot?`<span class="peek">${shot(x)}</span>`:''}<b class="cat">${T(x.cat+'.t')}</b><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}</p>${note(x)}${warn(x)}${tags(x)}${go(x)}`,
+  card:x=>`${from(x)}${x.shot?`<span class="peek">${shot(x)}</span>`:''}<b class="cat">${T(x.cat+'.t')}</b><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}</p>${note(x)}${warn(x)}${tags(x)}${go(x)}${acts(x)}`,
   big:toy},
 arcade:{art:pixel,
   hero:()=>`${bar()}<div class="grid"><div class="say">${logo(true)}${lead()}
@@ -52,13 +61,13 @@ arcade:{art:pixel,
 <div class="body"><div class="bezel"><p class="power"><i></i>${T('arcade.power')}</p><div class="lcd"><div id="card" class="anim" aria-live="polite"></div></div></div>
 <div class="opts">${sw()}${hint()}</div>
 <div class="keys"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42 6h36v36h36v36H78v36H42V78H6V42h36z" fill="#1a1530"/><path d="M42 6h36v36h36v30H78v36H42V72H6V42h36z" fill="#3b3555"/><circle cx="60" cy="57" r="13" fill="#2c2743"/></svg><div class="ab"><a id="goto" class="go" target="_blank" rel="noopener noreferrer">${T('go')}</a>${pullBtn()}</div></div></div></div>`,
-  card:x=>`<div class="screen">${pixel(x)}<b>${T(x.cat+'.t')}</b></div><div><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}<i class="cur"></i></p>${note(x)}${warn(x)}${tags(x)}</div>`},
+  card:x=>`<div class="screen">${pixel(x)}<b>${T(x.cat+'.t')}</b></div><div>${from(x)}<h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}<i class="cur"></i></p>${note(x)}${warn(x)}${tags(x)}${acts(x)}</div>`},
 cabinet:{art:sketch,
   hero:()=>`${bar()}<div class="grid"><div class="say"><div class="plate"><i></i><i></i><i></i><i></i>${logo()}<p>${T('cabinet.sub')}</p></div>${lead()}
 <div class="drawers">${sections().slice(0,4).map(c=>`<a href="#${c.id}" data-sec="${c.id}"><span>${T(c.id+'.t')}</span><i></i></a>`).join('')}</div></div>
 <div class="desk"><div class="lift"><div class="anim" id="paper"><svg class="clip" viewBox="0 0 40 110" aria-hidden="true"><path d="M10 34v48a11 11 0 0 0 22 0V22a9 9 0 0 0-18 0v54a4 4 0 0 0 9 0V34" fill="none" stroke="#8d979f" stroke-width="4" stroke-linecap="round"/></svg><div id="card" aria-live="polite"></div></div></div>
 <div class="rackpaper" aria-hidden="true"></div><div class="drawer"><b>${T('cabinet.drawer')}</b>${pullBtn()}${sw()}${hint()}</div></div></div>`,
-  card:x=>`<p class="head"><b>${T('cabinet.no',{n:num(x)})}</b><b>${T(x.cat+'.t')}</b></p><div class="polaroid">${shot(x)||sketch(x)}</div><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}</p>${note(x)}${warn(x)}${tags(x)}${go(x)}`}
+  card:x=>`<p class="head"><b>${T('cabinet.no',{n:num(x)})}</b><b>${T(x.cat+'.t')}</b></p>${from(x)}<div class="polaroid">${shot(x)||sketch(x)}</div><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}</p>${note(x)}${warn(x)}${tags(x)}${go(x)}${acts(x)}`}
 };
 
 // ---- 태그 고르기와 전체 목록 (세 디자인이 같은 내용을 씁니다)
@@ -66,7 +75,7 @@ const list=()=>`<nav aria-label="${T('kinds')}"><div>${sections().map(c=>`<a hre
 <main><div class="find" id="find"><div class="fh"><h2>${T('find')}</h2><p id="count" role="status"></p><button id="all" type="button" hidden>${T('all')}</button></div>
 ${data.tagGroups.map(g=>`<div class="row" role="group" aria-label="${T(g.id)}"><b>${T(g.id)}</b>${g.tags.map(({id,kind})=>`<button type="button" class="chip tag ${kind}" data-chip="${id}"><span>${T('tag.'+id)}</span> <small>${data.sites.filter(x=>x.tags.includes(id)).length}</small></button>`).join('')}</div>`).join('')}</div>
 ${sections().map(c=>`<section id="${c.id}" style="--c:${c.color}"><header><h2>${T(c.id+'.t')}</h2><p>${T(c.id+'.s')}</p>${c.sites.some(x=>x.strangers)?`<p class="safe">${T('safe')}</p>`:''}</header>
-<ul>${c.sites.map(x=>`<li data-id="${x.id}"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="in" data-no="${num(x)}"><span class="shot${x.shot?'':' none'}">${shot(x)}<span class="pic">${DESIGNS[design].art(x)}</span></span><span class="txt"><strong>${T(x.id+'.n')}</strong><span class="d">${T(x.id+'.d')}</span>${note(x)}${warn(x)}${tags(x)}</span></span></a></li>`).join('')}</ul></section>`).join('')}
+<ul>${c.sites.map(x=>`<li data-id="${x.id}"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="in" data-no="${num(x)}"><span class="shot${x.shot?'':' none'}">${shot(x)}<span class="pic">${DESIGNS[design].art(x)}</span></span><span class="txt"><strong>${T(x.id+'.n')}</strong><span class="stamp"${did.has(x.id)?'':' hidden'}>${T('did.on')}</span><span class="d">${T(x.id+'.d')}</span>${note(x)}${warn(x)}${tags(x)}</span></span></a></li>`).join('')}</ul></section>`).join('')}
 </main><footer><p>${T('foot1')}</p><p>${T('foot2')}</p><p>${T('foot3')}</p></footer>`;
 
 const hits=()=>data.sites.filter(x=>[...picked].every(id=>x.tags.includes(id)));
@@ -74,6 +83,8 @@ const pool=()=>(only&&picked.size?hits():data.sites.filter(usable)).filter(x=>!x
 
 const show=animate=>{
   const D=DESIGNS[design];
+  if(!got.has(now.id)&&!now.strangers){got.add(now.id);keep()}
+  const all=slots(); $('#album b').textContent=`${all.filter(x=>got.has(x.id)).length}/${all.length}`;
   $('#card').innerHTML=D.card(now);
   if(D.big) $('#big').innerHTML=D.big(now);
   const n=$('.now'); if(n) n.textContent=t(now.id+'.n');
@@ -115,10 +126,52 @@ const render=()=>{
 };
 const toggle=id=>{picked.has(id)?picked.delete(id):picked.add(id);update()};
 
+// ---- 앨범
+const book=$('#book'), toast=$('#toast');
+const drawBook=()=>{
+  const all=slots(), n=all.filter(x=>got.has(x.id)).length, m=all.filter(x=>did.has(x.id)).length;
+  book.innerHTML=`<div class="bh"><h2 id="bookt">${T('album.t')}</h2><button type="button" data-do="close">${T('album.close')}</button></div>
+<p class="bn">${n===all.length?T('album.full',{all:n}):T('album.n',{n,all:all.length})} ${m?T('album.did',{n:m}):''}</p><progress max="${all.length}" value="${n}" aria-hidden="true"></progress>
+<ul>${all.map(x=>got.has(x.id)?`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="art">${DESIGNS[design].art(x)}</span><b>${T(x.id+'.n')}</b></a>${didBtn(x,'did.short')}</li>`:`<li class="no"><span class="art" aria-hidden="true">?</span><b>${T('album.empty')}</b></li>`).join('')}</ul>
+<p class="bk">${T('album.keep')}</p><div class="br"><button type="button" data-do="reset">${T('album.reset')}</button></div>`;
+};
+const mark=(id,b)=>{
+  did.has(id)?did.delete(id):did.add(id); keep();
+  for(const e of $$(`[data-did="${id}"]`)) e.setAttribute('aria-pressed',did.has(id));
+  $(`main li[data-id="${id}"] .stamp`).hidden=!did.has(id);
+  if(book.open){const y=book.scrollTop; drawBook(); book.scrollTop=y; $(`[data-did="${id}"]`,book).focus({preventScroll:true})}
+};
+let hide;
+const say=(s,ms=4000)=>{toast.textContent=s;toast.hidden=false;clearTimeout(hide);hide=setTimeout(()=>toast.hidden=true,ms)};
+const share=async x=>{
+  const url=`${location.origin}${location.pathname}?card=${x.id}&lang=${lang}`, text=t('share.text',{name:t(x.id+'.n')});
+  if(navigator.share) try{return await navigator.share({title:'BoredPop AI',text,url})}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);say(t('share.ok'))}catch{say(t('share.no',{url}),20000)}
+};
+const unwrap=()=>{
+  if(!gift) return; gift=null;
+  const u=new URL(location); u.searchParams.delete('card'); history.replaceState(null,'',u);
+};
+book.addEventListener('click',e=>{
+  const b=e.target.closest('[data-do],[data-did]'), a=b?.dataset.do;
+  if(e.target===book||a==='close') book.close();
+  else if(b?.dataset.did) mark(b.dataset.did);
+  else if(a==='reset'){
+    $('.br',book).innerHTML=`<p role="alert">${T('album.sure')}</p><button type="button" data-do="yes">${T('album.yes')}</button><button type="button" data-do="no">${T('album.no')}</button>`;
+    $('[data-do=no]',book).focus();
+  }
+  else if(a==='no'){drawBook();$('[data-do=reset]',book).focus()}
+  else if(a==='yes'){
+    got.clear(); did.clear(); keep();
+    for(const s of $$('.stamp')) s.hidden=true;
+    show(false); drawBook(); $('[data-do=close]',book).focus();
+  }
+});
+
 let turn=0;
 const css=d=>new Promise(done=>{
   const old=$('#skin'); if(old.dataset.of===d) return done(()=>{});
-  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=3`; l.media='not all'; l.dataset.of=d;
+  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=4`; l.media='not all'; l.dataset.of=d;
   const ok=()=>done(use=>{if(use){l.media='all';l.id='skin';old.remove()}else l.remove()});
   l.onload=ok; l.onerror=ok; old.after(l);
 });
@@ -142,13 +195,16 @@ app.addEventListener('click',e=>{
     e.preventDefault(); picked.clear(); picked.add(tag.dataset.tag); update();
     $('#find').scrollIntoView(); $(`[data-chip="${tag.dataset.tag}"]`).focus({preventScroll:true});
   }
+  else if(q('#album')){drawBook();book.showModal();book.scrollTop=0}
+  else if(q('[data-did]')) mark(q('[data-did]').dataset.did);
+  else if(q('#share')) share(now);
   else if(chip) toggle(chip.dataset.chip);
-  else if(pack){now=data.sites.find(x=>x.id===pack.dataset.pack);show(true)}
+  else if(pack){unwrap();now=data.sites.find(x=>x.id===pack.dataset.pack);show(true)}
   else if(q('#all')){picked.clear();update();$('[data-chip]').focus({preventScroll:true})}
   else if(q('#pull')){
     // 카드 길이가 달라져도 버튼이 손가락 밑에 그대로 있게 합니다.
     const b=q('#pull'), top=b.getBoundingClientRect().top, x=draw();
-    if(x){now=x;show(true);scrollBy({top:b.getBoundingClientRect().top-top,behavior:'instant'})}
+    if(x){unwrap();now=x;show(true);scrollBy({top:b.getBoundingClientRect().top-top,behavior:'instant'})}
   }
 });
 
@@ -158,7 +214,10 @@ try{
   let extra; [data,en,extra]=await Promise.all([getJSON('sites.json'),getJSON('lang/en.json'),lang==='en'?null:getJSON(`lang/${lang}.json`).catch(()=>null)]);
   dict=extra||en; if(!extra) lang='en';
   for(const g of data.tagGroups) for(const x of g.tags) kind[x.id]=x.kind;
-  now=draw(); render();
+  // 친구가 보낸 주소(?card=아이디)로 열면 그 카드를 먼저 보여 줍니다.
+  const sent=data.sites.find(x=>x.id===new URLSearchParams(location.search).get('card')&&!x.strangers);
+  if(sent) gift=sent.id;
+  now=sent||draw(); render();
   if(location.hash.length>1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }catch(e){
   console.error(e);

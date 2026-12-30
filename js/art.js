@@ -48,7 +48,8 @@ const TOY={
  'text-battle-rpg':[3,2,1,'hat',1,V,G,Y],'webattle':[1,1,1,'antenna',1,O,C,R],'whowins':[2,2,6,'bolt',2,R,Y,W],
  'infinite-craft':[2,4,3,'flame',0,C,G,R],'quick-draw':[4,5,6,'pencil',1,Y,C,P],'kkomantle':[3,3,3,'antenna',0,P,V,Y],
  'what-beats-rock':[5,2,4,'',1,G,'#c9c3b4',W],'rent':[1,3,1,'house',1,W,O,R],'word-chain':[2,0,5,'ears',0,V,P,W],
- 'choseong':[4,4,2,'cap',2,O,W,C],'dream':[5,3,2,'hat',0,'#7fa7ff',W,V],'voice-age':[2,0,6,'mic',1,P,Y,W],
+ 'choseong':[4,4,2,'cap',2,O,W,C],'semantle':[2,1,2,'antenna',2,C,G,Y],'casefile':[1,2,5,'cap',0,V,W,O],'break-the-suspect':[3,2,4,'bolt',1,O,V,Y],
+ 'ai-or-not':[4,0,3,'globe',1,G,P,W],'doodle-duel':[0,4,0,'pencil',2,P,C,Y],'dream':[5,3,2,'hat',0,'#7fa7ff',W,V],'voice-age':[2,0,6,'mic',1,P,Y,W],
  'dori':[3,1,2,'crown',1,C,P,Y],'one-in-8b':[0,5,3,'globe',2,Y,G,C],'sansa':[0,3,2,'roof',0,G,W,R],
  'ballon':[2,0,2,'cap',2,O,W,C],'hexagen':[4,1,2,'sprout',1,C,Y,G],'death-by-ai':[3,4,4,'horn',2,V,W,R],
  'outwit':[1,5,6,'ears',1,Y,P,W],'human-or-not':[2,1,3,'phones',0,W,C,O],'fake-ai':[1,2,4,'phones',1,R,W,Y]};

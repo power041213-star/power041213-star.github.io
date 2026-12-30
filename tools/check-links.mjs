@@ -19,7 +19,10 @@ const once=async url=>{
     if(r.status>=400) return {bad:`서버 오류가 나요 (${r.status})`};
     if(base(from)!==base(to)) return {bad:`다른 주소로 넘어가요 (${to})`};
     return {};
-  }catch(e){return {bad:`열리지 않아요 (${e.cause?.code||e.name})`}}
+  }catch(e){
+    // 응답은 왔지만 머리말이 너무 길어 검사기가 못 읽는 곳입니다 (Gemini).
+    if(e.cause?.code==='UND_ERR_HEADERS_OVERFLOW') return {skip:'응답은 왔지만 자동으로는 읽지 못했어요'};
+    return {bad:`열리지 않아요 (${e.cause?.code||e.name})`}}
 };
 const check=async s=>{
   let r=await once(s.url);

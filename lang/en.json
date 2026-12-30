@@ -337,5 +337,12 @@
  "biri.n": "Biri Biri: Numb Legs",
  "biri.d": "Your legs went numb from kneeling. Hold and slide left and right to keep your balance, offer incense and get back to your seat.",
  "biri.v": "I stood up, swayed left, swayed right and never took a step. I didn't see what comes after.",
- "biri.w": "It pokes fun at a solemn temple service. Made for phones, but a mouse works too."
+ "biri.w": "It pokes fun at a solemn temple service. Made for phones, but a mouse works too.",
+ "umpscount.n": "Ump's Count",
+ "umpscount.d": "Stand behind the catcher as the umpire, see each pitch once and call it a ball or a strike. Five new pitches a day, and faster correct calls score more.",
+ "umpscount.v": "I got the practice pitch right and scored 0.01. It took me 68 seconds. You're supposed to call it within three.",
+ "selfregi.n": "Self-Checkout Without the Clerk",
+ "selfregi.d": "Tap when the barcode hits the red line in the middle. Miss once and the clerk comes over, game over. The items keep speeding up.",
+ "selfregi.v": "The clerk came for my milk, then for my bananas. Both were my first item, so I've rung up zero yen.",
+ "selfregi.w": "The text is in Japanese, but you don't need it to play. One ad shows after each round."
 }

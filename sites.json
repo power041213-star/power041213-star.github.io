@@ -75,6 +75,8 @@
 {"id": "deer", "cat": "fun", "url": "https://caen.games/giveme-shika-senbei", "tags": ["free", "en", "ko", "ja", "zh", "more", "rank"], "icon": "M10 4v5l5 4M22 4v5l-5 4M6 6l4 3M26 6l-4 3M12 13h8l-2 13h-4zM14 18h.1M18 18h.1", "tried": true, "shot": true},
 {"id": "boss", "cat": "fun", "url": "https://oichikonnyaku.com/remaster/", "tags": ["free", "en", "ko", "ja", "zh", "more", "rank"], "icon": "M10 4v13h12M10 12h9M16 17v6M9 27l7-4 7 4", "tried": true, "shot": true},
 {"id": "eat-earth", "cat": "fun", "url": "https://patch.gg/play/jakey/eat-the-earth", "tags": ["free", "en", "ko", "ja", "zh", "more", "rank", "friends"], "icon": "M16 5a11 11 0 1 0 11 11H16zM20 4v8h8M9 14h7M9 20h12", "tried": true},
+{"id": "umpscount", "cat": "fun", "url": "https://umpscount.com/", "tags": ["free", "en", "ko", "ja", "zh", "more", "rank", "daily"], "icon": "M16 5a11 11 0 1 0 .1 0M9 8c4 5 4 11 0 16M23 8c-4 5-4 11 0 16", "tried": true},
+{"id": "selfregi", "cat": "fun", "url": "https://tapitta.com/selfregi/", "tags": ["nolang", "free", "ja"], "icon": "M6 8v16M10 8v16M13 8v16M18 8v16M21 8v16M26 8v16M4 16h24", "tried": true},
 {"id": "doodle-duel", "cat": "with", "url": "https://doodleduel.ai/", "tags": ["free", "en", "draw", "friends"], "icon": "M5 26l2-6L18 9l4 4-11 11zM24 5v4M22 7h4M26 14v3", "tried": true, "shot": true},
 {"id": "death-by-ai", "cat": "with", "url": "https://deathbyai.gg", "tags": ["free", "en", "friends", "story"], "icon": "M9 20c-6-16 20-16 14 0v5H9zM13 16h.1M19 16h.1M14 25v-3M18 25v-3", "shot": true},
 {"id": "outwit", "cat": "with", "url": "https://guezzer.com/games/outwit-the-ai.html", "tags": ["free", "en", "ko", "ja", "more", "friends", "word"], "icon": "M12 26v-4c-9-7-3-16 4-16s13 9 4 16v4zM13 14l3 3 3-3", "shot": true},

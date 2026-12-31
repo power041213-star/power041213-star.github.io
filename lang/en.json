@@ -368,5 +368,9 @@
  "cutpass.n": "Cutpass Maker",
  "cutpass.d": "Add your own picture and it draws the cut line for a keychain or sticker. You can also turn the finished shape around in 3D.",
  "cutpass.v": "The sample flower got its outline right away. In 3D it sat next to a 500 yen coin like a real keychain. I did not save a file.",
- "cutpass.w": "It opens in Japanese. Pick English from the globe at the top right. The saved files are meant for print shops."
+ "cutpass.w": "It opens in Japanese. Pick English from the globe at the top right. The saved files are meant for print shops.",
+ "pixel-garage.n": "Pixel Garage",
+ "pixel-garage.d": "Make a short scene with a pixel car. Shake it, fog up the windows, and pop up speech bubbles. You can change the model and color too.",
+ "pixel-garage.v": "I played it with a red box car. The windows fogged up and a \"...\" bubble appeared. Taken apart, the car is a stack of thin layers.",
+ "pixel-garage.w": "Your scene saves as a file you reopen on this site, not as a video."
 }

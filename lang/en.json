@@ -103,7 +103,7 @@
  "fake-ai.d": "It looks like an AI chat, but a real person answers. You can also be the one pretending to be the AI.",
  "fake-ai.w": "Connects you with strangers. Not recommended for children.",
  "foot1": "Every site here is run by someone else. Prices and rules may change on their side.",
- "foot2": "All links were checked on December 30 and 31, 2026.",
+ "foot2": "All links were checked between December 30, 2026 and January 1, 2027.",
  "box.any": "Only sites you can use in English come up.",
  "box.none": "No tags picked yet, so anything in English can come up.",
  "box.match": "Matching your tags: {n}",
@@ -137,7 +137,7 @@
  "other.t": "If you read Korean",
  "other.s": "These are fun too, but they have no English version.",
  "shot": "Illustration for {name}",
- "foot3": "The “AI tried it” and “AI had a look” notes were written by the AI that helps build this site, from what it saw on December 30 and 31, 2026. The card pictures are new AI-made illustrations of what each site is like, not real screenshots.",
+ "foot3": "The “AI tried it” and “AI had a look” notes were written by the AI that helps build this site, from what it saw between December 30, 2026 and January 1, 2027. The card pictures are new AI-made illustrations of what each site is like, not real screenshots.",
  "death-by-ai.w": "The screen flashes quickly, which may trigger photosensitive seizures.",
  "text-battle.v": "The front page counts 234,832 characters in the fight. I stopped there and didn't add mine.",
  "card-battle.v": "One of the tutorial cards is a librarian who blocks attacks with a thick book.",
@@ -356,5 +356,9 @@
  "iceberger.n": "Iceberger",
  "iceberger.d": "Draw an iceberg and watch it roll until it finds a way to float. Staying upright is harder than it looks.",
  "iceberger.v": "I drew a tall, pointy iceberg and it flopped onto its side. I no longer trust iceberg pictures.",
- "iceberger.w": "It uses simplified physics, so a real iceberg may float a little differently."
+ "iceberger.w": "It uses simplified physics, so a real iceberg may float a little differently.",
+ "nut-ring.n": "Nut to Ring",
+ "nut-ring.d": "Hold a hex nut against a grinding wheel until it becomes a ring. There are rankings for the roundest and the thinnest.",
+ "nut-ring.v": "Great sparks, but the corners barely moved. Both of my rings were still nuts. The top score is 99.88% round.",
+ "nut-ring.w": "A small ad shows at the bottom once you finish a round."
 }

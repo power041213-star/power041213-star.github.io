@@ -372,5 +372,9 @@
  "pixel-garage.n": "Pixel Garage",
  "pixel-garage.d": "Make a short scene with a pixel car. Shake it, fog up the windows, and pop up speech bubbles. You can change the model and color too.",
  "pixel-garage.v": "I played it with a red box car. The windows fogged up and a \"...\" bubble appeared. Taken apart, the car is a stack of thin layers.",
- "pixel-garage.w": "Your scene saves as a file you reopen on this site, not as a video."
+ "pixel-garage.w": "Your scene saves as a file you reopen on this site, not as a video.",
+ "color-match.n": "Colormatching",
+ "color-match.d": "Pick your paints and swirl them with a palette knife until they match the color you are shown. You get a score in percent.",
+ "color-match.v": "Three whites and one violet got me 89%. It came out a bit too light. The paint smears around like the real thing.",
+ "color-match.w": "You can only finish once the paint is fully mixed."
 }

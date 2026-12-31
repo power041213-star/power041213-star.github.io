@@ -53,7 +53,7 @@ const TOY={
  'halcyon':[4,3,2,'sprout',3,O,G,C],'sakura':[3,3,5,'roof',0,P,W,R],'gravity':[2,5,3,'',1,V,'#c9c3b4',W],'doomscroll':[5,2,0,'horn',2,R,G,Y],'ferro':[1,3,3,'bolt',0,W,C,R],
  'judge':[3,2,0,'cap',2,Y,R,W],'cymbal':[2,0,3,'bolt',1,C,Y,O],
  'ochibo2':[2,4,0,'sprout',3,O,Y,G],'milkmaid':[2,0,3,'cap',1,C,W,O],'slider':[5,2,6,'bolt',3,C,Y,R],'yukimaki':[2,2,4,'hat',3,V,W,R],'deer':[0,0,2,'ears',1,G,O,W],'boss':[1,4,0,'cap',2,Y,'#7fa7ff',R],
- 'biri':[3,4,4,'bolt',3,Y,V,R],'umpscount':[2,2,1,'cap',2,G,W,R],'selfregi':[1,0,4,'antenna',3,P,Y,G],'peanuts':[4,3,2,'sprout',1,G,O,Y],'iceberger':[4,1,0,'cap',1,C,'#fffef8',Y],'nut-ring':[1,2,3,'bolt',2,O,'#c9cfdb',Y],'eat-earth':[2,0,0,'globe',2,O,C,G],
+ 'biri':[3,4,4,'bolt',3,Y,V,R],'umpscount':[2,2,1,'cap',2,G,W,R],'selfregi':[1,0,4,'antenna',3,P,Y,G],'peanuts':[4,3,2,'sprout',1,G,O,Y],'iceberger':[4,1,0,'cap',1,C,'#fffef8',Y],'nut-ring':[1,2,3,'bolt',2,O,'#c9cfdb',Y],'cutpass':[5,0,2,'antenna',1,P,W,Y],'eat-earth':[2,0,0,'globe',2,O,C,G],
  'casefile':[1,2,5,'cap',0,V,W,O],'break-the-suspect':[3,2,4,'bolt',1,O,V,Y],'yesno-detective':[1,3,1,'hat',0,V,Y,O],'caseroom':[0,1,3,'cap',2,Y,C,V],'jiraksil':[4,2,5,'ears',1,C,O,Y],'jack-mani':[2,4,0,'hat',3,G,V,O],'hito':[5,0,2,'horn',2,V,W,C],'haigui':[3,5,1,'sprout',1,Y,G,O],'alibia':[1,4,4,'globe',0,O,W,V],'ai-judge':[4,1,6,'crown',3,V,C,Y],'boke':[2,3,3,'flame',1,W,O,V],'honghong':[0,5,5,'ears',2,G,O,W],
  'ai-or-not':[4,0,3,'globe',1,G,P,W],'doodle-duel':[0,4,0,'pencil',2,P,C,Y],'dream':[5,3,2,'hat',0,'#7fa7ff',W,V],'voice-age':[2,0,6,'mic',1,P,Y,W],
  'dori':[3,1,2,'crown',1,C,P,Y],'one-in-8b':[0,5,3,'globe',2,Y,G,C],'sansa':[0,3,2,'roof',0,G,W,R],

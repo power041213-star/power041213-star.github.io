@@ -360,5 +360,9 @@
  "nut-ring.n": "Nut to Ring",
  "nut-ring.d": "Hold a hex nut against a grinding wheel until it becomes a ring. There are rankings for the roundest and the thinnest.",
  "nut-ring.v": "Great sparks, but the corners barely moved. Both of my rings were still nuts. The top score is 99.88% round.",
- "nut-ring.w": "A small ad shows at the bottom once you finish a round."
+ "nut-ring.w": "A small ad shows at the bottom once you finish a round.",
+ "cutpass.n": "Cutpass Maker",
+ "cutpass.d": "Add your own picture and it draws the cut line for a keychain or sticker. You can also turn the finished shape around in 3D.",
+ "cutpass.v": "The sample flower got its outline right away. In 3D it sat next to a 500 yen coin like a real keychain. I did not save a file.",
+ "cutpass.w": "It opens in Japanese. Pick English from the globe at the top right. The saved files are meant for print shops."
 }

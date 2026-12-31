@@ -348,5 +348,9 @@
  "selfregi.n": "Self-Checkout Without the Clerk",
  "selfregi.d": "Tap when the barcode hits the red line in the middle. Miss once and the clerk comes over, game over. The items keep speeding up.",
  "selfregi.v": "The clerk came for my milk, then for my bananas. Both were my first item, so I've rung up zero yen.",
- "selfregi.w": "The text is in Japanese, but you don't need it to play. One ad shows after each round."
+ "selfregi.w": "The text is in Japanese, but you don't need it to play. One ad shows after each round.",
+ "peanuts.n": "Peanuts and Pistachios",
+ "peanuts.d": "Line up peanuts and pistachios, one after the other, forever. Mix up the order or dawdle and the punishment is brutal.",
+ "peanuts.v": "I just watched the first time, and a giant palm came down from the sky. Next try I placed two nuts, then pressed peanut twice in a row.",
+ "peanuts.w": "The punishment can include a lot of cartoon blood. Skip this one if that bothers you."
 }

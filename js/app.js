@@ -1,4 +1,4 @@
-import {toy,pixel,sketch} from './art.js?v=19';
+import {toy,pixel,sketch} from './art.js?v=20';
 
 // 첫 화면(index.html)과 사이트 목록(list.html)이 이 파일을 함께 씁니다. html의 data-page가 list면 목록을 그립니다.
 // 언어 더하기: lang/ko.json을 복사해 번역하고(예: lang/ja.json) 아래 LANGS에 한 줄을 더합니다.
@@ -37,7 +37,7 @@ const color=x=>data.categories.find(c=>c.id===x.cat).color;
 const tags=x=>`<span class="tags">${x.tags.map(id=>`<span class="tag ${kind[id]}" data-tag="${id}">${T('tag.'+id)}</span>`).join('')}</span>`;
 const warn=x=>dict[x.id+'.w']||en[x.id+'.w']?`<span class="warn">${T(x.id+'.w')}</span>`:'';
 const note=x=>`<span class="note"><b>${T(x.tried?'note.tried':'note.look')}</b> ${T(x.id+'.v')}</span>`;
-const shot=x=>x.shot?`<img src="shots/${x.id}.webp?v=19" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
+const shot=x=>x.shot?`<img src="shots/${x.id}.webp?v=20" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
 // 지금 고른 언어로도 영어로도 못 쓰는 곳은 목록 맨 아래로 모으고 상자에서도 뺍니다.
 const usable=x=>[lang,'en','nolang'].some(l=>x.tags.includes(l));
 const sections=()=>[...data.categories.map(c=>({...c,sites:data.sites.filter(x=>x.cat===c.id&&usable(x))})),
@@ -212,7 +212,7 @@ book.addEventListener('click',e=>{
 let turn=0;
 const css=d=>new Promise(done=>{
   const old=$('#skin'); if(old.dataset.of===d) return done(()=>{});
-  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=19`; l.media='not all'; l.dataset.of=d;
+  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=20`; l.media='not all'; l.dataset.of=d;
   const ok=()=>done(use=>{if(use){l.media='all';l.id='skin';old.remove()}else l.remove()});
   l.onload=ok; l.onerror=ok; old.after(l);
 });

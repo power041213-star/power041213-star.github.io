@@ -1,6 +1,6 @@
 // 분야별 AI 도구 페이지입니다. 도구는 tools.json, 글은 lang/tools.en.json과 lang/tools.ko.json에 있습니다.
 // 디자인과 언어 이름은 첫 화면과 같은 lang/en.json, lang/ko.json을 함께 씁니다.
-const LANGS=[['en','English'],['ko','한국어']], SKINS=['toys','arcade','cabinet'], V='?v=25';
+const LANGS=[['en','English'],['ko','한국어']], SKINS=['toys','arcade','cabinet'], V='?v=26';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const root=document.documentElement, app=$('#app');
@@ -13,6 +13,8 @@ let data, en, dict, lang, turn=0;
 const picked=new Set(), kind={};
 const t=(k,v={})=>String(dict[k]??en[k]??k).replace(/\{(\w+)\}/g,(m,n)=>v[n]??m), T=(k,v)=>esc(t(k,v));
 
+// 위쪽 메뉴: js/app.js의 links와 같은 순서로 둡니다.
+const links=here=>[['./','to.home'],['list.html','to.list'],['tools.html','tools']].map(([u,k])=>`<a class="jump" href="${u}"${u===here?' aria-current="page"':''}>${T(k)}</a>`).join('');
 const select=(id,label,opts,val)=>`<label class="pick"><span>${T(label)}</span><select id="${id}">${opts.map(([v,n])=>`<option value="${v}"${v===val?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
 const card=x=>`<article role="listitem" data-id="${x.id}"><h3>${T(x.id+'.n')}</h3><p>${T(x.id+'.d')}</p>
 <dl><div><dt>${T('free')}</dt><dd>${T(x.id+'.f')}</dd></div><div><dt>${T('paid')}</dt><dd>${T(x.id+'.p')}</dd></div><div><dt>${T('note')}</dt><dd>${T(x.id+'.w')}</dd></div></dl>
@@ -34,7 +36,7 @@ const update=()=>{
 };
 const render=()=>{
   root.lang=lang; document.title=t('title'); $('meta[name=description]').content=t('lead',{n:data.tools.length});
-  app.innerHTML=`<div class="hero top"><div class="bar"><a class="jump" href="./">${T('to.home')}</a><a class="jump" href="list.html">${T('to.list')}</a>${select('design','design',SKINS.map(d=>[d,t('design.'+d)]),root.dataset.design)}${select('lang','language',LANGS,lang)}</div>
+  app.innerHTML=`<div class="hero top"><div class="bar">${select('design','design',SKINS.map(d=>[d,t('design.'+d)]),root.dataset.design)}${select('lang','language',LANGS,lang)}${links('tools.html')}</div>
 <div class="head"><h1>${T('h')}</h1><p class="lead">${T('lead',{n:data.tools.length})}</p></div></div>
 <nav aria-label="${T('cats')}"><div>${data.categories.map(c=>`<a href="#${c.id}">${T(c.id+'.t')}</a>`).join('')}</div></nav>
 <main><div class="find" id="find"><div class="fh"><h2>${T('find')}</h2><p id="count" role="status"></p><button id="all" type="button" hidden>${T('all')}</button></div><p class="how">${T('how')}</p>

@@ -3,7 +3,7 @@
 https://power041213-star.github.io/
 
 ## 페이지
-- `index.html`: 카드를 뽑는 첫 화면
+- `index.html`: 카드를 뽑는 첫 화면. 스크롤 없이 한 화면에 들어가게 `css/home.css`가 자리를 잡고, 카드 글이 길면 `js/app.js`의 `fit`이 글자를 줄이거나 '더 보기'로 접습니다
 - `list.html`: 사이트 목록. 주소 뒤에 `?tag=rank`처럼 붙이면 그 태그만 보입니다.
 - `tools.html`: 분야별 AI 도구
 

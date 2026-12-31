@@ -1,4 +1,4 @@
-import {toy,pixel,sketch} from './art.js?v=26';
+import {toy,pixel,sketch} from './art.js?v=27';
 
 // 첫 화면(index.html)과 사이트 목록(list.html)이 이 파일을 함께 씁니다. html의 data-page가 list면 목록을 그립니다.
 // 언어 더하기: lang/ko.json을 복사해 번역하고(예: lang/ja.json) 아래 LANGS에 한 줄을 더합니다.
@@ -37,7 +37,7 @@ const color=x=>data.categories.find(c=>c.id===x.cat).color;
 const tags=x=>`<span class="tags">${x.tags.map(id=>`<span class="tag ${kind[id]}" data-tag="${id}">${T('tag.'+id)}</span>`).join('')}</span>`;
 const warn=x=>dict[x.id+'.w']||en[x.id+'.w']?`<span class="warn">${T(x.id+'.w')}</span>`:'';
 const note=x=>`<span class="note"><b>${T(x.tried?'note.tried':'note.look')}</b> ${T(x.id+'.v')}</span>`;
-const shot=x=>x.shot?`<img src="shots/${x.id}.webp?v=26" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
+const shot=x=>x.shot?`<img src="shots/${x.id}.webp?v=27" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
 // 지금 고른 언어로도 영어로도 못 쓰는 곳은 목록 맨 아래로 모으고 상자에서도 뺍니다.
 const usable=x=>[lang,'en','nolang'].some(l=>x.tags.includes(l));
 const sections=()=>[...data.categories.map(c=>({...c,sites:data.sites.filter(x=>x.cat===c.id&&usable(x))})),
@@ -45,7 +45,9 @@ const sections=()=>[...data.categories.map(c=>({...c,sites:data.sites.filter(x=>
 const go=x=>`<a class="go" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${T('go')}</a>`;
 const slots=()=>data.sites.filter(x=>!x.strangers&&(usable(x)||got.has(x.id)));
 const didBtn=(x,key='did')=>`<button type="button" class="did" data-did="${x.id}" aria-pressed="${did.has(x.id)}">${T(key)}</button>`;
-const acts=x=>`<span class="acts">${didBtn(x)}<button type="button" id="share">${T('share')}</button></span>`;
+// 휴대폰에서는 짧은 말로 바꿔 보여 줍니다.
+const two=(a,b)=>`<span class="long">${T(a)}</span><span class="short">${T(b)}</span>`;
+const acts=x=>`<span class="acts"><button type="button" class="did" data-did="${x.id}" aria-pressed="${did.has(x.id)}">${two('did','did.short')}</button><button type="button" id="share">${two('share','share.short')}</button><button type="button" id="more">${T('more')}</button></span>`;
 const from=x=>gift===x.id?`<p class="gift">${T('gift')}</p>`:'';
 const select=(id,label,opts,val)=>`<label class="pick"><span>${T(label)}</span><select id="${id}">${opts.map(([v,n])=>`<option value="${v}"${v===val?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
 // 세 페이지의 위쪽 메뉴는 순서와 위치가 같아야 합니다. 바꿀 때는 js/tools.js의 links도 함께 고칩니다.
@@ -54,7 +56,7 @@ const bar=()=>`<div class="bar">${select('design','design',Object.keys(DESIGNS).
 const lead=()=>`<p class="lead">${T('lead',{n:data.sites.length})} ${T('how.'+design)}</p>`;
 const pullBtn=()=>`<button id="pull" type="button">${T('pull.'+design)}</button>`;
 const sw=()=>`<label class="sw"><input id="only" type="checkbox" role="switch"${only?' checked':''}><span>${T('only')}</span></label>`;
-const hint=()=>`<p class="hint"><span id="hint" role="status"></span> <a href="#find" id="choose" hidden>${T('choose')}</a></p>`;
+const hint=()=>`<p class="hint"><span id="hint" role="status"></span> <button type="button" id="choose" hidden>${T('choose')}</button></p>`;
 const logo=(two)=>`<h1>${two?'Bored<br>Pop':'BoredPop'} <small>AI</small></h1>`;
 
 // 사이트가 늘어선 진열대: 하나를 누르면 그 카드가 나옵니다. 모양은 디자인마다 다릅니다. (딱지 진열판, 팩 상자, 서류철 꽂이)
@@ -69,20 +71,20 @@ ${shelf()}</div>
 <div class="disc"><div id="big" class="anim"></div>
 <div class="carton"><svg class="flaps" viewBox="0 0 560 100" aria-hidden="true"><g stroke="#1c2a8c" stroke-width="6" stroke-linejoin="round"><path d="M66 46 4 6l28 86 44 6zM494 46l62-40-28 86-44 6z" fill="#c98b4a"/><g stroke-width="5"><circle cx="112" cy="62" r="42" fill="#ffdd1f"/><circle cx="452" cy="60" r="42" fill="#41c7e8"/><circle cx="194" cy="72" r="42" fill="#fffef8"/><circle cx="370" cy="70" r="42" fill="#ff8b2b"/><circle cx="282" cy="78" r="44" fill="#ff8db9"/></g></g></svg>
 <div class="box"><b><span class="label">${T('toys.box')}</span><span class="now" aria-hidden="true"></span></b>${pullBtn()}${sw()}${hint()}</div></div></div>
-<div id="card" class="slip" aria-live="polite"></div></div>`,
+<div class="fit"><div><div id="card" class="slip" aria-live="polite"></div></div></div></div>`,
   card:x=>`${from(x)}${x.shot?`<span class="peek">${shot(x)}</span>`:''}<b class="cat">${T(x.cat+'.t')}</b><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}</p>${note(x)}${warn(x)}${tags(x)}${go(x)}${acts(x)}`,
   big:toy},
 arcade:{art:pixel,
   hero:()=>`${bar()}<div class="grid"><div class="say">${logo(true)}${lead()}
 ${shelf()}</div>
-<div class="body"><div class="bezel"><p class="power"><i></i>${T('arcade.power')}</p><div class="lcd"><div id="card" class="anim" aria-live="polite"></div></div></div>
-<div class="opts">${sw()}${hint()}</div>
-<div class="keys"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42 6h36v36h36v36H78v36H42V78H6V42h36z" fill="#1a1530"/><path d="M42 6h36v36h36v30H78v36H42V72H6V42h36z" fill="#3b3555"/><circle cx="60" cy="57" r="13" fill="#2c2743"/></svg><div class="ab"><a id="goto" class="go" target="_blank" rel="noopener noreferrer">${T('go')}</a>${pullBtn()}</div></div></div></div>`,
+<div class="body"><div class="bezel"><p class="power"><i></i>${T('arcade.power')}</p><div class="lcd"><div class="fit"><div><div id="card" class="anim" aria-live="polite"></div></div></div></div></div>
+<div class="pad"><div class="opts">${sw()}${hint()}</div>
+<div class="keys"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42 6h36v36h36v36H78v36H42V78H6V42h36z" fill="#1a1530"/><path d="M42 6h36v36h36v30H78v36H42V72H6V42h36z" fill="#3b3555"/><circle cx="60" cy="57" r="13" fill="#2c2743"/></svg><div class="ab"><a id="goto" class="go" target="_blank" rel="noopener noreferrer">${T('go')}</a>${pullBtn()}</div></div></div></div></div>`,
   card:x=>`<div class="screen">${pixel(x)}<b>${T(x.cat+'.t')}</b></div><div>${from(x)}<h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}<i class="cur"></i></p>${note(x)}${warn(x)}${tags(x)}${acts(x)}</div>`},
 cabinet:{art:sketch,
   hero:()=>`${bar()}<div class="grid"><div class="say"><div class="plate"><i></i><i></i><i></i><i></i>${logo()}<p>${T('cabinet.sub')}</p></div>${lead()}
 ${shelf()}</div>
-<div class="desk"><div class="lift"><div class="anim" id="paper"><svg class="clip" viewBox="0 0 40 110" aria-hidden="true"><path d="M10 34v48a11 11 0 0 0 22 0V22a9 9 0 0 0-18 0v54a4 4 0 0 0 9 0V34" fill="none" stroke="#8d979f" stroke-width="4" stroke-linecap="round"/></svg><div id="card" aria-live="polite"></div></div></div>
+<div class="desk"><div class="lift fit"><div class="anim" id="paper"><svg class="clip" viewBox="0 0 40 110" aria-hidden="true"><path d="M10 34v48a11 11 0 0 0 22 0V22a9 9 0 0 0-18 0v54a4 4 0 0 0 9 0V34" fill="none" stroke="#8d979f" stroke-width="4" stroke-linecap="round"/></svg><div id="card" aria-live="polite"></div></div></div>
 <div class="rackpaper" aria-hidden="true"></div><div class="drawer"><b>${T('cabinet.drawer')}</b>${pullBtn()}${sw()}${hint()}</div></div></div>`,
   card:x=>`<p class="head"><b>${T('cabinet.no',{n:num(x)})}</b><b>${T(x.cat+'.t')}</b></p>${from(x)}<div class="polaroid">${shot(x)||sketch(x)}</div><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}</p>${note(x)}${warn(x)}${tags(x)}${go(x)}${acts(x)}`}
 };
@@ -91,12 +93,11 @@ ${shelf()}</div>
 const find=()=>`<div class="find" id="find"><div class="fh"><h2>${T('find')}</h2><p id="count" role="status"></p><button id="all" type="button" hidden>${T(onList?'all':'clear')}</button>${onList?'':`<a class="jump" id="see">${T('see')}</a>`}</div>
 ${data.tagGroups.map(g=>`<div class="row" role="group" aria-label="${T(g.id)}"><b>${T(g.id)}</b>${g.tags.map(({id,kind})=>`<button type="button" class="chip tag ${kind}" data-chip="${id}"><span>${T('tag.'+id)}</span> <small>${data.sites.filter(x=>x.tags.includes(id)).length}</small></button>`).join('')}</div>`).join('')}</div>`;
 
-const foot=()=>`<footer><p>${T('foot1')}</p><p>${T('foot2')}</p><p>${T('foot3')}</p></footer>`;
+const foot=()=>`<footer id="about"><p>${T('foot1')}</p><p>${T('foot2')}</p><p>${T('foot3')}</p></footer>`;
 
-// ---- 첫 화면: 카드 상자와 다른 페이지로 가는 문
-const home=()=>`<div class="hero">${DESIGNS[design].hero()}</div>
-<main>${find()}<div class="doors"><div class="door"><h2>${T('to.list')}</h2><p>${T('door.list',{n:data.sites.length})}</p><p class="kinds">${sections().map(c=>`<a href="list.html#${c.id}" style="--c:${c.color}">${T(c.id+'.t')}</a>`).join('')}</p><a class="open" href="list.html">${T('door.all')}</a></div>
-<div class="door"><h2>${T('tools')}</h2><p>${T('door.tools')}</p><a class="open" href="tools.html">${T('door.see')}</a></div></div></main>${foot()}`;
+// ---- 첫 화면: 스크롤 없이 한 화면에 들어갑니다. 배치는 css/home.css, 카드 글 맞추기는 아래 fit이 합니다.
+const home=()=>`<div class="hero">${DESIGNS[design].hero()}<p class="strip"><span>${T('strip')}</span> <a href="list.html#about">${T('strip.more')}</a></p></div>
+<dialog id="tagbox" aria-label="${T('find')}">${find()}<button type="button" class="shut" data-shut>${T('album.close')}</button></dialog>`;
 
 // ---- 사이트 목록 페이지 (세 디자인이 같은 내용을 씁니다)
 const list=()=>`<div class="hero top">${bar()}<div class="head"><h1>${T('to.list')}</h1><p class="lead">${T('lead',{n:data.sites.length})}</p></div></div>
@@ -121,17 +122,29 @@ const show=animate=>{
   const g=$('#goto'); if(g) g.href=now.url;
   for(const p of $$('.pack')){
     const on=p.dataset.pack===now.id; p.setAttribute('aria-pressed',on);
-    if(on){const r=p.parentNode,a=p.getBoundingClientRect(),b=r.getBoundingClientRect(); if(a.left<b.left||a.right>b.right) r.scrollLeft=p.offsetLeft-r.offsetLeft-(r.clientWidth-p.offsetWidth)/2}
+    if(on){
+      const r=p.parentNode,a=p.getBoundingClientRect(),b=r.getBoundingClientRect();
+      if(a.left<b.left||a.right>b.right) r.scrollLeft+=a.left-b.left-(b.width-a.width)/2;
+      if(getComputedStyle(r).overflowY==='auto'&&(a.top<b.top||a.bottom>b.bottom)) r.scrollTop+=a.top-b.top-(b.height-a.height)/2;
+    }
   }
+  fit();
   if(animate) for(const a of $$('.anim')){a.classList.remove('play');a.getBoundingClientRect();a.classList.add('play')}
 };
-// 진열대에서 골랐는데 카드 이름이 화면 밖에 있으면(휴대폰) 보이는 곳까지 옮깁니다.
-const reveal=()=>{
-  // 카드가 움직이는 중이라, 움직임을 뺀 제자리(offsetTop)로 잽니다.
-  const n=$('.now'), e=n?.offsetParent?n:$('#card h2'); let y=-scrollY;
-  for(let o=e;o;o=o.offsetParent) y+=o.offsetTop;
-  if(y<0||y+e.offsetHeight>innerHeight-60) scrollBy({top:y-innerHeight*.55});
+// 카드마다 글 길이가 달라서, 남은 자리에 들어갈 때까지 글자를 조금씩 줄입니다.
+// 그래도 넘치면 태그, 한 줄 평 순서로 접고 '더 보기' 버튼을 보여 줍니다. (주의 문구는 접지 않습니다)
+const fit=()=>{
+  const w=$('.fit'), c=$('.fit #card'); if(!c) return;
+  const pad=getComputedStyle(w), room=w.clientHeight-parseFloat(pad.paddingTop)-parseFloat(pad.paddingBottom);
+  const over=()=>w.firstElementChild.offsetHeight>room;
+  let z=innerWidth>1099&&innerHeight>899?1.2:1;
+  c.dataset.cut=0; c.style.zoom=z;
+  while(over()&&z>.8) c.style.zoom=z=Math.round((z-.04)*100)/100;
+  for(let n=1;n<4&&over();n++) c.dataset.cut=n;
+  while(over()&&z>.64) c.style.zoom=z=Math.round((z-.04)*100)/100;
+  while(+c.dataset.cut&&z<1){c.style.zoom=z+.04; if(over()){c.style.zoom=z;break} z=Math.round((z+.04)*100)/100}
 };
+addEventListener('resize',fit); document.fonts?.addEventListener('loadingdone',fit);
 // 카드를 섞어 두고 한 장씩 꺼냅니다. 다 꺼내면 다시 섞습니다.
 const draw=()=>{
   if(!deck.length){
@@ -154,10 +167,11 @@ const update=()=>{
     }
   }else{
     const inBox=pool(), n=inBox.length; deck=[];
-    $('#find').hidden=!only; $('#see').href='list.html'+(picked.size?'?tag='+[...picked].join():'');
+    $('#see').href='list.html'+(picked.size?'?tag='+[...picked].join():'');
     $('#pull').disabled=!n;
     $('#hint').textContent=t('box.'+(!only?'any':!picked.size?'none':n?'match':'empty'),{n}); $('#choose').hidden=!only;
     for(const p of $$('.pack')) p.hidden=!inBox.some(x=>x.id===p.dataset.pack);
+    fit();
   }
   remember();
 };
@@ -211,10 +225,26 @@ book.addEventListener('click',e=>{
   }
 });
 
+// '더 보기': 카드를 통째로 창에 옮겨 보여 주고, 닫으면 제자리로 돌려놓습니다.
+const full=$('#full');
+const unfold=()=>{
+  const c=$('#card'); c.style.zoom=1; c.dataset.cut=0; c.classList.remove('play');
+  full.className=design; full.replaceChildren(c); full.insertAdjacentHTML('beforeend',`<button type="button" class="shut">${T('album.close')}</button>`);
+  full.showModal(); full.scrollTop=0;
+};
+full?.addEventListener('close',()=>{const c=$('#card'); $('.fit').firstElementChild.append(c); full.replaceChildren(); fit(); $('#more').focus({preventScroll:true})});
+full?.addEventListener('click',e=>{
+  const q=x=>e.target.closest(x);
+  if(e.target===full||q('.shut')) full.close();
+  else if(q('[data-tag]')) location.href='list.html?tag='+q('[data-tag]').dataset.tag;
+  else if(q('[data-did]')) mark(q('[data-did]').dataset.did);
+  else if(q('#share')) share(now);
+});
+
 let turn=0;
 const css=d=>new Promise(done=>{
   const old=$('#skin'); if(old.dataset.of===d) return done(()=>{});
-  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=26`; l.media='not all'; l.dataset.of=d;
+  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=27`; l.media='not all'; l.dataset.of=d;
   const ok=()=>done(use=>{if(use){l.media='all';l.id='skin';old.remove()}else l.remove()});
   l.onload=ok; l.onerror=ok; old.after(l);
 });
@@ -229,7 +259,7 @@ const change=async(kindOf,v)=>{
 
 app.addEventListener('change',e=>{
   if(e.target.id==='design'||e.target.id==='lang') change(e.target.id,e.target.value);
-  if(e.target.id==='only'){only=e.target.checked;update()}
+  if(e.target.id==='only'){only=e.target.checked;update();if(only&&!picked.size)$('#tagbox').showModal()}
 });
 app.addEventListener('click',e=>{
   const q=s=>e.target.closest(s);
@@ -244,13 +274,14 @@ app.addEventListener('click',e=>{
   else if(q('[data-did]')) mark(q('[data-did]').dataset.did);
   else if(q('#share')) share(now);
   else if(chip) toggle(chip.dataset.chip);
-  else if(pack){unwrap();now=data.sites.find(x=>x.id===pack.dataset.pack);show(true);reveal()}
-  else if(q('[data-roll]')){const r=$('.rack');r.scrollBy({left:q('[data-roll]').dataset.roll*r.clientWidth*.85})}
+  else if(pack){unwrap();now=data.sites.find(x=>x.id===pack.dataset.pack);show(true)}
+  else if(q('[data-roll]')){const r=$('.rack'),n=q('[data-roll]').dataset.roll*.85;r.scrollBy(r.scrollHeight>r.clientHeight+4?{top:n*r.clientHeight}:{left:n*r.clientWidth})}
+  else if(q('#choose')) $('#tagbox').showModal();
+  else if(q('[data-shut]')||e.target.id==='tagbox') $('#tagbox').close();
+  else if(q('#more')) unfold();
   else if(q('#all')){picked.clear();update();$('[data-chip]').focus({preventScroll:true})}
   else if(q('#pull')){
-    // 카드 길이가 달라져도 버튼이 손가락 밑에 그대로 있게 합니다.
-    const b=q('#pull'), top=b.getBoundingClientRect().top, x=draw();
-    if(x){unwrap();now=x;show(true);scrollBy({top:b.getBoundingClientRect().top-top,behavior:'instant'})}
+    const x=draw(); if(x){unwrap();now=x;show(true)}
   }
 });
 

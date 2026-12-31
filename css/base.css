@@ -1,6 +1,6 @@
 /* 세 디자인이 함께 쓰는 뼈대입니다. 색, 글꼴, 모양은 toys.css, arcade.css, cabinet.css에 있습니다. */
 *{box-sizing:border-box;min-width:0}
-html{scrollbar-gutter:stable;scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;color-scheme:light}
 h1,h2,p,ul{margin:0;padding:0}
 h1,h2{font-weight:400}
@@ -60,3 +60,5 @@ footer{padding-block:28px}
 .rack{display:flex;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;overscroll-behavior-x:contain}
 .pack{flex:none}
 @media(prefers-reduced-motion:reduce){.rack{scroll-behavior:auto}}
+/* 스크롤 막대가 있는 페이지와 없는 페이지에서 메뉴 자리가 같게 합니다. */
+@media(min-width:561px){html{scrollbar-gutter:stable}}

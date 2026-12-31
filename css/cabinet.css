@@ -84,12 +84,12 @@ footer{background:var(--gd);color:#fff}
 @media(max-width:860px){#card{min-height:0}.polaroid{width:44%}}
 .packs{background:var(--gd);border:4px solid var(--gd);border-bottom:14px solid #17332b;box-shadow:inset 0 10px 0 #17332b,0 5px 0 #1b3a31;padding:0 10px;max-width:560px}
 .ph{color:#fff;font:400 21px/1.3 var(--s);padding-top:8px}
-.rack{align-items:flex-end;gap:3px;height:286px;scrollbar-color:var(--brass) #17332b}
-.pack{width:50px;height:250px;padding:8px 5px 10px;border:0;border-radius:4px 4px 0 0;background:linear-gradient(90deg,#fff3 0 5px,transparent 5px calc(100% - 5px),#0003 calc(100% - 5px)) var(--c);display:flex;flex-direction:column;align-items:center;gap:8px;transition:height .15s}
-.pack span{width:38px;background:var(--w);border-radius:50%;padding:4px}
-.pack b{flex:1;width:36px;background:var(--w);color:var(--i);writing-mode:vertical-rl;font:400 18px/36px var(--s);text-align:left;padding:8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pack:hover{height:258px}
+/* 서류철을 눕혀 쌓아서 이름을 가로로 끝까지 읽을 수 있게 합니다. */
+.rack{display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,minmax(46px,1fr));grid-auto-columns:calc(50% - 4px);gap:4px 8px;padding:4px 0 8px;scroll-snap-type:x proximity;scrollbar-color:var(--brass) #17332b}
+.pack{scroll-snap-align:start;min-width:0;padding:4px 6px 4px 12px;border:0;border-radius:3px;background:linear-gradient(#fff3 0 3px,transparent 3px calc(100% - 4px),#0003 calc(100% - 4px)) var(--c);display:flex;align-items:center;gap:7px;color:var(--i)}
+.pack span{flex:none;width:32px;background:var(--w);border-radius:50%;padding:3px;line-height:0}
+.pack b{flex:1;min-width:0;align-self:stretch;display:flex;align-items:center;background:var(--w);font:400 17px/1.15 var(--s);text-align:left;padding:0 8px;overflow:hidden;overflow-wrap:anywhere;word-break:keep-all}
+.pack:hover b{background:#fff6cf}
 .pack:focus-visible{outline-offset:-4px}
-.pack[aria-pressed=true]{height:270px}
+.pack[aria-pressed=true]{box-shadow:inset 0 0 0 3px #ffe98a}
 .pack[aria-pressed=true] b{background:#ffe98a}
-@media(max-width:940px){.packs{max-width:none}.rack{height:236px}.pack{height:204px}.pack:hover{height:210px}.pack[aria-pressed=true]{height:220px}}

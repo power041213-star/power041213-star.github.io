@@ -1,4 +1,4 @@
-import {toy,pixel,sketch} from './art.js?v=28';
+import {toy,pixel,sketch} from './art.js?v=29';
 
 // 첫 화면(index.html)과 사이트 목록(list.html)이 이 파일을 함께 씁니다. html의 data-page가 list면 목록을 그립니다.
 // 언어 더하기: lang/ko.json을 복사해 번역하고(예: lang/ja.json) 아래 LANGS에 한 줄을 더합니다.
@@ -37,8 +37,12 @@ const color=x=>data.categories.find(c=>c.id===x.cat).color;
 const tags=x=>`<span class="tags">${x.tags.map(id=>`<span class="tag ${kind[id]}" data-tag="${id}">${T('tag.'+id)}</span>`).join('')}</span>`;
 const warn=x=>dict[x.id+'.w']||en[x.id+'.w']?`<span class="warn">${T(x.id+'.w')}</span>`:'';
 const note=x=>`<span class="note"><b>${T(x.tried?'note.tried':'note.look')}</b> ${T(x.id+'.v')}</span>`;
-const shot=x=>x.shot?`<img src="shots/${x.id}.webp?v=28" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
+const shot=x=>x.shot?`<img src="shots/${x.id}.webp?v=29" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
 // 지금 고른 언어로도 영어로도 못 쓰는 곳은 목록 맨 아래로 모으고 상자에서도 뺍니다.
+// 게임팩 스티커: 섬네일을 도트 그림으로 줄인 것입니다 (tools/pixel-labels.py). 섬네일이 없으면 자동 그림을 씁니다.
+const label=x=>x.shot?`<img src="shots/px/${x.id}.webp?v=29" width="88" height="55" loading="lazy" alt="">`:pixel(x);
+// 진열대에서는 긴 이름 대신 짧은 이름(아이디.s)이 있으면 그것을 씁니다.
+const short=x=>T(x.id+'.s' in dict?x.id+'.s':x.id+'.n');
 const usable=x=>[lang,'en','nolang'].some(l=>x.tags.includes(l));
 const sections=()=>[...data.categories.map(c=>({...c,sites:data.sites.filter(x=>x.cat===c.id&&usable(x))})),
   {id:'other',color:'#6b6478',sites:data.sites.filter(x=>!usable(x))}].filter(c=>c.sites.length);
@@ -61,7 +65,7 @@ const logo=(two)=>`<h1>${two?'Bored<br>Pop':'BoredPop'} <small>AI</small></h1>`;
 
 // 사이트가 늘어선 진열대: 하나를 누르면 그 카드가 나옵니다. 모양은 디자인마다 다릅니다. (딱지 진열판, 팩 상자, 서류철 꽂이)
 const shelf=()=>`<div class="packs"><div class="ph"><b>${T('shelf.'+design)}</b><button type="button" data-roll="-1" aria-label="${T('shelf.prev')}">◀</button><button type="button" data-roll="1" aria-label="${T('shelf.next')}">▶</button></div>
-<div class="rack">${data.sites.filter(x=>!x.strangers).map(x=>`<button type="button" class="pack" data-pack="${x.id}" style="--c:${color(x)}" title="${T(x.id+'.n')}" aria-label="${T('shelf.pick',{name:t(x.id+'.n')})}"><span>${DESIGNS[design].art(x)}</span><b>${T(x.id+'.n')}</b></button>`).join('')}</div></div>`;
+<div class="rack">${data.sites.filter(x=>!x.strangers).map(x=>`<button type="button" class="pack" data-pack="${x.id}" style="--c:${color(x)}" title="${T(x.id+'.n')}" aria-label="${T('shelf.pick',{name:t(x.id+'.n')})}"><span>${(DESIGNS[design].label||DESIGNS[design].art)(x)}</span><b>${short(x)}</b></button>`).join('')}</div></div>`;
 
 // ---- 디자인마다 다른 첫 화면. card는 꺼낸 카드의 글, big은 큰 그림입니다.
 const DESIGNS={
@@ -74,13 +78,13 @@ ${shelf()}</div>
 <div class="fit"><div><div id="card" class="slip" aria-live="polite"></div></div></div></div>`,
   card:x=>`${from(x)}${x.shot?`<span class="peek">${shot(x)}</span>`:''}<b class="cat">${T(x.cat+'.t')}</b><h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}</p>${note(x)}${warn(x)}${tags(x)}${go(x)}${acts(x)}`,
   big:toy},
-arcade:{art:pixel,
+arcade:{art:pixel,label,
   hero:()=>`${bar()}<div class="grid"><div class="say">${logo(true)}${lead()}
 ${shelf()}</div>
 <div class="body"><div class="bezel"><p class="power"><i></i>${T('arcade.power')}</p><div class="lcd"><div class="fit"><div><div id="card" class="anim" aria-live="polite"></div></div></div></div></div>
 <div class="pad"><div class="opts">${sw()}${hint()}</div>
 <div class="keys"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42 6h36v36h36v36H78v36H42V78H6V42h36z" fill="#1a1530"/><path d="M42 6h36v36h36v30H78v36H42V72H6V42h36z" fill="#3b3555"/><circle cx="60" cy="57" r="13" fill="#2c2743"/></svg><div class="ab"><a id="goto" class="go" target="_blank" rel="noopener noreferrer">${T('go')}</a>${pullBtn()}</div></div></div></div></div>`,
-  card:x=>`<div class="screen">${pixel(x)}<b>${T(x.cat+'.t')}</b></div><div>${from(x)}<h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}<i class="cur"></i></p>${note(x)}${warn(x)}${tags(x)}${acts(x)}</div>`},
+  card:x=>`<div class="screen">${label(x)}<b>${T(x.cat+'.t')}</b></div><div>${from(x)}<h2>${T(x.id+'.n')}</h2><p class="d">${T(x.id+'.d')}<i class="cur"></i></p>${note(x)}${warn(x)}${tags(x)}${acts(x)}</div>`},
 cabinet:{art:sketch,
   hero:()=>`${bar()}<div class="grid"><div class="say"><div class="plate"><i></i><i></i><i></i><i></i>${logo()}<p>${T('cabinet.sub')}</p></div>${lead()}
 ${shelf()}</div>
@@ -244,7 +248,7 @@ full?.addEventListener('click',e=>{
 let turn=0;
 const css=d=>new Promise(done=>{
   const old=$('#skin'); if(old.dataset.of===d) return done(()=>{});
-  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=28`; l.media='not all'; l.dataset.of=d;
+  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=29`; l.media='not all'; l.dataset.of=d;
   const ok=()=>done(use=>{if(use){l.media='all';l.id='skin';old.remove()}else l.remove()});
   l.onload=ok; l.onerror=ok; old.after(l);
 });

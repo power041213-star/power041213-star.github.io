@@ -53,8 +53,8 @@
 /* 주머니 오락기 */
 [data-design=arcade].home .grid{grid-template-columns:minmax(0,2fr) minmax(0,3.2fr);gap:0 40px;padding-bottom:18px}
 [data-design=arcade].home h1{font-size:clamp(46px,5.2vw,68px);margin-top:8px}
-[data-design=arcade].home .rack{display:grid;grid-auto-flow:column;grid-template-rows:166px;grid-auto-columns:60px;justify-content:start;align-items:end}
-[data-design=arcade].home .pack{max-width:none;width:100%}
+[data-design=arcade].home .say .packs,[data-design=cabinet].home .say .packs{flex:1 1 0;min-height:0}
+:is([data-design=arcade],[data-design=cabinet]).home .rack{flex:1;min-height:0}
 [data-design=arcade].home .body{display:flex;flex-direction:column;min-height:0;padding:20px 30px 16px;border-radius:30px 30px 90px 30px}
 [data-design=arcade].home .bezel{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 24px 18px}
 [data-design=arcade].home .power{margin-bottom:4px}
@@ -69,8 +69,6 @@
 /* 수상한 서류함 */
 [data-design=cabinet].home .plate{align-self:flex-start;padding-block:20px 14px}
 [data-design=cabinet].home h1{font-size:clamp(42px,4.4vw,56px)}
-[data-design=cabinet].home .rack{display:grid;grid-auto-flow:column;grid-template-rows:260px;grid-auto-columns:50px;justify-content:start;align-items:end;height:auto}
-[data-design=cabinet].home .pack{height:228px}[data-design=cabinet].home .pack:hover{height:236px}[data-design=cabinet].home .pack[aria-pressed=true]{height:248px}
 [data-design=cabinet].home .desk{min-height:0}
 [data-design=cabinet].home .lift{padding:18px 0 22px}
 [data-design=cabinet].home .lift>div{margin-bottom:0}
@@ -82,10 +80,7 @@
 [data-design=cabinet].home .drawer>b{font-size:18px;border-width:4px}
 [data-design=cabinet].home #pull{width:100%;min-height:54px;font-size:24px}
 }
-/* 높이가 넉넉하면 진열대를 여러 줄로 늘립니다. */
 @media(min-width:1100px) and (min-height:860px){
-[data-design=arcade].home .rack{grid-template-rows:repeat(2,166px);height:340px}
-[data-design=cabinet].home .rack{grid-template-rows:repeat(2,250px)}
 [data-design=arcade].home h1{font-size:84px}
 }
 @media(min-width:1100px) and (max-height:799px){
@@ -108,6 +103,8 @@
 [data-design=cabinet].home .polaroid{margin-block:4px 6px;padding-bottom:12px}
 }
 @media(min-width:1100px) and (max-height:690px){.home .lead{display:none}}
+
+@media(min-width:1100px) and (max-width:1250px){[data-design=arcade].home .rack{grid-auto-columns:calc((100% - 16px)/3)}[data-design=cabinet].home .pack b{font-size:14px;padding:0 5px}}
 
 /* ---- 휴대폰과 좁은 창: 메뉴, 로고, 진열대, 카드, 꺼내기 버튼 순서로 쌓습니다. */
 @media(max-width:1099px){
@@ -143,16 +140,15 @@
 /* 주머니 오락기 */
 [data-design=arcade].home h1{font-size:34px;text-shadow:0 4px 0 var(--k),4px 0 0 var(--k),4px 4px 0 var(--k),-2px 0 0 var(--k),0 -2px 0 var(--k)}
 [data-design=arcade].home .packs{padding:6px 10px 0}
-[data-design=arcade].home .rack{height:88px;scrollbar-width:none}
-[data-design=arcade].home .pack{height:88px;padding-top:7px;transform:translateY(10px)}
-[data-design=arcade].home .pack[aria-pressed=true]{transform:translateY(28px)}
+[data-design=arcade].home .rack{height:104px;grid-template-rows:100px;grid-auto-columns:92px;gap:6px;padding:0 0 4px;scrollbar-width:none}
+[data-design=arcade].home .pack{padding:9px 5px 5px;gap:3px;background-size:52% 2px,52% 2px,auto;background-position:50% 3px,50% 6px,0 0}[data-design=arcade].home .pack span{padding:2px;width:84%}[data-design=arcade].home .pack b{font-size:11px;line-height:13px;height:26px}
 [data-design=arcade].home .body{order:2;flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 12px 10px;border-radius:20px 20px 54px 20px;box-shadow:inset -6px -8px 0 #c2b8d8,inset 5px 5px 0 #fff}
 [data-design=arcade].home .bezel{flex:1;min-height:0;display:flex;padding:8px 8px 10px;border-radius:12px 12px 30px 12px}
 [data-design=arcade].home .power{display:none}
 [data-design=arcade].home .lcd{flex:1;min-height:0;display:flex;padding:10px 12px;box-shadow:inset 0 0 0 4px #7f9c22}
 [data-design=arcade].home #card{display:block}
 [data-design=arcade].home .screen{float:right;width:64px;margin:0 0 6px 10px;display:block}
-[data-design=arcade].home .screen svg{width:64px}[data-design=arcade].home .screen b{display:none}
+[data-design=arcade].home .screen :is(svg,img){width:64px}[data-design=arcade].home .screen b{display:none}
 [data-design=arcade].home .pad{display:flex;align-items:center;gap:8px;padding-top:8px}
 [data-design=arcade].home .pad{flex-wrap:wrap;gap:4px 8px}
 [data-design=arcade].home .opts{display:contents}
@@ -168,11 +164,10 @@
 [data-design=cabinet].home .plate>:not(h1){display:none}
 [data-design=cabinet].home h1{color:#f3dfa0;text-shadow:none}
 [data-design=cabinet].home .packs{border-width:0 0 8px;padding:0 6px}
-[data-design=cabinet].home .rack{height:112px;scrollbar-width:none}
-[data-design=cabinet].home .pack{width:42px;height:100px;padding:4px 4px 6px;gap:4px}
-[data-design=cabinet].home .pack[aria-pressed=true]{height:110px}
-[data-design=cabinet].home .pack span{width:24px;padding:2px}
-[data-design=cabinet].home .pack b{width:30px;font-size:13px;line-height:30px;padding:3px 0}
+[data-design=cabinet].home .rack{height:112px;padding:6px 0;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-columns:clamp(162px,47%,220px);gap:4px 6px;scrollbar-width:none}
+[data-design=cabinet].home .pack{padding:3px 5px 3px 9px;gap:5px}
+[data-design=cabinet].home .pack span{width:26px;padding:2px}
+[data-design=cabinet].home .pack b{font-size:14px;padding:0 6px}
 [data-design=cabinet].home .desk{order:2;flex:1;min-height:0}
 [data-design=cabinet].home .lift{width:97%;padding:10px 0 16px}
 [data-design=cabinet].home .lift>div{margin-bottom:0}

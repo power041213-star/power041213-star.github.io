@@ -17,6 +17,8 @@ https://power041213-star.github.io/
 - **처음 보이는 디자인 바꾸기**: `index.html`, `list.html`, `tools.html` 둘째 줄의 `data-design`을 `toys`, `arcade`, `cabinet` 중 하나로 바꿉니다.
 - **디자인 고치기**: 색과 글꼴은 `css` 폴더의 같은 이름 파일, 목록의 배치는 `css/list.css`를 고칩니다. 고친 뒤에는 주소 끝의 `?v=` 숫자를 올립니다 (`index.html`, `list.html`, `tools.html`, `js/app.js`, `js/tools.js`의 모든 `?v=`를 함께, `js/art.js`를 고쳤을 때도).
 - **앨범과 해 봤어요 표시**: 방문자의 브라우저에만 저장됩니다. 화면은 `css/album.css`에서 고칩니다.
+- **꺼내는 순서와 오늘의 카드**: 앨범에 없는 카드부터 나옵니다. 오늘의 카드는 날짜로 정해져서 같은 날, 같은 언어로 보면 모두 같습니다 (`js/app.js`의 `draw`와 `today`).
+- **목록의 기분 버튼**: `js/app.js`의 `MOODS`에서 기분마다 태그를 정하고, 글은 `mood.`으로 시작하는 줄을 고칩니다. 주소 뒤에 `?mood=rest`나 `?q=고양이`를 붙여도 됩니다.
 - **공유 주소**: 주소 뒤에 `?card=아이디&lang=ko`를 붙이면 그 카드가 먼저 나옵니다.
 - **매주 링크 검사**: `.github/workflows/links.yml`이 매주 월요일 아침(한국 시간)에 `sites.json`과 `tools.json`의 주소를 열어 봅니다. 이상한 곳이 있으면 이 저장소의 Issues에 글이 올라오고, 모두 괜찮아지면 스스로 닫힙니다. 바로 해 보려면 Actions 탭에서 "Check links"의 Run workflow를 누릅니다.
 

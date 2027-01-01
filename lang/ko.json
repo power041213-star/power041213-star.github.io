@@ -401,5 +401,21 @@
  "shoji-smash.s": "창호지 질주",
  "shoji-smash.d": "창호지 문을 몸으로 뚫으며 달리는 게임이에요. 문에 비친 그림자를 좌우로 피하면서 얼마나 멀리 가는지 겨뤄요.",
  "shoji-smash.v": "문 세 장을 뚫고 35m에서 다루마에 튕겨 나갔어요. 찢은 문값 9,000엔도 계산돼 나왔어요. 고양이는 옆에서 같이 뛰어요.",
- "shoji-smash.w": "한 판을 마치면 화면 아래에 작은 광고가 하나 나와요."
+ "shoji-smash.w": "한 판을 마치면 화면 아래에 작은 광고가 하나 나와요.",
+  "today.toys": "오늘의 딱지",
+  "today.arcade": "오늘의 팩",
+  "today.cabinet": "오늘의 서류",
+  "today.tag": "오늘",
+  "find.t": "사이트 찾기",
+  "find.q": "이름이나 내용으로 찾기",
+  "find.more": "태그로 더 고르기",
+  "mood.daily": "매일 새 문제",
+  "mood.think": "머리 쓰기",
+  "mood.rest": "쉬어 가기",
+  "mood.friends": "친구와 함께",
+  "count.none": "맞는 곳이 없어요. 다른 말로 찾거나 고른 것을 지워 보세요.",
+  "back": "{name}, 어땠어요?",
+  "back.next.toys": "다음 딱지",
+  "back.next.arcade": "다음 팩",
+  "back.next.cabinet": "다음 카드"
 }

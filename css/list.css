@@ -70,3 +70,18 @@ main:not(.filtered) #with li:nth-child(odd){margin-right:22px}
 main:not(.filtered) #with li:nth-child(even){margin-left:22px}
 .shot .pic{right:-8px}
 }
+
+/* 목록 위쪽: 찾는 칸과 기분 버튼, 접어 둔 태그 */
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#q{flex:1 1 280px;max-width:420px;min-height:48px;padding:6px 14px;border:var(--al);border-width:max(3px,0px);border-color:var(--af);border-radius:var(--ar);background:#fff;color:#222;font:inherit}
+#q::placeholder{color:#5b5b66;opacity:1}
+.quick .chip{min-height:48px}
+#tags summary{width:fit-content;min-height:44px;padding:8px 2px;font-weight:700;cursor:pointer}
+#tags .row:first-of-type{margin-top:4px}
+@media(max-width:560px){#q{flex-basis:100%;max-width:none}.quick .chip{flex:1 1 40%}}
+/* 첫 사이트가 빨리 보이게 목록 페이지의 위쪽을 좁힙니다. */
+[data-page=list] .top .head{padding:20px 0 20px}
+[data-page=list] .top h1{margin-bottom:14px;font-size:clamp(36px,5vw,58px)}
+[data-page=list][data-design=arcade] .top{padding-bottom:10px}
+[data-page=list] .find{padding-top:24px}
+[data-page=list] main>section{padding-top:28px}

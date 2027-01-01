@@ -21,7 +21,7 @@ h1 small{font-size:.5em;color:#fff}
 .pack:hover{filter:brightness(1.18)}
 .pack:focus-visible{outline-offset:-4px}
 .pack[aria-pressed=true]{background-color:var(--y);color:var(--k)}
-.pack[aria-pressed=true] b{text-shadow:none;font-weight:700}
+.pack[aria-pressed=true] b{text-shadow:none}
 .screen img{display:block;width:100%;height:auto;image-rendering:pixelated;border:4px solid var(--d)}
 .body{background:#e9e4f2;color:var(--k);border-radius:34px 34px 110px 34px;padding:28px clamp(14px,3.2vw,38px) 34px;box-shadow:inset -12px -14px 0 #c2b8d8,inset 8px 8px 0 #fff,0 18px 0 var(--k)}
 .bezel{background:#4a4462;border-radius:16px 16px 56px 16px;padding:12px clamp(10px,2.4vw,30px) 28px;box-shadow:inset 0 6px 0 #332e48}

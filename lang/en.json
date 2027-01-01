@@ -376,5 +376,9 @@
  "color-match.n": "Colormatching",
  "color-match.d": "Pick your paints and swirl them with a palette knife until they match the color you are shown. You get a score in percent.",
  "color-match.v": "Three whites and one violet got me 89%. It came out a bit too light. The paint smears around like the real thing.",
- "color-match.w": "You can only finish once the paint is fully mixed."
+ "color-match.w": "You can only finish once the paint is fully mixed.",
+ "cornerstone.n": "Ultimate Cornerstone",
+ "cornerstone.d": "Tap a tilted cornerstone level with a mallet, then watch a tower rise from it. The straighter the stone, the taller it gets. You have ten seconds.",
+ "cornerstone.v": "My taps were too gentle and the stone hardly moved. The tower went up crooked and toppled at 49 m.",
+ "cornerstone.w": "The page around the game is in Japanese. Pick English from the globe inside the game."
 }

@@ -396,5 +396,9 @@
  "doodle-qr.n": "Doodle QR",
  "doodle-qr.d": "Type a message and a link, and it draws a QR code out of handwriting and little pictures. You can save it as an image.",
  "doodle-qr.v": "I wrote a message about being bored and got a chicken and a rice ball next to it. The link still scanned fine.",
- "doodle-qr.w": "Some scanners may not read it, so try it with your phone before you share it."
+ "doodle-qr.w": "Some scanners may not read it, so try it with your phone before you share it.",
+ "shoji-smash.n": "Shoji Smash",
+ "shoji-smash.d": "Run straight through paper doors, one after another. Steer left and right to dodge the shadows and see how far you get.",
+ "shoji-smash.v": "I tore through three doors, then bounced off a daruma at 35 m. They charged me 9,000 yen. A cat runs along with you.",
+ "shoji-smash.w": "A small ad shows at the bottom once you finish a round."
 }

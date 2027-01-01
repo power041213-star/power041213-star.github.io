@@ -1,6 +1,6 @@
 // 분야별 AI 도구 페이지입니다. 도구는 tools.json, 글은 lang/tools.en.json과 lang/tools.ko.json에 있습니다.
 // 디자인과 언어 이름은 첫 화면과 같은 lang/en.json, lang/ko.json을 함께 씁니다.
-const LANGS=[['en','English'],['ko','한국어']], SKINS=['toys','arcade','cabinet'], V='?v=37';
+const LANGS=[['en','English'],['ko','한국어']], SKINS=['toys','arcade','cabinet'], V='?v=38';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const root=document.documentElement, app=$('#app');

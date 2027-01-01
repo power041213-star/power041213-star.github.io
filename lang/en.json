@@ -392,5 +392,9 @@
  "bismuth.n": "Bismuth",
  "bismuth.d": "A rainbow metal crystal floats in the dark. Click anywhere on it and a new crystal grows out of that spot and fuses on.",
  "bismuth.v": "A few clicks and square crystals bulged out all over it. You can switch the colors at the bottom left.",
- "bismuth.w": "The graphics are heavy, and older browsers may not open it. If it stutters, lower Render Quality in the settings at the top right."
+ "bismuth.w": "The graphics are heavy, and older browsers may not open it. If it stutters, lower Render Quality in the settings at the top right.",
+ "doodle-qr.n": "Doodle QR",
+ "doodle-qr.d": "Type a message and a link, and it draws a QR code out of handwriting and little pictures. You can save it as an image.",
+ "doodle-qr.v": "I wrote a message about being bored and got a chicken and a rice ball next to it. The link still scanned fine.",
+ "doodle-qr.w": "Some scanners may not read it, so try it with your phone before you share it."
 }

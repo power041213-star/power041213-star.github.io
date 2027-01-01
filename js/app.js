@@ -1,9 +1,9 @@
-import {toy,pixel,sketch} from './art.js?v=40';
+import {toy,pixel,sketch} from './art.js?v=41';
+import {LANGS,mine,names,langBtn,openLangs} from './langs.js?v=41';
 
 // 첫 화면(index.html)과 사이트 목록(list.html)이 이 파일을 함께 씁니다. html의 data-page가 list면 목록을 그립니다.
-// 언어 더하기: lang/ko.json을 복사해 번역하고(예: lang/ja.json) 아래 LANGS에 한 줄을 더합니다.
+// 언어 더하기: lang/ko.json을 복사해 번역하고(예: lang/ja.json) js/langs.js의 LANGS에 한 줄을 더합니다.
 // 사이트 더하기: sites.json에 한 줄을 더하고, lang 폴더의 모든 파일에 이름(.n)과 설명(.d)을 더합니다.
-const LANGS=[['en','English'],['ko','한국어']];
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
@@ -29,11 +29,12 @@ const remember=()=>{
 const recall=()=>{
   let s={}; try{s=onList?{picked:(new URLSearchParams(location.search).get('tag')||'').split(',')}:JSON.parse(sessionStorage.getItem('box'))||{}}catch{}
   if(onList){const u=new URLSearchParams(location.search); word=u.get('q')||''; mood=Object.hasOwn(MOODS,u.get('mood')||'')?u.get('mood'):''}
-  only=!onList&&!!s.only; for(const id of s.picked||[]) if(kind[id]) picked.add(id);
+  only=!onList&&!!s.only; for(const id of s.picked||[]) if(kind[id]&&kind[id]!=='lang') picked.add(id);
 };
 const t=(k,v={})=>String(dict[k]??en[k]??k).replace(/\{(\w+)\}/g,(m,n)=>v[n]??m);
 const T=(k,v)=>esc(t(k,v));
 const kind={};
+const L={T,t,lang:()=>lang,say:v=>change('lang',v),use:()=>{const y=scrollY;back.hidden=true;if(now&&!usable(now)){deck=[];now=draw()||now}render();scrollTo({top:y,behavior:'instant'})}};
 const num=x=>String(data.sites.indexOf(x)+1).padStart(3,'0');
 const color=x=>data.categories.find(c=>c.id===x.cat).color;
 
@@ -41,13 +42,14 @@ const color=x=>data.categories.find(c=>c.id===x.cat).color;
 const tags=x=>`<span class="tags">${x.tags.map(id=>`<span class="tag ${kind[id]}" data-tag="${id}">${T('tag.'+id)}</span>`).join('')}</span>`;
 const warn=x=>dict[x.id+'.w']||en[x.id+'.w']?`<span class="warn">${T(x.id+'.w')}</span>`:'';
 const note=x=>`<span class="note"><b>${T(x.tried?'note.tried':'note.look')}</b> ${T(x.id+'.v')}</span>`;
-const shot=x=>x.shot?`<img src="shots/${x.id}.webp?v=40" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
-// 지금 고른 언어로도 영어로도 못 쓰는 곳은 목록 맨 아래로 모으고 상자에서도 뺍니다.
+const shot=x=>x.shot?`<img src="shots/${x.id}.webp?v=41" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
+// 쓸 수 있는 언어(mine)를 골라 두었으면 그 언어 중 하나로 되는 곳과 '언어 필요 없음'만 씁니다.
+// 안 골랐으면 화면 글의 언어로도 영어로도 못 쓰는 곳은 목록 맨 아래로 모으고 상자에서도 뺍니다.
 // 게임팩 스티커: 섬네일을 도트 그림으로 줄인 것입니다 (tools/pixel-labels.py). 섬네일이 없으면 자동 그림을 씁니다.
-const label=x=>x.shot?`<img src="shots/px/${x.id}.webp?v=40" width="88" height="55" loading="lazy" alt="">`:pixel(x);
+const label=x=>x.shot?`<img src="shots/px/${x.id}.webp?v=41" width="88" height="55" loading="lazy" alt="">`:pixel(x);
 // 진열대에서는 긴 이름 대신 짧은 이름(아이디.s)이 있으면 그것을 씁니다.
 const short=x=>T(x.id+'.s' in dict?x.id+'.s':x.id+'.n');
-const usable=x=>[lang,'en','nolang'].some(l=>x.tags.includes(l));
+const usable=x=>[...(mine.size?mine:[lang,'en']),'nolang'].some(l=>x.tags.includes(l));
 const sections=()=>[...data.categories.map(c=>({...c,sites:data.sites.filter(x=>x.cat===c.id&&usable(x))})),
   {id:'other',color:'#6b6478',sites:data.sites.filter(x=>!usable(x))}].filter(c=>c.sites.length);
 // 오늘의 카드: 날짜와 아이디로 순서를 정해서, 서버 없이도 같은 날에는 모두 같은 카드가 나옵니다. 지난 2주에 나온 카드는 건너뜁니다.
@@ -70,7 +72,7 @@ const from=x=>gift===x.id?`<p class="gift">${T('gift')}</p>`:x===today()?`<p cla
 const select=(id,label,opts,val)=>`<label class="pick"><span>${T(label)}</span><select id="${id}">${opts.map(([v,n])=>`<option value="${v}"${v===val?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
 // 세 페이지의 위쪽 메뉴는 순서와 위치가 같아야 합니다. 바꿀 때는 js/tools.js의 links도 함께 고칩니다.
 const links=here=>[['./','to.home'],['list.html','to.list'],['tools.html','tools']].map(([u,k])=>`<a class="jump" href="${u}"${u===here?' aria-current="page"':''}>${T(k)}</a>`).join('');
-const bar=()=>`<div class="bar">${select('design','design',Object.keys(DESIGNS).map(d=>[d,t('design.'+d)]),design)}${select('lang','language',LANGS,lang)}${links(onList?'list.html':'./')}<button id="album" type="button" aria-haspopup="dialog">${T('album')} <b></b></button></div>`;
+const bar=()=>`<div class="bar">${select('design','design',Object.keys(DESIGNS).map(d=>[d,t('design.'+d)]),design)}${langBtn(L)}${links(onList?'list.html':'./')}<button id="album" type="button" aria-haspopup="dialog">${T('album')} <b></b></button></div>`;
 const lead=()=>`<p class="lead">${T('lead',{n:data.sites.length})} ${T('how.'+design)}</p>`;
 const pullBtn=()=>`<button id="pull" type="button">${T('pull.'+design)}</button>`;
 const sw=()=>`<label class="sw"><input id="only" type="checkbox" role="switch"${only?' checked':''}><span>${T('only')}</span></label>`;
@@ -108,11 +110,12 @@ ${shelf()}</div>
 };
 
 // ---- 태그 고르기 (첫 화면에서는 '고른 태그만'을 켰을 때만 보입니다)
-const rows=()=>data.tagGroups.map(g=>`<div class="row" role="group" aria-label="${T(g.id)}"><b>${T(g.id)}</b>${g.tags.map(({id,kind})=>`<button type="button" class="chip tag ${kind}" data-chip="${id}"><span>${T('tag.'+id)}</span> <small>${data.sites.filter(x=>x.tags.includes(id)).length}</small></button>`).join('')}</div>`).join('');
+const rows=()=>data.tagGroups.filter(g=>g.id!=='find.lang').map(g=>`<div class="row" role="group" aria-label="${T(g.id)}"><b>${T(g.id)}</b>${g.tags.map(({id,kind})=>`<button type="button" class="chip tag ${kind}" data-chip="${id}"><span>${T('tag.'+id)}</span> <small>${data.sites.filter(x=>x.tags.includes(id)).length}</small></button>`).join('')}</div>`).join('');
 // 목록에서는 이름으로 찾는 칸과 기분 버튼을 먼저 보여 주고, 태그는 접어 둡니다.
 const quick=()=>`<div class="quick"><input id="q" type="search" value="${esc(word)}" placeholder="${T('find.q')}" aria-label="${T('find.q')}" autocomplete="off" enterkeyhint="search">${Object.keys(MOODS).map(m=>`<button type="button" class="chip tag" data-mood="${m}">${T('mood.'+m)}</button>`).join('')}</div>
 <details id="tags"${picked.size?' open':''}><summary>${T('find.more')}</summary>${rows()}</details>`;
 const find=()=>`<div class="find" id="find"><div class="fh"><h2>${T(onList?'find.t':'find')}</h2><p id="count" role="status"></p><button id="all" type="button" hidden>${T(onList?'all':'clear')}</button>${onList?'':`<a class="jump" id="see">${T('see')}</a>`}</div>
+${mine.size?`<p class="mine">${T('mine',{list:names(L)})} <button type="button" data-langs>${T('mine.edit')}</button></p>`:''}
 ${onList?quick():rows()}</div>`;
 
 const foot=()=>`<footer id="about"><p>${T('foot1')}</p><p>${T('foot2')}</p><p>${T('foot3')}</p></footer>`;
@@ -129,7 +132,7 @@ ${sections().map(c=>`<section id="${c.id}" style="--c:${c.color}"><header><h2>${
 <ul>${c.sites.map(x=>`<li data-id="${x.id}"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="in" data-no="${num(x)}"><span class="shot${x.shot?'':' none'}">${shot(x)}<span class="pic">${DESIGNS[design].art(x)}</span></span><span class="txt"><strong>${T(x.id+'.n')}</strong><span class="stamp"${did.has(x.id)?'':' hidden'}>${T('did.on')}</span><span class="d">${T(x.id+'.d')}</span>${note(x)}${warn(x)}${tags(x)}</span></span></a></li>`).join('')}</ul></section>`).join('')}
 </main>${foot()}`;
 
-const hits=()=>data.sites.filter(x=>[...picked].every(id=>x.tags.includes(id)));
+const hits=()=>data.sites.filter(x=>(!mine.size||usable(x))&&[...picked].every(id=>x.tags.includes(id)));
 const pool=()=>(only&&picked.size?hits():data.sites.filter(usable)).filter(x=>!x.strangers);
 
 const badge=()=>{const all=slots(); $('#album b').textContent=`${all.filter(x=>got.has(x.id)).length}/${all.length}`};
@@ -190,7 +193,7 @@ const update=()=>{
   for(const b of $$('[data-mood]')) b.setAttribute('aria-pressed',b.dataset.mood===mood);
   if(onList){
     for(const li of $$('main li')) li.hidden=!hit.some(x=>x.id===li.dataset.id);
-    $('main').classList.toggle('filtered',!$('#all').hidden);
+    $('main').classList.toggle('filtered',mine.size>0||!$('#all').hidden);
     for(const c of sections()){
       const off=!c.sites.some(x=>hit.includes(x)); $('#'+c.id).hidden=off;
       for(const a of $$(`nav [data-sec="${c.id}"]`)) a.hidden=off;
@@ -199,7 +202,7 @@ const update=()=>{
     const inBox=pool(), n=inBox.length; deck=[];
     $('#see').href='list.html'+(picked.size?'?tag='+[...picked].join():'');
     $('#pull').disabled=!n;
-    $('#hint').textContent=t('box.'+(!only?'any':!picked.size?'none':n?'match':'empty'),{n}); $('#choose').hidden=!only;
+    $('#hint').textContent=t('box.'+(!only?(mine.size?'mine':'any'):!picked.size?(mine.size?'none.mine':'none'):n?'match':'empty'),{n}); $('#choose').hidden=!only;
     for(const p of $$('.pack')) p.hidden=!inBox.some(x=>x.id===p.dataset.pack);
     fit();
   }
@@ -266,6 +269,7 @@ full?.addEventListener('close',()=>{const c=$('#card'); $('.fit').firstElementCh
 full?.addEventListener('click',e=>{
   const q=x=>e.target.closest(x);
   if(e.target===full||q('.shut')) full.close();
+  else if(kind[q('[data-tag]')?.dataset.tag]==='lang'){full.close();openLangs(L)}
   else if(q('[data-tag]')) location.href='list.html?tag='+q('[data-tag]').dataset.tag;
   else if(q('[data-did]')) mark(q('[data-did]').dataset.did);
   else if(q('#share')) share(now);
@@ -295,17 +299,17 @@ back.addEventListener('click',e=>{
   if('next' in b.dataset){if($('#tagbox')?.open) $('#tagbox').close(); pullNext(); $('#pull').focus({preventScroll:true})}
 });
 
-let turn=0;
+const turn={design:0,lang:0};
 const css=d=>new Promise(done=>{
   const old=$('#skin'); if(old.dataset.of===d) return done(()=>{});
-  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=40`; l.media='not all'; l.dataset.of=d;
+  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=41`; l.media='not all'; l.dataset.of=d;
   const ok=()=>done(use=>{if(use){l.media='all';l.id='skin';old.remove()}else l.remove()});
   l.onload=ok; l.onerror=ok; old.after(l);
 });
 const change=async(kindOf,v)=>{
-  const me=++turn, y=scrollY;
-  if(kindOf==='design'){const apply=await css(v); if(me!==turn) return apply(false); apply(true); design=v}
-  else{let d; try{d=v==='en'?en:await getJSON(`lang/${v}.json`)}catch{$('#lang').value=lang;return} if(me!==turn) return; dict=d; lang=v; if(now&&!usable(now)){deck=[];now=draw()||now}}
+  const me=++turn[kindOf], y=scrollY;
+  if(kindOf==='design'){const apply=await css(v); if(me!==turn[kindOf]) return apply(false); apply(true); design=v}
+  else{let d; try{d=v==='en'?en:await getJSON(`lang/${v}.json`)}catch{return} if(me!==turn[kindOf]) return; dict=d; lang=v; if(now&&!usable(now)){deck=[];now=draw()||now}}
   save(kindOf,v);
   const u=new URL(location); if(u.searchParams.has(kindOf)){u.searchParams.delete(kindOf);history.replaceState(null,'',u)}
   back.hidden=true; render(); scrollTo({top:y,behavior:'instant'}); $('#'+kindOf).focus({preventScroll:true});
@@ -313,13 +317,14 @@ const change=async(kindOf,v)=>{
 
 app.addEventListener('input',e=>{if(e.target.id==='q'){word=e.target.value;update()}});
 app.addEventListener('change',e=>{
-  if(e.target.id==='design'||e.target.id==='lang') change(e.target.id,e.target.value);
+  if(e.target.id==='design') change(e.target.id,e.target.value);
   if(e.target.id==='only'){only=e.target.checked;update();if(only&&!picked.size)$('#tagbox').showModal()}
 });
 app.addEventListener('click',e=>{
   const q=s=>e.target.closest(s);
   const tag=q('.tags .tag'), chip=q('[data-chip]'), pack=q('[data-pack]');
-  if(tag){
+  if(q('#lang,[data-langs]')||tag&&kind[tag.dataset.tag]==='lang'){e.preventDefault();$('#tagbox')?.close();openLangs(L)}
+  else if(tag){
     e.preventDefault();
     if(!onList) return location.href='list.html?tag='+tag.dataset.tag;
     word=mood=$('#q').value=''; picked.clear(); picked.add(tag.dataset.tag); $('#tags').open=true; update();

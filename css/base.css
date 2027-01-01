@@ -13,7 +13,7 @@ svg{display:block;width:100%;height:auto}
 .bar,.grid,.find,main>section,footer p,nav div{max-width:1200px;margin-inline:auto}
 .bar{display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:16px}
 .pick{display:flex;align-items:center;gap:8px}
-.pick select{font:inherit;color:inherit;min-height:44px;max-width:210px;padding:6px 34px 6px 12px;cursor:pointer;appearance:none;background-repeat:no-repeat;background-size:12px;background-position:right 12px center;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23222' stroke-width='2'/%3E%3C/svg%3E")}
+.pick :is(select,button){font:inherit;color:inherit;min-height:44px;max-width:210px;padding:6px 34px 6px 12px;cursor:pointer;appearance:none;background-repeat:no-repeat;background-size:12px;background-position:right 12px center;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23222' stroke-width='2'/%3E%3C/svg%3E")}
 .grid{display:grid}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags .tag{cursor:pointer}
@@ -33,6 +33,8 @@ nav a{flex:none;text-decoration:none;min-height:52px;display:flex;align-items:ce
 #all{min-height:44px;padding:6px 16px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;position:relative;padding-left:172px}
 .row>b{position:absolute;left:0;top:10px;font-weight:700}
+.mine{margin-top:12px;font-weight:700}.mine button{min-height:36px;padding:2px 8px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline}
+.pick button{position:relative;text-align:left}.pick button i{position:absolute;right:-8px;top:-8px;min-width:22px;padding:0 5px;border-radius:11px;background:#d0103a;color:#fff;font:700 14px/22px sans-serif;text-align:center}
 .chip{min-height:44px;padding:6px 13px}
 .chip small{font-size:.86em}
 main{padding-bottom:64px}

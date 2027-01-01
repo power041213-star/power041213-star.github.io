@@ -4,7 +4,7 @@
 body{background:var(--k);color:#fff;font:400 18px/1.65 Galmuri11,"Malgun Gothic",monospace}
 :focus-visible{outline:4px solid #fff;outline-offset:3px}
 .hero{padding-bottom:52px;background:conic-gradient(#137a7d 25%,transparent 0 50%,#137a7d 0 75%,transparent 0) 0 0/64px 64px var(--t);overflow:hidden}
-.pick select{background-color:#e9e4f2;color:var(--k);border:0;border-radius:0;box-shadow:0 5px 0 var(--k)}
+.pick :is(select,button){background-color:#e9e4f2;color:var(--k);border:0;border-radius:0;box-shadow:0 5px 0 var(--k)}
 .pick span{background:var(--k);padding:2px 8px}
 .grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 48px;align-items:start;margin-top:26px}
 h1{font-weight:700;font-size:clamp(56px,7vw,84px);line-height:1;letter-spacing:-2px;color:var(--y);text-shadow:0 6px 0 var(--k),6px 0 0 var(--k),6px 6px 0 var(--k),-3px 0 0 var(--k),0 -3px 0 var(--k)}

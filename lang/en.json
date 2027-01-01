@@ -388,5 +388,9 @@
  "faceless.n": "Faceless Squad",
  "faceless.d": "Hold a trench for ten days with soldiers whose names you never learn. Roll dice at each crisis, then talk by the campfire at night.",
  "faceless.v": "When the enemy charged, I picked a soldier who knew a little of their language to yell at them to go home. I only got as far as the first crisis.",
- "faceless.w": "A war game with shooting. AI chat is optional and needs your own Gemini key (ages 18 and up)."
+ "faceless.w": "A war game with shooting. AI chat is optional and needs your own Gemini key (ages 18 and up).",
+ "bismuth.n": "Bismuth",
+ "bismuth.d": "A rainbow metal crystal floats in the dark. Click anywhere on it and a new crystal grows out of that spot and fuses on.",
+ "bismuth.v": "A few clicks and square crystals bulged out all over it. You can switch the colors at the bottom left.",
+ "bismuth.w": "The graphics are heavy, and older browsers may not open it. If it stutters, lower Render Quality in the settings at the top right."
 }

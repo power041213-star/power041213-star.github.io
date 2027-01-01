@@ -87,6 +87,7 @@
 {"id": "cornerstone", "cat": "fun", "url": "https://caen.games/kanpeki-teiso", "tags": ["free", "en", "ko", "ja", "zh", "more", "rank"], "icon": "M4 20h24v7H4zM11 20V6h10v14M14 10h1M18 10h1M14 14h1M18 14h1M9 23.5h14", "tried": true},
 {"id": "still", "cat": "fun", "url": "https://jankrom-games.openai.chatgpt.site/Still", "tags": ["free", "spec", "en", "watch"], "icon": "M4 26c2-14 9-20 17-18 5 1 7 5 5 8-2-3-7-3-8 1-1 5 3 8 10 9zM9 20c1-4 3-7 6-9", "tried": true},
 {"id": "faceless", "cat": "fun", "url": "https://faceless.sia.ai.kr/", "tags": ["free", "en", "ko", "ja", "zh", "more", "story"], "icon": "M5 17c0-8 5-12 11-12s11 4 11 12zM3 17h26M9 17v3c0 4 3 7 7 7s7-3 7-7v-3", "tried": true},
+{"id": "bismuth", "cat": "fun", "url": "https://webgpu.toys/bismuth/", "tags": ["nolang", "free", "spec", "watch"], "icon": "M16 4l11 6v12l-11 6-11-6V10zM16 16l11-6M16 16L5 10M16 16v12M8 14.5l5 2.8v6l-5-2.8z", "tried": true},
 {"id": "doodle-duel", "cat": "with", "url": "https://doodleduel.ai/", "tags": ["free", "en", "draw", "friends"], "icon": "M5 26l2-6L18 9l4 4-11 11zM24 5v4M22 7h4M26 14v3", "tried": true, "shot": true},
 {"id": "death-by-ai", "cat": "with", "url": "https://deathbyai.gg", "tags": ["free", "en", "friends", "story"], "icon": "M9 20c-6-16 20-16 14 0v5H9zM13 16h.1M19 16h.1M14 25v-3M18 25v-3", "shot": true},
 {"id": "outwit", "cat": "with", "url": "https://guezzer.com/games/outwit-the-ai.html", "tags": ["free", "en", "ko", "ja", "more", "friends", "word"], "icon": "M12 26v-4c-9-7-3-16 4-16s13 9 4 16v4zM13 14l3 3 3-3", "shot": true},

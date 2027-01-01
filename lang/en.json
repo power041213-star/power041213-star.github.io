@@ -75,7 +75,7 @@
  "dori.n": "Dori AI Tests",
  "dori.d": "A set of tests that read your eyes, first impression or past life from a single photo.",
  "dori.w": "These tests use face photos. Please don't upload anyone else's.",
- "tag.photo": "Photo needed",
+ "tag.photo": "Photo needed", "tag.spec": "Good PC needed",
  "life.s": "A short trip out of your day.",
  "one-in-8b.n": "1 in 8 Billion",
  "one-in-8b.d": "Be born at random somewhere on Earth and live a whole life. It is built on real statistics, so it gets oddly serious.",
@@ -380,5 +380,9 @@
  "cornerstone.n": "Ultimate Cornerstone", "cornerstone.s": "Corner\u00adstone",
  "cornerstone.d": "Tap a tilted cornerstone level with a mallet, then watch a tower rise from it. The straighter the stone, the taller it gets. You have ten seconds.",
  "cornerstone.v": "My taps were too gentle and the stone hardly moved. The tower went up crooked and toppled at 49 m.",
- "cornerstone.w": "The page around the game is in Japanese. Pick English from the globe inside the game."
+ "cornerstone.w": "The page around the game is in Japanese. Pick English from the globe inside the game.",
+ "still.n": "Still",
+ "still.d": "Walk along a beach frozen just before a giant wave crashes down. Time moves only where you shine your flashlight.",
+ "still.v": "A rescue truck hangs in midair among the droplets, like a movie shot. I also watched the demo, but never reached an ending.",
+ "still.w": "The graphics are heavy, so you need a good computer. If it stutters, set Graphics to Performance in the settings."
 }

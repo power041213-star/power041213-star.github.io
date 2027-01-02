@@ -18,10 +18,10 @@
 <style>html[data-design=toys]{background:#ff86b3}html[data-design=arcade]{background:#17898c}html[data-design=cabinet]{background:#2e5a4e}body{margin:0}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="css/base.css?v=41">
-<link rel="stylesheet" href="css/list.css?v=41">
-<link rel="stylesheet" href="css/album.css?v=41">
-<link rel="stylesheet" href="css/tools.css?v=41">
+<link rel="stylesheet" href="css/base.css?v=42">
+<link rel="stylesheet" href="css/list.css?v=42">
+<link rel="stylesheet" href="css/album.css?v=42">
+<link rel="stylesheet" href="css/tools.css?v=42">
 <script>
 // 처음 열 때 보이는 디자인은 맨 위 html의 data-design 값입니다. (toys, arcade, cabinet)
 {
@@ -29,7 +29,7 @@ let d=new URLSearchParams(location.search).get('design');
 try{d=d||localStorage.getItem('design')}catch{}
 if(['toys','arcade','cabinet'].includes(d)) document.documentElement.dataset.design=d;
 d=document.documentElement.dataset.design;
-document.write('<link rel="stylesheet" id="skin" data-of="'+d+'" href="css/'+d+'.css?v=41">');
+document.write('<link rel="stylesheet" id="skin" data-of="'+d+'" href="css/'+d+'.css?v=42">');
 }
 </script>
 </head>
@@ -37,6 +37,6 @@ document.write('<link rel="stylesheet" id="skin" data-of="'+d+'" href="css/'+d+'
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="7" cy="7" r="3.2" fill="#ff5f9b" fill-opacity=".5"/></pattern></svg>
 <div id="app"></div>
 <noscript><p style="padding:24px">Please turn on JavaScript to see the list. 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
-<script type="module" src="js/tools.js?v=41"></script>
+<script type="module" src="js/tools.js?v=42"></script>
 </body>
 </html>

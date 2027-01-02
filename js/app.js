@@ -1,5 +1,5 @@
-import {toy,pixel,sketch} from './art.js?v=42';
-import {LANGS,mine,names,langBtn,openLangs} from './langs.js?v=42';
+import {toy,pixel,sketch} from './art.js?v=43';
+import {LANGS,mine,names,langBtn,openLangs} from './langs.js?v=43';
 
 // 첫 화면(index.html)과 사이트 목록(list.html)이 이 파일을 함께 씁니다. html의 data-page가 list면 목록을 그립니다.
 // 언어 더하기: lang/ko.json을 복사해 번역하고(예: lang/ja.json) js/langs.js의 LANGS에 한 줄을 더합니다.
@@ -42,11 +42,11 @@ const color=x=>data.categories.find(c=>c.id===x.cat).color;
 const tags=x=>`<span class="tags">${x.tags.map(id=>`<span class="tag ${kind[id]}" data-tag="${id}">${T('tag.'+id)}</span>`).join('')}</span>`;
 const warn=x=>dict[x.id+'.w']||en[x.id+'.w']?`<span class="warn">${T(x.id+'.w')}</span>`:'';
 const note=x=>`<span class="note"><b>${T(x.tried?'note.tried':'note.look')}</b> ${T(x.id+'.v')}</span>`;
-const shot=x=>x.shot?`<img src="shots/${x.id}.webp?v=42" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
+const shot=x=>x.shot?`<img src="shots/${x.id}.webp?v=43" width="640" height="400" loading="lazy" alt="${T('shot',{name:t(x.id+'.n')})}">`:'';
 // 쓸 수 있는 언어(mine)를 골라 두었으면 그 언어 중 하나로 되는 곳과 '언어 필요 없음'만 씁니다.
 // 안 골랐으면 화면 글의 언어로도 영어로도 못 쓰는 곳은 목록 맨 아래로 모으고 상자에서도 뺍니다.
 // 게임팩 스티커: 섬네일을 도트 그림으로 줄인 것입니다 (tools/pixel-labels.py). 섬네일이 없으면 자동 그림을 씁니다.
-const label=x=>x.shot?`<img src="shots/px/${x.id}.webp?v=42" width="88" height="55" loading="lazy" alt="">`:pixel(x);
+const label=x=>x.shot?`<img src="shots/px/${x.id}.webp?v=43" width="88" height="55" loading="lazy" alt="">`:pixel(x);
 // 진열대에서는 긴 이름 대신 짧은 이름(아이디.s)이 있으면 그것을 씁니다.
 const short=x=>T(x.id+'.s' in dict?x.id+'.s':x.id+'.n');
 const usable=x=>[...(mine.size?mine:[lang,'en']),'nolang'].some(l=>x.tags.includes(l));
@@ -302,7 +302,7 @@ back.addEventListener('click',e=>{
 const turn={design:0,lang:0};
 const css=d=>new Promise(done=>{
   const old=$('#skin'); if(old.dataset.of===d) return done(()=>{});
-  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=42`; l.media='not all'; l.dataset.of=d;
+  const l=document.createElement('link'); l.rel='stylesheet'; l.href=`css/${d}.css?v=43`; l.media='not all'; l.dataset.of=d;
   const ok=()=>done(use=>{if(use){l.media='all';l.id='skin';old.remove()}else l.remove()});
   l.onload=ok; l.onerror=ok; old.after(l);
 });
